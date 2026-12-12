@@ -2778,14 +2778,14 @@ function finaleIntro(){if($('vn'))return;if(cur)closeScene();if(curDoc)closeDoc(
 // 엔딩을 본 뒤 드림세터 대사
 const FIN_AFTER=['결론은 났지만 아직 모으지 못한 데이터가 남아 있어.','남은 결과들도 확인해볼래?','혹시모를 가능성이 있을지도 모르니까.','그럼, 시뮬레이션을 계속 진행할게.'];
 // 엔딩 음악 (임시 곡 — 나중에 교체): ending.mp3
-const FIN_BGM=new Audio();FIN_BGM.loop=true;
+const FIN_BGM=new Audio('ending.mp3');FIN_BGM.loop=true;
 function bgmFadeOut(ms=1200){const v0=BGM.volume,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/ms);try{BGM.volume=v0*(1-k)}catch(e){}if(k<1)requestAnimationFrame(f);else BGM.pause()})(t0)}
 // 엔딩 곡: 보고서 X를 눌러 엔딩 화면이 시작될 때 재생
 function finMusic(){if(!bgmOn||!FIN_BGM.paused)return;try{FIN_BGM.currentTime=0;FIN_BGM.volume=bgmVol;const p=FIN_BGM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function finale(){if($('finale'))return;const music=finMusic;const f=document.createElement('div');f.id='finale';
-  f.innerHTML='<div class="fblk"></div><div class="fti"><small>rev:Earth</small><b>WORLD<span class="fsp"> </span>SIMULATOR</b><i>다음 이야기를 기대해주세요</i></div>';
+  f.innerHTML='<video class="fbg" src="ending.mp4" muted playsinline loop preload="auto"></video><video class="ffg" src="ending.mp4" muted playsinline loop preload="auto"></video><div class="fblk"></div><div class="fti"><small>rev:Earth</small><b>WORLD<span class="fsp"> </span>SIMULATOR</b><i>다음 이야기를 기대해주세요</i></div>';
   $('stage').appendChild(f);requestAnimationFrame(()=>f.classList.add('on'));
-  const [bg,fg]=[{play(){},currentTime:0},{play(){},currentTime:0}];
+  const [bg,fg]=f.querySelectorAll('video');
   // 검은 화면 → 3.6초 뒤 제목(2.6초 동안 떠오름) → 6.4초 뒤 검은 화면이 걷히며 영상 재생
   music();setTimeout(()=>{f.classList.add('ti')},3600);
   setTimeout(()=>{[bg,fg].forEach(v=>{v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{})});f.classList.add('vid')},6400);
