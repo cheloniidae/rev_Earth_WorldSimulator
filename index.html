@@ -1473,6 +1473,10 @@ body:has(#curtain) #bgm,body:has(#curtain) #tg,body:has(#curtain) #tga{visibilit
 
 /* ACT 카드 배경: 블랙 */
 #actc{background:#000!important}
+
+/* 작은 천체 핫스팟 이름표 */
+.hs span.sm{font-size:10px;margin-top:2px;left:50%;translate:-50% 0;pointer-events:none;text-shadow:0 0 4px #000,0 0 2px #000}
+@media(max-width:640px){.hs span.sm{font-size:9px}}
 </style>
 
 </head>
@@ -2028,7 +2032,7 @@ const H=[
 ];
 H.forEach((h,i)=>{
   const el=document.createElement('div');el.className='hs';el.title=h.n;
-  el.innerHTML='<div class="sh s-'+h.id+(h.id==='ast'?' a'+(i%5):'')+'"></div>'+(h.z>=.3?'<span>'+h.n+'</span>':'');
+  el.innerHTML='<div class="sh s-'+h.id+(h.id==='ast'?' a'+(i%5):'')+'"></div>'+'<span'+(h.z<.3?' class="sm"':'')+'>'+h.n+'</span>';
   $('stage').appendChild(el);h.el=el;
   let sx,sy,on=false;
   el.addEventListener('pointerdown',e=>{if(busy||cur)return;on=true;h.hold=true;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId)});
