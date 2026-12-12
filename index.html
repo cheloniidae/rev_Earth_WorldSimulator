@@ -1576,6 +1576,8 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgLove{visibility:hidden!important
 /* 미연시: 드림세터가 흐려지지 않게 가운데는 투명 */
 #love .lvbg{background:radial-gradient(ellipse 70% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.45) 100%)!important}
 #love.blush .lvbg{background:radial-gradient(ellipse 70% 80% at 50% 60%,rgba(255,90,180,.12) 40%,rgba(120,0,60,.5) 100%)!important}
+
+#vnbox .narN .narK{font:12px/1 "Nanum Gothic Coding","Share Tech Mono",monospace;letter-spacing:.08em;color:#7ff0e1;margin-left:8px;text-shadow:none}
 </style>
 
 </head>
@@ -3288,7 +3290,7 @@ function pjStory2(id,replay,doc,p){
    '<div class="uiw imain"><i class="wt"></i><div class="uh">PROJECT // '+p.n+' 박사 · '+doc.no+'</div><div class="ipic"><img id="iPic" src="'+img+'"></div><i class="wb"></i></div>';
   o.classList.add('nofade');st.appendChild(o);setTimeout(()=>pjCurtain(false),120);
   const sk=document.createElement('button');sk.id='iskip';sk.textContent='SKIP ▸▸';st.appendChild(sk);
-  const who=p.n+' 박사',hd='PROJECT // REPORT';
+  const who='DR. '+String(p.ko||p.n).toUpperCase()+' <small class="narK">'+p.n+' 박사</small>',hd='PROJECT // REPORT';
   const lines=[{who:'ARCHIVE',hd:'SYSTEM // ARCHIVE',t:PJ_STORY.head.replace('{n}',SP_AT[id])},{who,hd,t:doc.t}].concat(doc.b.filter(t=>t&&t.trim()).map(t=>({who,hd,t:t.replace(/\[\[(\w+)\]\]/g,(m,k)=>KW[k]?KW[k].n:k)})));
   let fin=false;const end=()=>{if(fin)return;fin=true;sk.remove();const v=$('vn'),b=$('vnbox');if(v)v.remove();if(b)b.remove();
     D.spStory=D.spStory||{};D.spStory[id]=1;if(!D.read.includes('pj_'+id))D.read.push('pj_'+id);save();
