@@ -3089,6 +3089,12 @@ titleScreen();
   function fitLight(){['#simw','#rpw','#lp','#pfpop .pfwin'].forEach(q=>{const e=document.querySelector(q);if(e&&e.clientHeight){const h=Math.min(420,e.clientHeight)+'px';if(e.style.getPropertyValue('--lh')!==h)e.style.setProperty('--lh',h)}})}
   setInterval(()=>{lay();fitLight()},200);addEventListener('resize',lay);lay()})();
 new MutationObserver(()=>{['#simw','#rpw','#lp','#pfpop .pfwin'].forEach(q=>{const e=document.querySelector(q);if(e&&e.clientHeight)e.style.setProperty('--lh',Math.min(420,e.clientHeight)+'px')})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+// ---------- 창 내용이 바뀔 때 스크롤을 맨 위로 ----------
+(()=>{const top=(...ids)=>{ids.forEach(i=>{const e=typeof i==='string'?document.querySelector(i):i;if(e)e.scrollTop=0})};
+  const wrap=(name,ids)=>{const f=window[name];if(typeof f!=='function')return;window[name]=function(...a){const r=f.apply(this,a);top(...ids);requestAnimationFrame(()=>top(...ids));setTimeout(()=>top(...ids),60);return r}};
+  wrap('showEnding',['#dv']);wrap('openLog',['#lp','#ll']);wrap('openDoc',['#rpw']);
+  new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('on')){if(t.id==='rp')top('#rpw');if(t.id==='det')top('#dv');if(t.id==='log')top('#lp','#ll')}})).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
 
 </script>
 </body>
