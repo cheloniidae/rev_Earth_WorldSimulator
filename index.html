@@ -3067,7 +3067,7 @@ titleScreen();
     // 3) 튜토리얼 바: 에이미 창 옆 → 아래, 열린 창이 있으면 그 창을 피해서
     const tg=$('tg');if(!tg)return;const tgp=(tg.offsetParent||st).getBoundingClientRect(),th=(tg.offsetHeight||44);
     let L,T,W;const open=['#simw','#rpw','#lp','#dv','#pfpop .pfwin','#scn .sp','#mgw'].map(q=>{const e=document.querySelector(q);return e&&e.closest('.ov,#sim,#rp,#log,#det,#pfpop,#scn,#mg')&&getComputedStyle(e.closest('.ov,#sim,#rp,#log,#det,#pfpop,#scn,#mg')).display!=='none'?vis(e):null}).find(Boolean);
-    if(open){W=Math.min(520,S.width-24);L=S.left+S.width/2;
+    if(false&&open){W=Math.min(520,S.width-24);L=S.left+S.width/2;
       if(open.top-S.top>=th+20)T=open.top-th-12;else if(S.bottom-open.bottom>=th+20)T=open.bottom+12;else T=S.bottom-th-12}
     else{const nw=npc&&npc.querySelector('.win'),n=nw?nw.getBoundingClientRect():{right:S.left,bottom:S.top},free=hudL-n.right-24;
       const cx=S.left+S.width/2,tw=Math.min(520,tg.offsetWidth||520);
