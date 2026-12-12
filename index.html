@@ -1900,7 +1900,7 @@ let SPX='';
 const ALIAS={amy_copy:'amy_graft'};// 에이미 복제 = 에이미 이식 (rev:Earth가 이미 에이미를 복제·이식한 프로젝트)
 const isBust=k=>k.startsWith('x_')||k==='xs';
 // 꽝은 전부 같은 모습: 지직거리는 회색 지구
-const BUSTLOOK={s:.25,b:.75,c:1.2,p:['glitch','halo:#ff4fa3']};
+const BUSTLOOK={s:.25,b:.75,c:1.2,err:1,p:['glitch','halo:#ff4fa3']};
 const getE=k=>k==='xs'?['ERROR: 프로젝트 조건 불일치',SPX,'',BUSTLOOK]:isSp(k)?(s=>[s.t,s.d,s.l,s.look])(SPROJ[k.slice(3)]):isBust(k)?[BUST[k.slice(2)][0],BUST[k.slice(2)][1],'',BUSTLOOK]:E[k];
 
 // ---------- 3막: 에이미·드림세터를 누르면 대사 속 키워드 ----------
@@ -2078,7 +2078,7 @@ function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
     else{const img=k==='moons'?im.moon:im['ast'+(i%5)];if(img&&img.complete){x.save();x.translate(px,py);x.rotate(t*.5+i);x.drawImage(img,-sz,-sz,sz*2,sz*2);x.restore()}}}break}
   case 'aura':if(pass==='back'){const c=arg||'#22e5ff',pu=.75+.25*Math.sin(t*2);const g=x.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.75);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.55*pu;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.75,0,7);x.fill();if(fxOK(35,36)){for(let i=0;i<14;i++){const a=R()*6.283+t*.05*(i%2?1:-1),d=r*(1.2+R()*.6);x.globalAlpha=.35+.25*Math.sin(t*2+i);stamp(x,fx(i%2?35:36,c),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.05+R()*.05))}}}
     else if(pass==='front'&&L.space&&fxOK(6,7)){for(let i=0;i<5;i++){const a=R()*6.283,d=r*(1.15+R()*.5),tw=Math.max(0,Math.sin(t*2.2+i*1.7));if(tw<.05)continue;x.globalAlpha=tw;stamp(x,fx(i%2?7:6),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.14+R()*.12))}}break;
-  case 'halo':if(pass==='front'&&fxOK(1,26)){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.22;x.globalCompositeOperation='screen';stamp(x,fx(26,arg||'#fff'),cx,cy,r*2.1,ra*.5);x.restore()}
+  case 'halo':if(pass==='front'&&!L.err&&fxOK(1,26)){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.22;x.globalCompositeOperation='screen';stamp(x,fx(26,arg||'#fff'),cx,cy,r*2.1,ra*.5);x.restore()}
   if(pass==='back'){x.strokeStyle=arg||'#fff';x.shadowColor=arg||'#fff';x.shadowBlur=r*.15;x.globalAlpha=.8;x.lineWidth=r*.025;x.beginPath();x.arc(cx,cy,r*1.22+Math.sin(t*1.5)*r*.02,0,7);x.stroke();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,r*1.36,0,7);x.stroke()}break;
   case 'spikes':if(pass==='back'){x.fillStyle=arg||'#ff4fa3';x.globalAlpha=.95;for(let i=0;i<16;i++){const a=i/16*6.283+R()*.3+ra*.3,l=r*(1.25+R()*.4),w=.11+R()*.06;
     x.beginPath();x.moveTo(cx+Math.cos(a-w)*r*.92,cy+Math.sin(a-w)*r*.92);x.lineTo(cx+Math.cos(a)*l,cy+Math.sin(a)*l);x.lineTo(cx+Math.cos(a+w)*r*.92,cy+Math.sin(a+w)*r*.92);x.fill()}}break;
@@ -2111,7 +2111,7 @@ function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
       for(let j=0;j<9;j++){let la=R()*120-60,lo=R()*360;x.beginPath();let on=false;for(let s=0;s<9;s++){la+=(R()-.5)*16;lo+=R()*12;const p=proj(la,lo,ra,cx,cy,r);if(p.z>0){on?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y);on=true}else on=false}x.globalAlpha=.85;x.stroke()}}
     else if(k==='clouds'&&fxOK(12,13,14,15,29,30,31)){for(let i=0;i<14;i++){const q1=R(),q2=R(),q3=R(),p=proj(q1*140-70,q2*360+t*4,ra,cx,cy,r);if(p.z<0)continue;x.globalAlpha=.6*p.z;stamp(x,fx([14,15,29,30,31,12,13][i%7],c),p.x,p.y,r*(.35+q3*.35),0,.45+.55*p.z)}}
     else if(k==='clouds'){x.fillStyle=c;for(let i=0;i<26;i++){const q1=R(),q2=R(),q3=R(),q4=R(),p=proj(q1*140-70,q2*360+t*4,ra,cx,cy,r);if(p.z<0)continue;x.globalAlpha=.42*p.z;x.beginPath();x.ellipse(p.x,p.y,r*(.1+q3*.14),r*(.05+q4*.06)*(.4+.6*p.z),0,0,7);x.fill()}}
-    else if(k==='vines'&&fxOK(32,33)){for(let i=0;i<10;i++){const q1=R(),q2=R(),q3=R(),p=proj(q1*160-80,q2*360,ra,cx,cy,r);if(p.z<.05)continue;x.globalAlpha=.9*Math.min(1,p.z*1.3);stamp(x,fx(i%2?33:32,c),p.x,p.y,r*(.4+q3*.3),q3*6.283,.5+.5*p.z)}}
+    else if(k==='vines'&&fxOK(32,33)){for(let i=0;i<24;i++){const q1=R(),q2=R(),q3=R(),p=proj(q1*160-80,q2*360,ra,cx,cy,r);if(p.z<-.05)continue;x.globalAlpha=.95*Math.min(1,(p.z+.1)*1.4);stamp(x,fx(i%2?33:32,c),p.x,p.y,r*(.6+q3*.45),q3*6.283,.5+.5*Math.max(0,p.z))}}
     else if(k==='vines'){x.strokeStyle=c;x.lineWidth=Math.max(1.5,r*.035);x.lineCap='round';x.globalAlpha=.85;for(let j=0;j<10;j++){let la=R()*160-80,lo=R()*360;x.beginPath();let on=false;for(let s=0;s<14;s++){la+=Math.sin(s*.9+j)*7;lo+=6;const p=proj(la,lo,ra,cx,cy,r);if(p.z>0){on?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y);on=true}else on=false}x.stroke()}
       x.fillStyle=c;for(let i=0;i<40;i++){const q1=R(),q2=R(),q3=R(),p=proj(q1*160-80,q2*360,ra,cx,cy,r);if(p.z<.1)continue;x.beginPath();x.ellipse(p.x,p.y,r*.035,r*.018,q3*3,0,7);x.fill()}}
     else if(k==='eye'){const bl=Math.max(.05,Math.abs(Math.sin(t*.7))>.97?.05:1),w=r*.62,h=r*.3*bl;x.fillStyle='#fff6fb';x.beginPath();x.ellipse(cx,cy,w,h,0,0,7);x.fill();
