@@ -1566,6 +1566,12 @@ body:has(#love,#evEnd) #me,body:has(#love,#evEnd) #npc,body:has(#love,#evEnd) #b
 #pjcur{position:absolute;inset:0;z-index:150;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease}
 #pjcur.on{opacity:1;pointer-events:auto}
 #intro.nofade::after{display:none}
+
+/* [TEMP] 미연시 테스트 버튼 */
+#dbgLove{all:unset;position:absolute;left:50%;top:40px;translate:-50% 0;z-index:96;cursor:pointer;padding:5px 10px;border:1px dashed #ff4fa3;color:#ff9fd0;background:rgba(255,79,163,.08);font:11px "Share Tech Mono",monospace;letter-spacing:.1em}
+#dbgLove:hover{background:#ff4fa3;color:#fff}
+body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgLove{visibility:hidden!important}
+@media(max-width:640px){#dbgLove{top:34px;font-size:10px}}
 </style>
 
 </head>
