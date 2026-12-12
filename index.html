@@ -1551,7 +1551,7 @@ body:has(#curtain) #bgm,body:has(#curtain) #tg,body:has(#curtain) #tga{visibilit
 #ll .gc.evg.nolove .evi{color:#9aa;text-shadow:none}
 body:has(#love,#evEnd,#spt) #tg{visibility:hidden!important}
 
-body:has(#love,#evEnd) #me,body:has(#love,#evEnd) #npc,body:has(#love,#evEnd) #bgm{visibility:hidden!important}
+body:has(#love,#evEnd) #me .win,body:has(#love,#evEnd) #npc,body:has(#love,#evEnd) #bgm{visibility:hidden!important}
 
 @media(max-width:640px){#spt{align-items:start;padding-top:12vh}#spt p{font-size:14px}}
 
@@ -1572,6 +1572,10 @@ body:has(#love,#evEnd) #me,body:has(#love,#evEnd) #npc,body:has(#love,#evEnd) #b
 #dbgLove:hover{background:#ff4fa3;color:#fff}
 body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgLove{visibility:hidden!important}
 @media(max-width:640px){#dbgLove{top:34px;font-size:10px}}
+
+/* 미연시: 드림세터가 흐려지지 않게 가운데는 투명 */
+#love .lvbg{background:radial-gradient(ellipse 70% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.45) 100%)!important}
+#love.blush .lvbg{background:radial-gradient(ellipse 70% 80% at 50% 60%,rgba(255,90,180,.12) 40%,rgba(120,0,60,.5) 100%)!important}
 </style>
 
 </head>
