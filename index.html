@@ -1477,6 +1477,12 @@ body:has(#curtain) #bgm,body:has(#curtain) #tg,body:has(#curtain) #tga{visibilit
 /* 작은 천체 핫스팟 이름표 */
 .hs span.sm{font-size:10px;margin-top:2px;left:50%;translate:-50% 0;pointer-events:none;text-shadow:0 0 4px #000,0 0 2px #000}
 @media(max-width:640px){.hs span.sm{font-size:9px}}
+
+/* 보고서 창: 내용 길이에 맞춤, 넘칠 때만 스크롤 */
+#rpw{height:auto!important;overflow-y:auto!important;overflow-x:hidden!important}
+
+/* 상단 라이팅 층 높이를 창 높이에 맞춰 불필요한 스크롤 방지 */
+#simw.term2::before,#rpw::before,#lp::before,#pfpop .pfwin::before{height:var(--lh,420px)!important;margin:0 0 calc(-1 * var(--lh,420px))!important}
 </style>
 
 </head>
@@ -2254,7 +2260,7 @@ function openDoc(id){
     +(d.cls==='특수 프로젝트'?'<div class="pjimg">'+(d.img?'<img src="'+d.img+'" alt="">':'<span>PROJECT IMAGE</span>')+'</div>':'')+d.b.map(p=>'<p>'+sbHtml(p.replace(/\[\[(\w+)\]\]/g,(m,k)=>ks.includes(k)?'<button class="kw '+KW[k].t+(D.kw.includes(k)?' got':'')+'" data-k="'+k+'">'+KW[k].n+'</button>':KW[k].n))+'</p>').join('')
     +'<div class="tf"><span>KEYWORD '+ks.filter(k=>D.kw.includes(k)).length+' / '+ks.length+'</span><span>'+(!ks.length?'NO DATA':ks.every(k=>D.kw.includes(k))?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span></div></div>';
   $('rpw').querySelectorAll('.kw').forEach(b=>b.onclick=()=>collect(b.dataset.k,b));
-  $('rpx').onclick=closeDoc;$('rp').classList.toggle('pj',d.cls==='특수 프로젝트');if(id==='final'&&!BGM.paused)bgmFadeOut();$('rp').classList.add('on');requestAnimationFrame(()=>fixBreaks($('rpw')));setTimeout(tutMark,0)
+  $('rpx').onclick=closeDoc;$('rp').classList.toggle('pj',d.cls==='특수 프로젝트');if(id==='final'&&!BGM.paused)bgmFadeOut();$('rp').classList.add('on');$('rpw').scrollTop=0;requestAnimationFrame(()=>{fixBreaks($('rpw'));$('rpw').scrollTop=0});setTimeout(tutMark,0)
 }
 function updDocFoot(){const d=findDoc(curDoc);if(!d)return;const ks=docKws(d),n=ks.filter(k=>D.kw.includes(k)).length,f=document.querySelector('#rpw .tf');if(f)f.innerHTML='<span>KEYWORD '+n+' / '+ks.length+'</span><span>'+(n===ks.length?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span>';setTimeout(tutMark,0)}
 function closeDoc(){const wasFinal=curDoc==='final';$('rp').classList.remove('on');curDoc=null;if(wasFinal)setTimeout(finale,300);renderScene();tutMark()}
@@ -3080,7 +3086,9 @@ titleScreen();
       else{L=S.left+S.width/2;T=Math.max(n.bottom,npc.getBoundingClientRect().bottom)+14;W=Math.min(520,S.width-24)}}
     R.style.setProperty('--tgL',(L-tgp.left)+'px');R.style.setProperty('--tgT',(T-tgp.top)+'px');R.style.setProperty('--tgW',W+'px')
   }
-  setInterval(lay,200);addEventListener('resize',lay);lay()})();
+  function fitLight(){['#simw','#rpw','#lp','#pfpop .pfwin'].forEach(q=>{const e=document.querySelector(q);if(e&&e.clientHeight){const h=Math.min(420,e.clientHeight)+'px';if(e.style.getPropertyValue('--lh')!==h)e.style.setProperty('--lh',h)}})}
+  setInterval(()=>{lay();fitLight()},200);addEventListener('resize',lay);lay()})();
+new MutationObserver(()=>{['#simw','#rpw','#lp','#pfpop .pfwin'].forEach(q=>{const e=document.querySelector(q);if(e&&e.clientHeight)e.style.setProperty('--lh',Math.min(420,e.clientHeight)+'px')})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 
 </script>
 </body>
