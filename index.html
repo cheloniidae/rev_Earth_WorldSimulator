@@ -1798,9 +1798,9 @@ const PEOPLE=[
 //           p 파츠 목록, img 그림 교체, flip 뒤집힘, still 자전 멈춤
 const E={
  // ---- 1막 ----
- ast_fuel:['구멍 난 지구','소행성을 지구 궤도로 끌어와 금속과 얼음을 캤다. 궤도는 채굴선과 파편으로 꽉 찼고, 파편끼리 부딪혀 더 많은 파편을 낳았다(케슬러 증후군). 떨어진 잔해가 지표를 벌집처럼 뚫었다.','하늘의 자원은 공짜가 아니다. 언젠가 떨어진다.',{h:100,s:.6,b:.85,k:['#8a6a4a',.35],p:['debris:14','cracks:#ffb347']}],
+ ast_fuel:['구멍 난 지구','소행성을 지구 궤도로 끌어와 금속과 얼음을 캤다. 궤도는 채굴선과 파편으로 꽉 찼고, 파편끼리 부딪혀 더 많은 파편을 낳았다(케슬러 증후군). 떨어진 잔해가 지표를 벌집처럼 뚫었다.','하늘의 자원은 공짜가 아니다. 언젠가 떨어진다.',{h:100,s:.6,b:.85,k:['#8a6a4a',.35],p:['debris:14','cracks:#ffb347'],astc:'#7a2a1a'}],
  ast_break:['운석 소나기','다가오는 소행성을 부쉈다. 하지만 질량은 사라지지 않았다. 하나의 큰 충돌이 같은 궤도를 따라오는 수천 개의 작은 충돌로 바뀌었을 뿐이다. 그래서 실제 행성 방어는 부수기보다 살짝 밀어내는 쪽(DART 실험)을 택한다.','부순다고 없어지는 건 없다.',{tex:'broken',p:['debris:22','cracks:#ff4fa3'],g:'#ff4fa3',gs:.5}],
- star_fuel:['달아오른 지구','더 많은 별빛을 쓰려고 우주 거울로 햇빛을 지구에 모았다. 들어온 에너지만큼 우주로 빠져나가지 못한 열이 쌓였다. 바다가 끓기 시작했고, 지구는 금성의 길을 걷는다.','들어온 에너지는 어디론가 나가야 한다.',{h:110,s:1.6,b:1.25,g:'#ffb020',gs:1.3,p:['aura:#ffcf4f','lights:#fff3a0']}],
+ star_fuel:['달아오른 지구','더 많은 별빛을 쓰려고 우주 거울로 햇빛을 지구에 모았다. 들어온 에너지만큼 우주로 빠져나가지 못한 열이 쌓였다. 바다가 끓기 시작했고, 지구는 금성의 길을 걷는다.','들어온 에너지는 어디론가 나가야 한다.',{h:110,s:1.6,b:1.25,g:'#ffb020',gs:1.3,nostar:1,p:['aura:#ffcf4f','lights:#fff3a0']}],
  moon_fuel:['흔들리는 지구','조력 발전을 극한까지 돌렸다. 조석 마찰로 지구 자전은 느려지고 달은 더 빨리 멀어졌다(지금도 매년 3.8cm씩). 균형추를 잃은 자전축이 크게 흔들려 계절이 뒤죽박죽이 됐다.','달은 지구의 균형추였다.',{h:-30,p:['wobble','moons:1','halo:#9b5bff']}],
  moon_break:['고리를 두른 지구','달을 부쉈다. 파편은 지구의 조석력이 덩어리를 찢어 버리는 거리(로슈 한계) 안쪽에서 고리가 됐다. 아름답지만, 수천 년 동안 파편이 비처럼 쏟아진다.','아름다운 멸망도 있다.',{p:['ring:#d7c7ff','debris:10']}],
  sea_fuel:['마른 지구','바닷물 속 중수소를 핵융합 연료로 퍼 썼다. 연료는 넘쳤지만 쏟아진 폐열이 바다를 데웠다. 수증기는 그 자체로 온실가스라 열이 열을 불렀고(폭주 온실), 바다는 증발해 소금 사막만 남았다.','바다는 연료통이 아니라 지구의 냉각수였다.',{h:150,s:.5,b:1.05,k:['#d8b27a',.45],p:['cracks:#7a4a2a']}],
@@ -1831,7 +1831,7 @@ const E={
  human_copy:['복제 인간 행성','같은 유전자의 인류를 백억 명 복제했다. 병 하나가 모두를 같은 날 쓰러뜨렸다. 유전적 다양성이 낮은 치타가 질병에 약한 것과 같은 이치다.','다름은 약점이 아니라 생존이다.',{s:.3,b:.75,c:1.2,k:['#cfd8e6',.3],p:['lights:#ffffff','ring:#cfd8e6']}],
  nature_copy:['한 그루의 숲','가장 튼튼한 나무 하나만 복제해 지구를 덮었다. 병충해 한 번에 전부 말라 죽었다. 품종 하나만 기르던 바나나 그로미셸이 곰팡이병 하나로 사라진 것처럼.','숲은 나무가 아니라 다양함이다.',{h:160,s:.7,b:.75,k:['#8a6a2a',.4],p:['vines:#8a6a2a']}],
  star_seal:['영원한 밤','태양을 거대한 구조물(다이슨 구)로 감싸 에너지를 전부 가뒀다. 지구에는 빛이 닿지 않는다. 지구는 스스로 켠 불빛과 지열로만 버틴다.','빛을 가두면 어둠만 남는다.',{h:-40,s:.6,b:.35,c:1.2,g:'#2f6bff',gs:.4,p:['lights:#22e5ff']}],
- volc_seal:['슈퍼화산의 겨울','화산을 모조리 막자 마그마가 지하에 모여 거대한 마그마 방이 됐다. 수만 년 치 압력이 슈퍼화산 분화로 한꺼번에 터졌다. 화산재가 햇빛을 가려 몇 년 동안 여름이 오지 않았다(화산 겨울).','막는다고 사라지지 않는다. 모일 뿐이다.',{h:60,s:0.5,b:0.6,g:'#ff5a1f',gs:0.8,p:['cracks:#ff7a2f','clouds:#555566','debris:10']}],
+ volc_seal:['슈퍼화산의 겨울','화산을 모조리 막자 마그마가 지하에 모여 거대한 마그마 방이 됐다. 수만 년 치 압력이 슈퍼화산 분화로 한꺼번에 터졌다. 화산재가 햇빛을 가려 몇 년 동안 여름이 오지 않았다(화산 겨울).','막는다고 사라지지 않는다. 모일 뿐이다.',{h:60,s:0.5,b:0.6,g:'#ff5a1f',gs:0.8,p:['cracks:#ff7a2f','clouds:#555566','debris:10'],astc:'#2a1612'}],
  human_seal:['돔 아래의 인류','생명을 돔 안에 봉인했다. 사람과 동식물이 함께 들어갔다. 바깥의 지구는 회복됐지만, 돔 안의 산소는 조금씩 줄었다. 1990년대 실제 밀폐 생태계 실험(바이오스피어 2)에서도 그랬다.','지키려고 가둔 것은 결국 갇힌다.',{h:-20,s:.7,p:['shell:#22e5ff']}],
  time_seal:['정전된 그릇','세계의 에너지를 반물질로 바꿔 자기장 트랩에 가둬 두었다. 트랩은 전기가 끊기면 열린다. 어느 날 거대한 태양 폭풍이 전력망을 덮쳤다. 1859년 캐링턴 사건 때는 전신선에서 불꽃이 튀었다. 이번엔 트랩이 꺼졌다.','지키는 장치에도 지켜 줄 것이 필요하다.',{img:'hole',g:'#9b5bff',gs:1}],
  // ---- 2막: 혜성 · 중력 · 이끼 · 냉각 ----
@@ -1858,8 +1858,8 @@ const E={
  amy_off:['퇴근','에이미를 껐다. …아니, 그냥 잠들었다. 시뮬레이션은 DS 혼자 밤새 돌렸다. 아침이 되자 에이미가 물었다. "몇 시간이나 잠든거지...?"','수면 부족으로 에이미가 잠들었다.',{h:-30,s:.7,b:.55,p:['lights:#ffd36b','clouds:#8fb2ee']}],
  ds_seal:['프로젝트 종료','드림세터를 봉인했다. 시뮬레이터가 멈추고 화면엔 멈춘 지구 하나만 남았다. 드림세터가 마지막으로 물었다. "어… 그럼 프로젝트는…?" 에이미가 짧게 답했다. "프로젝트 종료."','돌리는 손이 없으면 실험도 없다.',{s:.2,b:.8,still:1,p:['shell:#ff4fa3','halo:#ff4fa3']}],
  ds_copy:['드림세터 군단','드림세터를 복제했다. 화면 가득 DS가 불어나고, 수백의 DS가 각자 지구를 돌린다. 하늘에 지구가 가득하다. 어느 지구가 원본인지는 아무도 모른다.','모든 지구가 실험이라면, 진짜는 어디에 있을까.',{p:['minis:16','glitch']}],
- earth_reset:['마그마의 지구','지구를 리셋했다. 시뮬레이션은 약 45억 년 전, 지구가 막 생겨나던 순간으로 돌아갔다. 표면은 끓는 마그마 바다, 하늘엔 산소가 없고 운석이 쉴 새 없이 떨어진다. 사람이 살 수 있는 지구가 되기까지 다시 수십억 년. 그때도 같은 지구가 나온다는 보장은 없다.','처음으로 돌아간다고 같은 길이 나오지는 않는다.',{tex:'broken',h:20,s:1.3,g:'#ff7a2f',gs:1,p:['cracks:#ff7a2f','halo:#ff7a2f','debris:10']}],
- time_reset:['빛만 남은 우주','반물질을 리셋했다. 빅뱅 직후 물질은 반물질보다 약 10억 분의 1만큼 더 많았고, 그 작은 차이 덕분에 별과 지구와 우리가 남았다. 그 차이를 0으로 되돌리자 모든 물질이 반물질과 만나 사라졌다. 우주에는 빛만 남았다.','우리는 10억 분의 1의 우연이다.',{img:'hole',g:'#ffffff',gs:1.4,p:['halo:#ffffff']}],
+ earth_reset:['마그마의 지구','지구를 리셋했다. 시뮬레이션은 약 45억 년 전, 지구가 막 생겨나던 순간으로 돌아갔다. 표면은 끓는 마그마 바다, 하늘엔 산소가 없고 운석이 쉴 새 없이 떨어진다. 사람이 살 수 있는 지구가 되기까지 다시 수십억 년. 그때도 같은 지구가 나온다는 보장은 없다.','처음으로 돌아간다고 같은 길이 나오지는 않는다.',{tex:'broken',h:20,s:1.3,g:'#ff7a2f',gs:1,p:['cracks:#ff7a2f','halo:#ff7a2f','debris:10'],astc:'#8a2a10'}],
+ time_reset:['빛만 남은 우주','반물질을 리셋했다. 빅뱅 직후 물질은 반물질보다 약 10억 분의 1만큼 더 많았고, 그 작은 차이 덕분에 별과 지구와 우리가 남았다. 그 차이를 0으로 되돌리자 모든 물질이 반물질과 만나 사라졌다. 우주에는 빛만 남았다.','우리는 10억 분의 1의 우연이다.',{none:1,g:'#ffffff',gs:1.4,p:['halo:#ffffff']}],
 };
 const EK=Object.keys(E);
 // ---------- 꽝: 레시피에 없는 조합은 소재(프로젝트 키워드)마다 같은 꽝 결말 ----------
@@ -1887,9 +1887,9 @@ const BUST={
 };
 // ---------- 3막 특수 프로젝트: 박사별 ?+?+? ----------
 const SPROJ={
- jun:{k:['sea','graft','seal'],t:'PROJECT LEVIATHAN',d:'리바이어던(Leviathan)은 성서 속 거대한 바다 괴물. 바다 전체를 거대한 생명망으로 엮고, 사람들은 해저 도시로 내려갔다. 해류와 생물과 도시가 마치 하나의 의지를 가진 것처럼 움직이며 공생한다. 작은 개체 수천이 한 몸처럼 사는 관해파리 군체처럼. 다만 그 의지가 무엇을 원하는지는 아무도 모른다.',l:'바다가 생각을 갖기 시작했다. 우리 편일까?',look:{h:170,s:1.35,b:1.05,k:['#1e7bff',.5],p:['grid:#22e5ff','lights:#7ff6ff','aura:#22e5ff']}},
- wairat:{k:['human','copy','graft'],t:'PROJECT ANIMA',d:'아니마(Anima)는 라틴어로 영혼. 약 100조 개에 이르는 뇌의 신경 연결을 통째로 스캔해 복제하고, 가상 공간에 이식했다. 몸은 잠들고 지구는 조용해졌다. 사람들은 그 안에서 영원히 산다. 바깥 세상이 어떻게 되는지는, 안에서는 알 수 없다.',l:'영원히, 라는 말은 공학자가 쓰면 안 된다.',look:{s:.25,b:.75,k:['#0a2a3a',.45],p:['grid:#22e5ff','glitch','halo:#22e5ff','lights:#3dffb0']}},
- ivanova:{k:['star','gravity','fuel'],t:'PROJECT EKPYROSIS',d:'에크피로시스(Ekpyrosis)는 그리스어로 ‘불타오름’. 우주가 불타 사라지고 다시 태어난다는 고대의 순환 우주론이다. 별의 중력이 모은 에너지를 연료로 끌어 쓰려고 태양 주위에 거대한 수집기 무리(다이슨 스웜)를 띄웠다. 수집기가 햇빛을 가려 낮에도 하늘은 어둡고 별만 빛난다. 지구는 보호받지만, 이웃 별이 언제 신성처럼 폭발할지는 아무도 장담할 수 없다.',l:'별은 가장 다정한 시한폭탄이다.',look:{b:.55,s:.8,k:['#0a1640',.55],p:['suns:3','halo:#ffcf4f','lights:#fff3a0']}},
+ jun:{k:['sea','graft','seal'],t:'PROJECT LEVIATHAN',d:'리바이어던(Leviathan)은 성서 속 거대한 바다 괴물. 바다 전체를 거대한 생명망으로 엮고, 사람들은 해저 도시로 내려갔다. 해류와 생물과 도시가 마치 하나의 의지를 가진 것처럼 움직이며 공생한다. 작은 개체 수천이 한 몸처럼 사는 관해파리 군체처럼. 다만 그 의지가 무엇을 원하는지는 아무도 모른다.',l:'바다가 생각을 갖기 시작했다. 우리 편일까?',look:{h:170,s:1.35,b:1.1,k:['#3aa8ff',.5],g:'#7fd8ff',gs:.8,p:['grid:#9fe6ff','lights:#dff6ff','aura:#5ac8ff']}},
+ wairat:{k:['human','copy','graft'],t:'PROJECT ANIMA',d:'아니마(Anima)는 라틴어로 영혼. 약 100조 개에 이르는 뇌의 신경 연결을 통째로 스캔해 복제하고, 가상 공간에 이식했다. 몸은 잠들고 지구는 조용해졌다. 사람들은 그 안에서 영원히 산다. 바깥 세상이 어떻게 되는지는, 안에서는 알 수 없다.',l:'영원히, 라는 말은 공학자가 쓰면 안 된다.',look:{s:.3,b:.8,k:['#4a2a00',.45],g:'#ff9a2f',gs:.7,p:['grid:#c6ff4f','glitch','halo:#ffb020','lights:#ffe14f']}},
+ ivanova:{k:['star','gravity','fuel'],t:'PROJECT EKPYROSIS',d:'에크피로시스(Ekpyrosis)는 그리스어로 ‘불타오름’. 우주가 불타 사라지고 다시 태어난다는 고대의 순환 우주론이다. 별의 중력이 모은 에너지를 연료로 끌어 쓰려고 태양 주위에 거대한 수집기 무리(다이슨 스웜)를 띄웠다. 수집기가 햇빛을 가려 낮에도 하늘은 어둡고 별만 빛난다. 지구는 보호받지만, 이웃 별이 언제 신성처럼 폭발할지는 아무도 장담할 수 없다.',l:'별은 가장 다정한 시한폭탄이다.',look:{b:.55,s:.8,k:['#1a0a50',.55],g:'#9b5bff',gs:.9,space:1,p:['pierce','halo:#c77dff','lights:#ff7ad9','aura:#7a5bff']}},
  evolin:{k:['nature','reset','grow'],t:'PROJECT ALPHA',d:'알파(Alpha)는 무리의 우두머리. 무너진 생태계를 복원하고, 인류가 그 생태계의 알파 개체가 되어 무리를 이끌기로 했다. 숲과 동물이 돌아오고 사람은 늑대 무리처럼 질서를 세웠다. 하지만 진화에는 설계도가 없다. 생물들이 어느 방향으로 진화할지, 우두머리가 언제까지 우리일지 아무도 모른다.',l:'이끄는 쪽이 언제까지 우리일까.',look:{h:-120,s:1.5,b:1,z:1.05,p:['vines:#2dd881','clouds:#e9fff2','aura:#3dffb0']}},
  pedra:{k:['volc','fuel','seal'],t:'PROJECT GEB',d:'게브(Geb)는 이집트 신화 속 대지의 신. 지표를 봉인하고 사람들은 땅속 도시로 내려갔다. 지하의 열로 불을 밝히며 산다. 대신 땅이 한 번 흔들리면, 도망칠 하늘이 없다.',l:'발밑의 불은 따뜻하지만 길들여지지 않는다.',look:{h:20,s:.7,b:.7,k:['#5a3a20',.45],p:['cracks:#ff7a2a','lights:#ffb020']}},
  parada:{k:['time','seal','fuel'],t:'PROJECT AZOTH',d:'아조트(Azoth)는 연금술사들이 찾던 만물의 근원 물질. 반물질 에너지 발전에 성공했다. 시설은 지하와 지상에 격리했고, 도시는 밤에도 낮처럼 빛난다. 하지만 쌍소멸에서 나오는 방사선을 완벽히 막지 못하면, 차폐벽 너머의 사람들이 조용히 피폭된다.',l:'새로운 것은 언제나 새로운 독을 함께 데려온다.',look:{h:60,s:1.8,b:1.1,k:['#b6ff3d',.35],p:['aura:#b6ff3d','spikes:#7dff4a','glitch']}}
@@ -2061,12 +2061,13 @@ const fxC={};function fx(n,c){const g=im['fx'+n];if(!g||!g.complete||!g.naturalW
   fxC[key]=cv;return cv}
 function stamp(x,img,px,py,w,rot,sy){if(!img)return;const h=w*img.height/img.width;x.save();x.translate(px,py);if(rot)x.rotate(rot);if(sy)x.scale(1,sy);x.drawImage(img,-w/2,-h/2,w,h);x.restore()}
 // 우주 관련 엔딩에만 파란 별 반짝임
-{const SP=['ast','star','moon','comet','gravity','time','monster','ring'];for(const k in E){const L=E[k]&&E[k][3];if(L&&SP.includes(k.split('_')[0]))L.space=1}}
+{const SP=['ast','star','moon','comet','gravity','time','monster','ring'];for(const k in E){const L=E[k]&&E[k][3];if(L&&SP.includes(k.split('_')[0])&&!L.nostar)L.space=1}}
 // 흰색에 가까운 텍스처 색은 엔딩 지구의 색조와 섞어서 어울리게
 const _hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
 const _toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 function lookTone(L){if(L.g)return L.g;if(L.k&&L.k[0])return L.k[0];if(L.h!=null){const h=((210+L.h)%360+360)%360/360,s=.55,l=.6,q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return _toHex([f(h+1/3),f(h),f(h-1/3)].map(v=>v*255))}return null}
 function harmon(c,L){if(!c||c[0]!=='#')return c;const [r,g,b]=_hx(c),l=(Math.max(r,g,b)+Math.min(r,g,b))/510;if(l<.8)return c;const t=lookTone(L);if(!t)return c;const [r2,g2,b2]=_hx(t);return _toHex([r*.5+r2*.5,g*.5+g2*.5,b*.5+b2*.5])}
+const astC={};function astT(i,c){const g=im['ast'+i];if(!g||!g.complete||!g.naturalWidth)return g;const key=i+c;if(astC[key])return astC[key];const cv=document.createElement('canvas');cv.width=g.naturalWidth;cv.height=g.naturalHeight;const q=cv.getContext('2d');q.filter='grayscale(1) brightness(1.15)';q.drawImage(g,0,0);q.filter='none';q.globalCompositeOperation='multiply';q.fillStyle=c;q.fillRect(0,0,cv.width,cv.height);q.globalCompositeOperation='screen';q.globalAlpha=.25;q.fillStyle=c;q.fillRect(0,0,cv.width,cv.height);q.globalAlpha=1;q.globalCompositeOperation='destination-in';q.drawImage(g,0,0);astC[key]=cv;return cv}
 const fxOK=(...n)=>n.every(k=>{const g=im['fx'+k];return g&&g.complete&&g.naturalWidth});
 function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
   (L.p||[]).forEach((pp,pi)=>{const[k,arg]=P(pp);const R=rng(pi*977+k.length*131+7);x.save();
@@ -2080,7 +2081,10 @@ function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
       ex=rx*Math.cos(a),ey=ry*Math.sin(a),px=cx+ex*Math.cos(tilt)-ey*Math.sin(tilt),py=cy+ex*Math.sin(tilt)+ey*Math.cos(tilt)-r*.08,front=Math.sin(a)>0;if(front!==(pass==='front'))continue;
     const sz=r*(k==='suns'?.34:k==='moons'?(n>6?.14:.24):.045+r5*.07)*(.8+.2*(Math.sin(a)+1)/2);
     if(k==='suns'){const g=x.createRadialGradient(px,py,0,px,py,sz*2.4);g.addColorStop(0,'#fffbe8');g.addColorStop(.35,'#ffd36b');g.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,sz*2.4,0,7);x.fill();const fl=fx(17,'#ffe9a8');if(fl){x.globalAlpha=.9;stamp(x,fl,px,py,sz*5,t*.2+i)}}
-    else{const img=k==='moons'?im.moon:im['ast'+(i%5)];if(img&&img.complete){x.save();x.translate(px,py);x.rotate(t*.5+i);x.drawImage(img,-sz,-sz,sz*2,sz*2);x.restore()}}}break}
+    else{const img=k==='moons'?im.moon:(L.astc?astT(i%5,L.astc):im['ast'+(i%5)]);if(img&&(img.complete||img.getContext)){x.save();x.translate(px,py);x.rotate(t*.5+i);x.drawImage(img,-sz,-sz,sz*2,sz*2);x.restore()}}}break}
+  case 'pierce':if(fxOK(6,7)){const S=[[0,'#9b8bff',3.8,-.62],[7,'#ff7ad9',2.6,.5],[6,'#c77dff',2.8,2.25]];S.forEach(([img,col,len,ang],j)=>{const st=img===0?fx(6):fx(img,col),dist=j?r*.15:0;
+    if(pass==='back'){x.globalAlpha=.95;stamp(x,st,cx,cy,len*r*(st.width/st.height),ang+Math.PI/2)}
+    else{x.save();x.beginPath();const nx=Math.cos(ang),ny=Math.sin(ang);x.translate(cx,cy);x.rotate(ang);x.rect(r*.15,-r*2,r*3,r*4);x.rotate(-ang);x.translate(-cx,-cy);x.clip();x.globalAlpha=1;stamp(x,st,cx,cy,len*r*(st.width/st.height),ang+Math.PI/2);x.restore()}});}break;
   case 'aura':if(pass==='back'){const c=arg||'#22e5ff',pu=.75+.25*Math.sin(t*2);const g=x.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.75);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.55*pu;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.75,0,7);x.fill();if(fxOK(35,36)){for(let i=0;i<14;i++){const a=R()*6.283+t*.05*(i%2?1:-1),d=r*(1.2+R()*.6);x.globalAlpha=.35+.25*Math.sin(t*2+i);stamp(x,fx(i%2?35:36,c),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.05+R()*.05))}}}
     else if(pass==='front'&&L.space&&fxOK(6,7)){for(let i=0;i<5;i++){const a=R()*6.283,d=r*(1.15+R()*.5),tw=Math.max(0,Math.sin(t*2.2+i*1.7));if(tw<.05)continue;x.globalAlpha=tw;stamp(x,fx(i%2?7:6),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.14+R()*.12))}}break;
   case 'halo':if(pass==='front'&&!L.err&&fxOK(1,26)){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.22;x.globalCompositeOperation='screen';stamp(x,fx(26,harmon(arg||'#fff',L)),cx,cy,r*2.1,ra*.5);x.restore()}
@@ -2137,7 +2141,7 @@ function renderLook(cv,L,t,rf){
   const split=(L.p||[]).includes('split');
   drawParts(x,cx,cy,r,L,t,'back',ra,SRCS?scv:null);
   if(L.img){const g=im[L.img];if(g&&g.complete){const s=r*3,a=g.width/g.height,w=a>1?s:s*a,h=a>1?s/a:s;x.drawImage(g,cx-w/2,cy-h/2,w,h)}}
-  else if(SRCS&&!split){x.save();x.translate(cx,cy);if(L.flip)x.rotate(Math.PI);if(L.flat)x.scale(1,.62);if((L.p||[]).includes('wobble'))x.rotate(Math.sin(t*1.3)*.32);x.drawImage(scv,-r,-r,r*2,r*2);
+  else if(SRCS&&!split&&!L.none){x.save();x.translate(cx,cy);if(L.flip)x.rotate(Math.PI);if(L.flat)x.scale(1,.62);if((L.p||[]).includes('wobble'))x.rotate(Math.sin(t*1.3)*.32);x.drawImage(scv,-r,-r,r*2,r*2);
     x.globalCompositeOperation='screen';let g=x.createRadialGradient(-r*.32,-r*.44,0,-r*.32,-r*.44,r*1.05);g.addColorStop(0,'rgba(255,240,255,.45)');g.addColorStop(.5,'rgba(255,190,240,.06)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();
     g=x.createRadialGradient(0,0,r*.6,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(255,120,220,.4)');x.fillStyle=g;x.fill();
     x.globalCompositeOperation='multiply';g=x.createRadialGradient(r*.45,r*.6,0,r*.45,r*.6,r*1.2);g.addColorStop(0,'rgba(20,10,60,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fill();x.restore()}
@@ -2151,7 +2155,7 @@ function setLook(L){
   curLook=L||{};SRC=texOf(curLook);if(SRC)curTex=tint(SRC,curLook);
   const ew=$('earthWrap');ew.classList.toggle('ruined',!!curLook.img);if(curLook.img)$('ruin').src=IMG[curLook.img];
   earth.style.boxShadow=curLook.g?'0 0 '+(30+50*(curLook.gs||.5))+'px '+curLook.g+', 0 0 '+(10+20*(curLook.gs||.5))+'px '+curLook.g:'';
-  earth.style.opacity=eb.style.opacity=(curLook.p||[]).includes('split')?0:'';
+  earth.style.opacity=eb.style.opacity=((curLook.p||[]).includes('split')||curLook.none)?0:'';
 }
 earth.addEventListener('pointerdown',e=>{if(busy)return;spin=e.clientX;earth.setPointerCapture(e.pointerId);earth.classList.add('grab')});
 let revAcc=0,revStep=0;
