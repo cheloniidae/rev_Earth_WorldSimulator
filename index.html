@@ -1483,6 +1483,79 @@ body:has(#curtain) #bgm,body:has(#curtain) #tg,body:has(#curtain) #tga{visibilit
 
 /* 상단 라이팅 층 높이를 창 높이에 맞춰 불필요한 스크롤 방지 */
 #simw.term2::before,#rpw::before,#lp::before,#pfpop .pfwin::before{height:var(--lh,420px)!important;margin:0 0 calc(-1 * var(--lh,420px))!important}
+
+/* 오브젝트 남은 키워드 배지: 원형 · 창색 */
+.so .kc2{right:-9px!important;top:-9px!important;width:24px!important;min-width:0!important;height:24px!important;padding:0!important;border-radius:50%!important;background:#00e1c3!important;color:#021313!important;font:800 12px/24px "Share Tech Mono",monospace!important;border:2px solid #b8f6ec;box-sizing:content-box;box-shadow:0 0 0 3px rgba(0,225,195,.25),0 0 14px rgba(0,225,195,.9)!important;animation:kcPulse 1.6s ease-in-out infinite}
+@keyframes kcPulse{0%,100%{box-shadow:0 0 0 3px rgba(0,225,195,.25),0 0 12px rgba(0,225,195,.8)}50%{box-shadow:0 0 0 7px rgba(0,225,195,.08),0 0 20px rgba(0,225,195,1)}}
+@media(max-width:640px){.so .kc2{width:20px!important;height:20px!important;font-size:11px!important;line-height:20px!important}}
+
+/* ===== 특수 프로젝트 튜토리얼 ===== */
+#spt{position:absolute;inset:0;z-index:110;background:rgba(0,0,0,.88);display:grid;place-items:center;opacity:0;transition:opacity .35s}
+#spt.on{opacity:1}#spt.out{opacity:0}
+#spt .sptw{position:relative;width:min(520px,90%);padding:22px 24px 18px;background:linear-gradient(180deg,rgba(0,40,36,.92),rgba(2,14,13,.92));border:1px solid rgba(0,225,195,.6);box-shadow:0 0 30px rgba(0,225,195,.25);color:#d8fff8}
+.spth{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(0,225,195,.35);padding-bottom:8px;margin-bottom:12px}
+.spth b{font:700 15px/1 "Share Tech Mono",monospace;letter-spacing:.14em;color:#00e1c3}.spth span{font:12px "Share Tech Mono",monospace;color:#7ff0e1}
+#spt p{font-size:15px;line-height:1.75;margin:0 0 16px;word-break:keep-all}
+.sptb{display:flex;justify-content:flex-end;gap:8px}
+.sptb button{all:unset;cursor:pointer;padding:8px 16px;font:700 13px/1 "Share Tech Mono","Nanum Gothic",sans-serif;letter-spacing:.06em;border:1px solid #00e1c3;color:#00e1c3}
+.sptb .go{background:#00e1c3;color:#021313}.sptb button:hover{filter:brightness(1.2)}
+#spBtn.sptHL{z-index:111!important;outline:2px solid #00e1c3;outline-offset:4px;animation:sptPulse 1.2s ease-in-out infinite}
+@keyframes sptPulse{50%{outline-offset:9px;outline-color:rgba(0,225,195,.3)}}
+/* ===== 특수 이벤트: 드림세터 연애 시뮬레이션 ===== */
+#love{position:absolute;inset:0;z-index:105;opacity:0;transition:opacity .5s}
+#love.on{opacity:1}#love.out{opacity:0}
+#love .lvbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,80,170,.12),rgba(0,0,0,.55) 75%);transition:background 1s}
+#love.blush .lvbg{background:radial-gradient(ellipse at 50% 55%,rgba(255,90,180,.45),rgba(80,0,40,.55) 80%)}
+#love.cold .lvbg{background:rgba(0,0,0,.75);backdrop-filter:grayscale(1)}
+#love .lvbox{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:min(760px,94%);min-height:120px;padding:16px 22px 20px;background:rgba(4,16,15,.88);border:1px solid rgba(255,79,163,.7);box-shadow:0 0 26px rgba(255,79,163,.3);color:#fff;cursor:default}
+#love .lvbox.tap{cursor:pointer}
+.lvhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lvn{color:#ff4fa3;font:700 18px/1 "Share Tech Mono",sans-serif}.lvn small{color:#00e1c3;font-size:12px;margin-left:4px}
+.lvh{display:flex;align-items:center;gap:3px}
+.lvh i{width:20px;height:18px;position:relative;display:block}
+.lvh i svg{position:absolute;inset:0;width:100%;height:100%;fill:rgba(255,79,163,.18);stroke:#ff4fa3;stroke-width:1.4}
+.lvh i::after{content:"";position:absolute;inset:0;background:#ff4fa3;clip-path:inset(0 calc((1 - var(--f))*100%) 0 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.6 3.5 1 6.6 1c2.1 0 4 1.2 5.4 3 1.4-1.8 3.3-3 5.4-3C20.5 1 23 3.6 23 6.8 23 11.5 19 15 12 21Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.6 3.5 1 6.6 1c2.1 0 4 1.2 5.4 3 1.4-1.8 3.3-3 5.4-3C20.5 1 23 3.6 23 6.8 23 11.5 19 15 12 21Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 4px #ff4fa3)}
+.lvh em{font:12px "Share Tech Mono",monospace;color:#ff9fd0;font-style:normal;margin-left:6px;min-width:22px}
+.lvh.bump{animation:lvBump .4s}@keyframes lvBump{40%{transform:scale(1.18)}}
+#lvt{margin:0;font-size:17px;line-height:1.7;min-height:1.7em;white-space:pre-line}
+.lvnx{position:absolute;right:16px;bottom:8px;color:#ff4fa3;font-size:11px;opacity:0}
+.lvbox.tap .lvnx{opacity:1;animation:lvNx 1s infinite}@keyframes lvNx{50%{translate:0 3px}}
+#love .lvch{position:absolute;left:50%;bottom:calc(18px + 140px);translate:-50% 0;display:flex;flex-direction:column;gap:8px;width:min(420px,86%)}
+#love .lvch button{all:unset;cursor:pointer;text-align:center;padding:11px 14px;background:rgba(10,4,12,.88);border:1px solid rgba(255,79,163,.7);color:#ffe3f1;font-size:15px;box-shadow:0 0 12px rgba(255,79,163,.2);animation:lvIn .3s both}
+#love .lvch button:nth-child(2){animation-delay:.05s}#love .lvch button:nth-child(3){animation-delay:.1s}#love .lvch button:nth-child(4){animation-delay:.15s}#love .lvch button:nth-child(5){animation-delay:.2s}#love .lvch button:nth-child(6){animation-delay:.4s}
+#love .lvch button:hover{background:#ff4fa3;color:#1a0010}
+#love .lvch button.sp{background:linear-gradient(90deg,#ff4fa3,#ff9fd0);color:#2a0018;font-weight:800;border-color:#fff;box-shadow:0 0 22px #ff4fa3;animation:lvIn .5s .4s both,lvSp 1s .9s infinite}
+@keyframes lvIn{from{opacity:0;translate:0 8px}}@keyframes lvSp{50%{box-shadow:0 0 34px #ff9fd0}}
+#love.srv .lvbox{border-color:rgba(0,225,195,.7)}
+@media(max-width:640px){#lvt{font-size:15px}#love .lvch button{font-size:14px;padding:9px 12px}#love .lvch{bottom:calc(18px + 130px)}}
+/* 특수 이벤트 엔딩 */
+#evEnd{position:absolute;inset:0;z-index:106;display:grid;place-items:center;background:rgba(0,0,0,.8);opacity:0;transition:opacity .5s;overflow:hidden}
+#evEnd.on{opacity:1}
+#evEnd.love{background:radial-gradient(ellipse at 50% 45%,rgba(255,120,190,.55),rgba(120,0,60,.85))}
+#evEnd .evc{position:relative;width:min(460px,88%);padding:26px 26px 22px;text-align:center;background:linear-gradient(180deg,rgba(0,40,36,.92),rgba(2,14,13,.94));border:1px solid rgba(0,225,195,.6);color:#e8fffb}
+#evEnd.love .evc{background:linear-gradient(180deg,rgba(255,160,205,.95),rgba(255,95,170,.95));border-color:#fff;color:#3a0020;box-shadow:0 0 40px rgba(255,120,190,.8)}
+#evEnd.nolove .evc{filter:grayscale(1)}
+.evk{display:block;font:12px "Share Tech Mono",monospace;letter-spacing:.12em;opacity:.8}
+.eve{font-size:64px;line-height:1;margin:14px 0 6px}
+#evEnd.love .eve{color:#fff;text-shadow:0 0 18px #ff4fa3;animation:evBeat 1s infinite}@keyframes evBeat{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
+#evEnd h2{margin:6px 0 12px;font-size:24px}
+#evEnd p{font-size:14px;line-height:1.7;margin:0 0 10px;word-break:keep-all}
+#evEnd .evm{opacity:.8;font-size:13px}
+#evEnd .evok{all:unset;cursor:pointer;margin-top:8px;padding:9px 34px;font:700 14px/1 "Share Tech Mono",monospace;background:#00e1c3;color:#021313}
+#evEnd.love .evok{background:#fff;color:#ff2d8e}
+#evEnd .hearts{position:absolute;inset:0;pointer-events:none}
+#evEnd .hearts i{position:absolute;bottom:-40px;color:#fff;font-style:normal;text-shadow:0 0 10px #ff4fa3;animation:evUp 5s linear infinite;opacity:.9}
+@keyframes evUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+/* 도감: 특수 이벤트 칸 */
+#ll .gc.evg .evi{font-style:normal;font-size:40px;line-height:1;display:block;margin:14px 0 8px;color:#ff4fa3;text-shadow:0 0 12px #ff4fa3}
+#ll .gc.evg.nolove .evi{color:#9aa;text-shadow:none}
+body:has(#love,#evEnd,#spt) #tg{visibility:hidden!important}
+
+body:has(#love,#evEnd) #me,body:has(#love,#evEnd) #npc,body:has(#love,#evEnd) #bgm{visibility:hidden!important}
+
+@media(max-width:640px){#spt{align-items:start;padding-top:12vh}#spt p{font-size:14px}}
+
+#love .lvbox.narr .lvn{visibility:hidden}#love .lvbox.narr #lvt{text-align:center;font-style:italic;color:#ffb6db;text-shadow:0 0 10px #ff4fa3}
 </style>
 
 </head>
@@ -1842,6 +1915,35 @@ const INTRO_LINES=[
  {"who": "INTRO", "t": "그것이 rev:Earth - WorldSimulator\n이 시뮬레이션 프로그램입니다.", "cue": "earth"},
  {"who": "INTRO", "t": "그리고 프로그램 안에 자신을 복제한 인공지능 'Dream Setter'를 관리자로 임명했습니다.\n'드림세터'를 도와서 지구가 멸망하지 않을 데이터를 찾아봅시다.", "cue": "earth"},
  {"t": "자, 그럼 시뮬레이션을 시작하자.", "cue": "ds"}
+];
+
+// ---------- 특수 이벤트: 드림세터 227번 (시트 '특수 이벤트' 탭과 같은 내용) ----------
+const LOVE={
+ tap:227,
+ tease:{100:'…자꾸 누르네?',200:'…그만 눌러. 기분이 이상해져.',226:'……한 번만 더 누르면.'},
+ intro:['…227번.','이렇게까지 날 누른 사람은 처음이야.','잠깐 시뮬레이션은 멈추고… 너에 대해 조사해 봐도 될까?'],
+ qs:[
+  {t:'좋아하는 지구 있어?',o:[['얼음으로 덮인 지구',5,'차가운 게 좋구나. 기록해 둘게.'],['바다뿐인 지구',5,'파도 소리… 나도 좋아해.'],['전부 다 좋아',8,'욕심쟁이네. 하하.']]},
+  {t:'나랑 이야기하는 거, 재미있어?',o:[['응!',8,'…그렇구나. 다행이다.'],['그럭저럭',2,'그럭저럭이라. 정직하네.'],['…글쎄',-5,'흠. 데이터에 남겨 둘게.']]}
+ ],
+ mid:['그럼… 정식으로 물어볼게.','[ rev:Earth 시뮬레이션 만족도 조사 ]'],
+ scale:['아주 나쁨','나쁨','보통','좋음','아주 좋음'],
+ delta:[-15,-8,0,8,15],
+ react:['…그래.','개선할게.','평범하구나.','고마워.','정말? …고마워.'],
+ survey:['시뮬레이션 결과 화면은 어땠어?','보고서는 읽기 편했어?','관리자 드림세터의 안내는 만족스러웠어?','드림세터의 얼굴은… 어때?'],
+ last:'마지막 질문. 나, 드림세터는… 어때?',
+ special:'진짜 너무 좋음',
+ normal:['응답 고마워. 데이터에 반영할게.','…가끔 또 눌러 줘.'],
+ love:{lines:['……!','*드림세터가 얼굴을 붉힙니다…','*유대가 느껴집니다.','…시뮬레이션에 없던 데이터야. 이건 따로 기록해 둘게.'],t:'연애 시뮬레이팅 지구',d:'관리자 AI와 플레이어 사이에서 예측할 수 없는 유대가 관측되었다. 지구는 여전히 멸망을 향해 가지만, 이 지구의 하늘은 하루 종일 분홍빛이다.',l:'…드림세터 로그에 하트가 왜 이렇게 많지?'},
+ nolove:{lines:['……','알았어. 전부 아주 나쁨이구나.','호감도 데이터가 0이 됐어.'],t:'사랑이 없는 지구',d:'만족도 조사 결과 전 항목 아주 나쁨. 관리자 AI는 감정 데이터를 비활성화했다. 효율은 올라갔지만, 이 지구에서는 아무도 서로를 좋아하지 않는다.',l:'드림세터가 요즘 좀 차가워진 것 같은데. 무슨 일 있었어?'}
+};
+
+// ---------- 특수 프로젝트 튜토리얼 (3단계 진입 시 1회) ----------
+const SPTUT=[
+ {h:'SPECIAL PROJECT',t:'3단계부터는 박사들의 특수 프로젝트를 시뮬레이션할 수 있어.\n각 박사가 실제로 준비하던 프로젝트를 이 시뮬레이터로 재현해 보는 거야.'},
+ {h:'STEP 1 · 보고서 확인',t:'먼저 박사들의 프로젝트 보고서를 확인해.\n화면 왼쪽의 SPECIAL PROJECT 버튼을 누르고, 박사 이름의 [보고서 보기]를 누르면 볼 수 있어.'},
+ {h:'STEP 2 · 키워드 선택',t:'보고서를 참고해서 그 박사가 하려는 일에 맞는 키워드 세 개를 골라.\n소재든 명령이든 상관없어.'},
+ {h:'STEP 3 · 실행',t:'세 개를 고르고 실행하면 그 박사의 프로젝트가 시뮬레이션돼.\n틀리면 얼마나 가까웠는지 신호로 알려 줄게.'}
 ];
 
 // ============================================================
@@ -2659,7 +2761,7 @@ $('rs').onclick=()=>{const b=$('rs');
   clearTimeout(rsT);delete b.dataset.ask;b.textContent='기록 초기화';
   resetAll()};
 function resetAll(){
-  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;save();
+  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.ev;delete D.spTut;D.dsTap=0;save();
   ['log','sim','mg','det','card','shr','ask','rp','actc'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
   try{if(curDoc)closeDoc()}catch(e){}try{if(cur)closeScene()}catch(e){}
   selP=selA=null;spSel=[];selItem=null;revAcc=0;revStep=0;idleOn=false;$('stage').classList.remove('idle','mgon');pfSel=null;
@@ -2822,7 +2924,7 @@ function afterEnding(key,fresh){
   if(ch===2&&seenAct(2)<NEED3)L.push('2단계 데이터 '+seenAct(2)+' / '+NEED3+'. 새 키워드끼리도, 예전 키워드랑도 섞어 봐...');
   if(ch===3&&spDone()===SPK.length&&!D.finale&&mainN()<FIN_N)L.push('박사들 프로젝트는 다 돌려 봤어. 지구 데이터를 '+FIN_N+'개까지 모으면 전체를 정리해 볼 수 있을 것 같아... ('+mainN()+'/'+FIN_N+')');
   if(ch===3&&mainN()<40)L.push('지구 40개를 넘기면… 좀 더 분석해 볼 수 있을 것 같네... ('+mainN()+'/40)');
-  me(fresh?'좋아. 하나 더.':'이미 확인한 데이터야.');
+  me(fresh?(Math.random()<.5?'좋아. 꽤 의미있는 데이터네.':'좋아. 하나 더 찾았네.'):'이미 확인한 데이터야.');
   npc(L,()=>{});setTimeout(checkChapter,400);updHud()
 }
 
@@ -2919,7 +3021,7 @@ function startLines(){
 // 드림세터 · 에이미를 누르면
 // ============================================================
 const DSL=['불렀어?','지구는 정말 아름답지?','희망적인 데이터가 나오면 좋겠네.','흥미로운 반응이네.','궁금한 게 있어? 나는... 에이미를 스캔한 시뮬레이션 AI야. 하하.'];
-const AML=['...화면 잘 보여?','달, 태양, 위성, 소행성… 눌러 보면 다 조사할 수 있어.','실행 키워드 하나로 여러 지구를 만들 수 있으니까... 데이터를 수집해봐...','지구 위에 붙은 핀은 기지야. 지구를 끌어서 돌려 봐...','…잠깐 쉬고와도 될까?'];
+const AML=['화면 잘 보여?','달, 태양, 위성, 소행성… 눌러 보면 다 조사할 수 있어.','실행 키워드 하나로 여러 지구를 만들 수 있으니까... 데이터를 수집해봐...','지구 위에 붙은 핀은 기지야. 지구를 끌어서 돌려 봐...','…잠깐 쉬고와도 될까?'];
 let dsN=0,amN=0;
 {const hit=document.createElement('div');hit.id='avHit';hit.title='Dream Setter';$('stage').appendChild(hit);
  const syncHit=()=>{const a=$('av').getBoundingClientRect(),r=$('stage').getBoundingClientRect();Object.assign(hit.style,{left:(a.left-r.left+a.width*.36)+'px',top:(a.top-r.top+a.height*.12)+'px',width:(a.width*.3)+'px',height:(a.height*.32)+'px'})};
@@ -3095,6 +3197,68 @@ new MutationObserver(()=>{['#simw','#rpw','#lp','#pfpop .pfwin'].forEach(q=>{con
   wrap('showEnding',['#dv']);wrap('openLog',['#lp','#ll']);wrap('openDoc',['#rpw']);
   new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('on')){if(t.id==='rp')top('#rpw');if(t.id==='det')top('#dv');if(t.id==='log')top('#lp','#ll')}})).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
+// ============================================================
+// 특수 프로젝트 튜토리얼 (3단계 진입 시 1회, ?로 다시 안 나옴)
+// ============================================================
+let sptOn=false;
+function spTutorial(){if(sptOn||D.spTut)return;if(busy||$('card').classList.contains('on')||$('actc').classList.contains('on')||(q&&q.length))return setTimeout(spTutorial,600);
+  sptOn=true;busy=true;let i=0;const o=document.createElement('div');o.id='spt';$('stage').appendChild(o);$('spBtn').classList.add('sptHL');
+  const draw=()=>{const p=SPTUT[i],last=i===SPTUT.length-1;
+    o.innerHTML='<div class="sptw uiw"><i class="wt"></i><div class="spth"><b>'+p.h+'</b><span>'+(i+1)+' / '+SPTUT.length+'</span></div><p>'+p.t.replace(/\n/g,'<br>')+'</p><div class="sptb">'+(last?'<button class="sk">나중에</button><button class="go">특수 프로젝트 열기</button>':'<button class="go">다음</button>')+'</div><i class="wb"></i></div>';
+    o.querySelector('.go').onclick=()=>{if(!last){i++;return draw()}end(true)};const sk=o.querySelector('.sk');if(sk)sk.onclick=()=>end(false)};
+  const end=open=>{D.spTut=1;save();o.classList.add('out');$('spBtn').classList.remove('sptHL');setTimeout(()=>{o.remove();sptOn=false;busy=false;if(open)openSp();else me('준비되면 SPECIAL PROJECT 버튼을 눌러.')},350)};
+  draw();requestAnimationFrame(()=>o.classList.add('on'))}
+window.spTutorial=spTutorial;
+// 3단계 대사가 끝난 뒤, 또는 3단계 세이브로 시작했을 때
+{const _cc=checkChapter;checkChapter=function(){_cc.apply(this,arguments);if(chapter()>=3&&(D.chSeen||1)>=3&&!D.spTut)setTimeout(spTutorial,1800)}}
+
+// ============================================================
+// 특수 이벤트: 드림세터를 227번 누르면 시작되는 연애 시뮬레이션
+// ============================================================
+function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[];
+  const o=document.createElement('div');o.id='love';
+  o.innerHTML='<div class="lvbg"></div><div class="lvch" id="lvch"></div><div class="lvbox uiw"><i class="wt"></i><div class="lvhd"><b class="lvn">Dream Setter <small>드림세터</small></b><div class="lvh" id="lvh"></div></div><p id="lvt"></p><span class="lvnx">▼</span><i class="wb"></i></div>';
+  $('stage').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+  const HS='<svg viewBox="0 0 24 22"><path d="M12 21C5 15 1 11.5 1 6.8 1 3.6 3.5 1 6.6 1c2.1 0 4 1.2 5.4 3 1.4-1.8 3.3-3 5.4-3C20.5 1 23 3.6 23 6.8 23 11.5 19 15 12 21Z"/></svg>';
+  const drawH=()=>{const h=$('lvh');h.innerHTML=[0,1,2,3,4].map(i=>{const f=Math.max(0,Math.min(1,(heart-i*20)/20));return '<i style="--f:'+f+'">'+HS+'</i>'}).join('')+'<em>'+Math.round(heart)+'</em>';h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')};
+  const box=o.querySelector('.lvbox'),T=$('lvt'),C=$('lvch');let wait=null;
+  const line=(t,cb)=>{const n=t[0]==='*';box.classList.toggle('narr',n);T.textContent=n?t.slice(1):t;C.innerHTML='';box.classList.add('tap');wait=cb};
+  box.onclick=()=>{if(!wait)return;const w=wait;wait=null;box.classList.remove('tap');w()};
+  const seq=(L,cb)=>{let i=0;const nx=()=>i<L.length?line(L[i++],nx):cb();nx()};
+  const ask=(t,opts,cb)=>{box.classList.remove('narr');T.textContent=t;box.classList.remove('tap');wait=null;C.innerHTML=opts.map((x,i)=>'<button class="'+(x.sp?'sp':'')+'" data-i="'+i+'">'+x.t+'</button>').join('');
+    C.querySelectorAll('button').forEach(b=>b.onclick=()=>{C.innerHTML='';cb(+b.dataset.i)})};
+  const add=d=>{heart=Math.max(0,Math.min(100,heart+d));drawH()};
+  drawH();
+  const casual=(i,cb)=>{if(i>=LOVE.qs.length)return cb();const q2=LOVE.qs[i];ask(q2.t,q2.o.map(x=>({t:x[0]})),k=>{add(q2.o[k][1]);line(q2.o[k][2],()=>casual(i+1,cb))})};
+  const survey=(i,cb)=>{if(i>=LOVE.survey.length)return cb();ask(LOVE.survey[i],LOVE.scale.map(t=>({t})),k=>{answers.push(k);add(LOVE.delta[k]);line(LOVE.react[k],()=>survey(i+1,cb))})};
+  const finish=()=>{o.classList.add('out');setTimeout(()=>{o.remove();if(!$('evEnd'))busy=false},500)};
+  setTimeout(()=>seq(LOVE.intro,()=>casual(0,()=>{o.classList.add('srv');seq(LOVE.mid,()=>survey(0,()=>{
+    const allMin=answers.every(a=>a===0),allMax=answers.every(a=>a===4);
+    const opts=LOVE.scale.map(t=>({t}));if(allMax)opts.push({t:LOVE.special,sp:1});
+    ask(LOVE.last,opts,k=>{
+      if(k===5){heart=100;drawH();o.classList.add('blush');return seq(LOVE.love.lines,()=>{finish();setTimeout(()=>evEnding('love'),450)})}
+      add(LOVE.delta[k]);
+      if(allMin&&k===0){heart=0;drawH();o.classList.add('cold');return seq(LOVE.nolove.lines,()=>{finish();setTimeout(()=>evEnding('nolove'),450)})}
+      line(LOVE.react[k],()=>seq(LOVE.normal,finish))})}))})),500)}
+window.loveEvent=loveEvent;
+
+function evEnding(key){const e=LOVE[key];D.ev=D.ev||{};const fresh=!D.ev[key];D.ev[key]=1;save();busy=true;
+  const o=document.createElement('div');o.id='evEnd';o.className=key;
+  o.innerHTML=(key==='love'?'<div class="hearts">'+Array.from({length:26},(_,i)=>'<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*4).toFixed(2)+'s;font-size:'+(14+Math.random()*26|0)+'px">♥</i>').join('')+'</div>':'')+
+   '<div class="evc uiw"><i class="wt"></i><small class="evk">SPECIAL EVENT · '+(fresh?'새 지구 기록':'기록된 지구')+'</small><div class="eve">'+(key==='love'?'♥':'—')+'</div><h2>'+e.t+'</h2><p>'+e.d+'</p><p class="evm">에이미의 메모: '+e.l+'</p><button class="evok">OK</button><i class="wb"></i></div>';
+  $('stage').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+  o.querySelector('.evok').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();busy=false;if(fresh)npc([key==='love'?'…방금 드림세터 로그가 분홍색으로 가득 찼어. 둘이 무슨 얘기 했어?':'…드림세터 감정 모듈 수치가 0이네. 괜찮은 거야?'])},400)}}
+window.evEnding=evEnding;
+
+// 드림세터 누른 횟수 (저장됨)
+{const hit=$('avHit');if(hit)hit.addEventListener('click',e=>{if(busy)return;D.dsTap=(D.dsTap||0)+1;if(D.dsTap%10===0)save();
+  if(D.dsTap>=LOVE.tap){D.dsTap=0;save();e.stopImmediatePropagation();return loveEvent()}
+  if(LOVE.tease[D.dsTap]){e.stopImmediatePropagation();say(LOVE.tease[D.dsTap])}},true)}
+
+// 도감: 특수 이벤트 지구
+{const _rl=renderLog;renderLog=function(){_rl.apply(this,arguments);if(logTab!=='earth'||!D.ev)return;const ks=['love','nolove'].filter(k=>D.ev[k]);if(!ks.length)return;
+  $('ll').insertAdjacentHTML('beforeend','<div class="sph"><b>SPECIAL EVENT</b><small>'+ks.length+' / 2</small></div>'+['love','nolove'].map(k=>{const ok=D.ev[k];return '<button class="gc evg '+k+(ok?'':' lock')+'" data-ev="'+k+'"><span class="no">EV</span>'+(ok?'<i class="evi">'+(k==='love'?'♥':'—')+'</i><b>'+LOVE[k].t+'</b>':'<i>?</i><b>???</b>')+'<small>특수 이벤트</small></button>'}).join(''));
+  $('ll').querySelectorAll('.evg').forEach(b=>b.onclick=()=>{const k=b.dataset.ev;if(!D.ev[k])return say('드림세터에 대해 더 알아보면 나올지도?');$('log').classList.remove('on');evEnding(k)})}}
 
 </script>
 </body>
