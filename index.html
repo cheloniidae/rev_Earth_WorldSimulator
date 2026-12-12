@@ -1935,7 +1935,7 @@ const LOVE={
  last:'마지막 질문. 나, 드림세터는… 어때?',
  special:'진짜 너무 좋음',
  normal:['응답 고마워. 데이터에 반영할게.','하하. 유익한 시간이었어. 가끔 또 눌러 줘.'],
- love:{lines:['!!!','*드림세터가 얼굴을 붉힙니다…','*유대가 느껴집니다.','이거는 새로운 데이터야. 따로 기록해 둘게.'],t:'연애 시뮬레이팅 지구',d:'둘에게서 예측할 수 없는 유대가 관측되었다. 지구는 여전히 멸망을 향해 가지만, 이 지구의 하늘은 하루 종일 분홍빛이다.',l:'내 스스로를 사랑할 줄 알아야해.'},
+ love:{lines:['!!!','*드림세터가 얼굴을 붉힙니다…','*유대가 느껴집니다.','이거는 새로운 데이터야. 따로 기록해 둘게.'],t:'사랑이 가득한 지구',d:'둘에게서 예측할 수 없는 유대가 관측되었다. 지구는 여전히 멸망을 향해 가지만, 이 지구의 하늘은 하루 종일 분홍빛이다.',l:'내 스스로를 사랑할 줄 알아야해.'},
  nolove:{lines:['흠...','알았어. 전부 아주 나쁨이구나.','우리는 꽤 잘 맞는다고 생각했는데... 안됐네.'],t:'사랑이 없는 지구',d:'만족도 조사 결과 전 항목 아주 나쁨. 드림세터는 감정 데이터를 비활성화했다. 효율은 올라갔지만, 이 지구에서는 아무도 서로를 좋아하지 않는다...',l:'왜 이런 이상한 질문들을 하는거야...? 프로젝트나 계속해...'}
 };
 
@@ -3223,7 +3223,7 @@ window.spTutorial=spTutorial;
 // ============================================================
 // 특수 이벤트: 드림세터를 227번 누르면 시작되는 연애 시뮬레이션
 // ============================================================
-function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[];
+function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[],bestAll=true;
   const o=document.createElement('div');o.id='love';
   o.innerHTML='<div class="lvbg"></div><div class="lvch" id="lvch"></div><div class="lvbox uiw"><i class="wt"></i><div class="lvhd"><b class="lvn">Dream Setter <small>드림세터</small></b><div class="lvh" id="lvh"></div></div><p id="lvt"></p><span class="lvnx">▼</span><i class="wb"></i></div>';
   $('stage').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
@@ -3237,11 +3237,11 @@ function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[];
     C.querySelectorAll('button').forEach(b=>b.onclick=()=>{C.innerHTML='';cb(+b.dataset.i)})};
   const add=d=>{heart=Math.max(0,Math.min(100,heart+d));drawH()};
   drawH();
-  const casual=(i,cb)=>{if(i>=LOVE.qs.length)return cb();const q2=LOVE.qs[i];ask(q2.t,q2.o.map(x=>({t:x[0]})),k=>{add(q2.o[k][1]);line(q2.o[k][2],()=>casual(i+1,cb))})};
+  const casual=(i,cb)=>{if(i>=LOVE.qs.length)return cb();const q2=LOVE.qs[i];ask(q2.t,q2.o.map(x=>({t:x[0]})),k=>{if(q2.o[k][1]<Math.max(...q2.o.map(x=>x[1])))bestAll=false;add(q2.o[k][1]);line(q2.o[k][2],()=>casual(i+1,cb))})};
   const survey=(i,cb)=>{if(i>=LOVE.survey.length)return cb();ask(LOVE.survey[i],LOVE.scale.map(t=>({t})),k=>{answers.push(k);add(LOVE.delta[k]);line(LOVE.react[k],()=>survey(i+1,cb))})};
   const finish=()=>{o.classList.add('out');setTimeout(()=>{o.remove();if(!$('evEnd'))busy=false},500)};
   setTimeout(()=>seq(LOVE.intro,()=>casual(0,()=>{o.classList.add('srv');seq(LOVE.mid,()=>survey(0,()=>{
-    const allMin=answers.every(a=>a===0),allMax=answers.every(a=>a===4);
+    const allMin=answers.every(a=>a===0),allMax=bestAll&&answers.every(a=>a===4);
     const opts=LOVE.scale.map(t=>({t}));if(allMax)opts.push({t:LOVE.special,sp:1});
     ask(LOVE.last,opts,k=>{
       if(k===5){heart=100;drawH();o.classList.add('blush');return seq(LOVE.love.lines,()=>{finish();setTimeout(()=>evEnding('love'),450)})}
