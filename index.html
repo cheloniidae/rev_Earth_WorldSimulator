@@ -2062,6 +2062,11 @@ const fxC={};function fx(n,c){const g=im['fx'+n];if(!g||!g.complete||!g.naturalW
 function stamp(x,img,px,py,w,rot,sy){if(!img)return;const h=w*img.height/img.width;x.save();x.translate(px,py);if(rot)x.rotate(rot);if(sy)x.scale(1,sy);x.drawImage(img,-w/2,-h/2,w,h);x.restore()}
 // 우주 관련 엔딩에만 파란 별 반짝임
 {const SP=['ast','star','moon','comet','gravity','time','monster','ring'];for(const k in E){const L=E[k]&&E[k][3];if(L&&SP.includes(k.split('_')[0]))L.space=1}}
+// 흰색에 가까운 텍스처 색은 엔딩 지구의 색조와 섞어서 어울리게
+const _hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
+const _toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+function lookTone(L){if(L.g)return L.g;if(L.k&&L.k[0])return L.k[0];if(L.h!=null){const h=((210+L.h)%360+360)%360/360,s=.55,l=.6,q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return _toHex([f(h+1/3),f(h),f(h-1/3)].map(v=>v*255))}return null}
+function harmon(c,L){if(!c||c[0]!=='#')return c;const [r,g,b]=_hx(c),l=(Math.max(r,g,b)+Math.min(r,g,b))/510;if(l<.8)return c;const t=lookTone(L);if(!t)return c;const [r2,g2,b2]=_hx(t);return _toHex([r*.5+r2*.5,g*.5+g2*.5,b*.5+b2*.5])}
 const fxOK=(...n)=>n.every(k=>{const g=im['fx'+k];return g&&g.complete&&g.naturalWidth});
 function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
   (L.p||[]).forEach((pp,pi)=>{const[k,arg]=P(pp);const R=rng(pi*977+k.length*131+7);x.save();
@@ -2078,7 +2083,7 @@ function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
     else{const img=k==='moons'?im.moon:im['ast'+(i%5)];if(img&&img.complete){x.save();x.translate(px,py);x.rotate(t*.5+i);x.drawImage(img,-sz,-sz,sz*2,sz*2);x.restore()}}}break}
   case 'aura':if(pass==='back'){const c=arg||'#22e5ff',pu=.75+.25*Math.sin(t*2);const g=x.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.75);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.55*pu;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.75,0,7);x.fill();if(fxOK(35,36)){for(let i=0;i<14;i++){const a=R()*6.283+t*.05*(i%2?1:-1),d=r*(1.2+R()*.6);x.globalAlpha=.35+.25*Math.sin(t*2+i);stamp(x,fx(i%2?35:36,c),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.05+R()*.05))}}}
     else if(pass==='front'&&L.space&&fxOK(6,7)){for(let i=0;i<5;i++){const a=R()*6.283,d=r*(1.15+R()*.5),tw=Math.max(0,Math.sin(t*2.2+i*1.7));if(tw<.05)continue;x.globalAlpha=tw;stamp(x,fx(i%2?7:6),cx+Math.cos(a)*d,cy+Math.sin(a)*d,r*(.14+R()*.12))}}break;
-  case 'halo':if(pass==='front'&&!L.err&&fxOK(1,26)){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.22;x.globalCompositeOperation='screen';stamp(x,fx(26,arg||'#fff'),cx,cy,r*2.1,ra*.5);x.restore()}
+  case 'halo':if(pass==='front'&&!L.err&&fxOK(1,26)){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.22;x.globalCompositeOperation='screen';stamp(x,fx(26,harmon(arg||'#fff',L)),cx,cy,r*2.1,ra*.5);x.restore()}
   if(pass==='back'){x.strokeStyle=arg||'#fff';x.shadowColor=arg||'#fff';x.shadowBlur=r*.15;x.globalAlpha=.8;x.lineWidth=r*.025;x.beginPath();x.arc(cx,cy,r*1.22+Math.sin(t*1.5)*r*.02,0,7);x.stroke();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,r*1.36,0,7);x.stroke()}break;
   case 'spikes':if(pass==='back'){x.fillStyle=arg||'#ff4fa3';x.globalAlpha=.95;for(let i=0;i<16;i++){const a=i/16*6.283+R()*.3+ra*.3,l=r*(1.25+R()*.4),w=.11+R()*.06;
     x.beginPath();x.moveTo(cx+Math.cos(a-w)*r*.92,cy+Math.sin(a-w)*r*.92);x.lineTo(cx+Math.cos(a)*l,cy+Math.sin(a)*l);x.lineTo(cx+Math.cos(a+w)*r*.92,cy+Math.sin(a+w)*r*.92);x.fill()}}break;
@@ -2100,7 +2105,7 @@ function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
   case 'minis':if(sph){const n=+arg||6;for(let i=0;i<n;i++){const a=i/n*6.283+t*.3,rx=r*1.7,px=cx+rx*Math.cos(a),py=cy+rx*.35*Math.sin(a),front=Math.sin(a)>0;if(front!==(pass==='front'))continue;const sz=r*.22;x.globalAlpha=.95;x.drawImage(sph,px-sz,py-sz,sz*2,sz*2)}}break;
   case 'pic':if(pass==='front'){const g=im['face_'+arg];if(g&&g.complete){x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.78;x.drawImage(g,cx-r*.9,cy-r*.85,r*1.8,r*1.8)}}break;
   default:{ // 구 안에 그리는 것들
-    if(pass!=='front')break;x.beginPath();x.arc(cx,cy,r,0,7);x.clip();const c=arg||'#fff';
+    if(pass!=='front')break;x.beginPath();x.arc(cx,cy,r,0,7);x.clip();const c=harmon(arg||'#fff',L);
     if(k==='grid'){const e3=im.fxEarth3;if(e3&&e3.complete&&e3.naturalWidth){x.save();x.globalAlpha=.35;x.globalCompositeOperation='soft-light';x.drawImage(e3,cx-r,cy-r,r*2,r*2);x.restore()}x.strokeStyle=c;x.lineWidth=Math.max(1,r*.012);x.globalAlpha=.6;
       for(let i=0;i<12;i++){const th=i/12*Math.PI+ra%(Math.PI/6),rx=r*Math.abs(Math.sin(th));x.beginPath();x.ellipse(cx,cy,rx,r,0,0,7);x.stroke()}
       for(let la=-60;la<=60;la+=30){const yy=cy+r*Math.sin(la*Math.PI/180)*Math.cos(TILT),w=r*Math.cos(la*Math.PI/180);x.beginPath();x.ellipse(cx,yy,w,w*.14,0,0,7);x.stroke()}}
