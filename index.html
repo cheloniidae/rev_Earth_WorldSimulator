@@ -3306,7 +3306,7 @@ function pjStory2(id,replay,doc,p){
   o.classList.add('nofade');st.appendChild(o);setTimeout(()=>pjCurtain(false),120);
   const sk=document.createElement('button');sk.id='iskip';sk.textContent='SKIP ▸▸';st.appendChild(sk);
   const who=p.n+' 박사',hd='PROJECT // REPORT';
-  const lines=[{who:'ARCHIVE',hd:'SYSTEM // ARCHIVE',t:PJ_STORY.head.replace('{n}',SP_AT[id])},{who,hd,t:doc.t}].concat(doc.b.map(t=>({who,hd,t:t.replace(/\[\[(\w+)\]\]/g,(m,k)=>KW[k]?KW[k].n:k)})));
+  const lines=[{who:'ARCHIVE',hd:'SYSTEM // ARCHIVE',t:PJ_STORY.head.replace('{n}',SP_AT[id])},{who,hd,t:doc.t}].concat(doc.b.filter(t=>t&&t.trim()).map(t=>({who,hd,t:t.replace(/\[\[(\w+)\]\]/g,(m,k)=>KW[k]?KW[k].n:k)})));
   let fin=false;const end=()=>{if(fin)return;fin=true;sk.remove();const v=$('vn'),b=$('vnbox');if(v)v.remove();if(b)b.remove();
     D.spStory=D.spStory||{};D.spStory[id]=1;if(!D.read.includes('pj_'+id))D.read.push('pj_'+id);save();
     pjCurtain(true,()=>{o.remove();pjCurtain(false)});
