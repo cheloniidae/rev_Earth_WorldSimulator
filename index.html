@@ -1658,7 +1658,7 @@ const DECO={
        {x:72,y:74,w:22,h:16,art:'crater',label:'분화구',say:'운석이 파고든 자국. 가장자리 지반이 약해서 접근 금지래.'},
        {x:66,y:30,w:14,h:36,art:'scope',label:'망원경',fn:'scope',say:'망원경이야. 기본 렌즈로는 흐릿하게만 보여. 고배율 렌즈가 있으면 좋겠는데.'},
        {x:22,y:72,w:12,h:18,art:'locker',label:'대원 사물함',fn:'get',item:'keycard',say:'사물함에 출입 카드가 있어. "극지 기지 기록 보관실"이래.'},
-       {x:4,y:6,w:14,h:20,art:'memo',label:'벽 메모',say:'"채굴 관제실 비밀번호 = 위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 바깥 행성 수." 누가 이렇게 적어 놨네.'}],
+       {x:4,y:6,w:14,h:20,art:'memo',label:'벽 메모',say:'"채굴 관제실 비밀번호 = 위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성 수." 누가 이렇게 적어 놨네.'}],
  sun:[{x:84,y:30,w:10,h:40,art:'lever',label:'차광 필터 레버',say:'이걸 내리면 관측소가 태양빛에 그대로 노출돼. 안 건드릴래.'},
       {x:4,y:56,w:20,h:30,art:'spots',label:'흑점 기록지',say:'흑점이 해마다 늘고 있어. 태양도 하나의 별일 뿐이야.'},
       {x:22,y:70,w:16,h:20,art:'spectro',label:'꺼진 분광기',fn:'wire',act:2,say:'분광기야. 전원이 나갔어. 배터리가 있으면 배선을 다시 이어 볼 수 있을 것 같아.'}],
@@ -2359,8 +2359,8 @@ function dataHint(){
 }
 function hint(f){
   if(f==='pw'){if(!saw('벽 메모'))return '비밀번호 힌트가 어딘가 적혀 있을 거야. 달 관측소를 뒤져 볼까?';
-    const n=[saw('태양광 패널')?'위성 패널은 5장':'위성 패널 수는 위성에서',saw('채굴 현장 모니터')?'드릴은 2대':'드릴 수는 이 관제실 모니터에서',saw('탐사대 깃발')?'달 깃발은 3개':'깃발 수는 달에서','바깥 행성은 하늘에 보이는 개수'];
-    return '벽 메모엔 "위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 바깥 행성 수"라고 적혀 있었어. '+n.join(', ')+'.'}
+    const n=[saw('태양광 패널')?'위성 패널은 5장':'위성 패널 수는 위성에서',saw('채굴 현장 모니터')?'드릴은 2대':'드릴 수는 이 관제실 모니터에서',saw('탐사대 깃발')?'달 깃발은 3개':'깃발 수는 달에서','소행성은 지구 주변에 떠 있는 개수'];
+    return '벽 메모엔 "위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성 수"라고 적혀 있었어. '+n.join(', ')+'.'}
   if(f==='word')return D.read.includes('lazRep')?'전파로 받은 코드명이 있었지. 영어로 쳐도, 한글로 쳐도 될 것 같아.':D.read.includes('hum0')?'파라다 박사는 코드명을 종이에 안 남기고 전파로만 보낸다고 했어. 송신 주파수를 알아야 해. 극지 연구 기지에 송신 일지가 있을지도?':'코드명이라… 이 위성 어딘가에 기밀 서류가 있었던 것 같은데. 먼저 그걸 읽어 볼까?';
   if(f==='tune2')return '송신 일지에 162.7 MHz라고 적혀 있었어. 이번엔 다른 주파수야.';
   if(f==='tune')return D.read.includes('sat2')?'위성 보고서에 관제 주파수가 147.3 MHz라고 적혀 있었어. 잡음이 줄어드는 쪽으로 돌려 봐.':'주파수가 어디 기록돼 있을 텐데… 이 위성의 통신 단말 보고서를 먼저 볼까?';
@@ -2404,7 +2404,7 @@ function openWord(){mg('CRYO LOCK','<p class="mgh">플랜 B 코드명을 입력�
   const inp=$('wdIn'),ok=()=>{const v=inp.value.trim().toLowerCase().replace(/\s+/g,'');if(['lazarus','라자루스','나사로'].includes(v))return solved('word');$('wdm').textContent='ACCESS DENIED';inp.classList.add('err');setTimeout(()=>inp&&inp.classList.remove('err'),500);inp.select()};
   $('wdOk').onclick=ok;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});setTimeout(()=>inp.focus(),60)}
 function openPw(){pwIn='';mg('LOCKED TERMINAL','<p class="mgh">네 자리 비밀번호를 입력하세요.</p><div class="pwd" id="pwd"></div><div class="kp2">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div><p class="mgm" id="pwm">힌트는 어딘가의 벽 메모에…</p>');drawPw();
-  $('mgw').querySelectorAll('.kp2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')pwIn=pwIn.slice(0,-1);else if(k==='OK'){if(pwIn==='5233')return solved('pw');$('pwm').textContent='ACCESS DENIED';$('pwd').classList.add('err');setTimeout(()=>$('pwd')&&$('pwd').classList.remove('err'),400);pwIn=''}else if(pwIn.length<4)pwIn+=k;drawPw()})}
+  $('mgw').querySelectorAll('.kp2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')pwIn=pwIn.slice(0,-1);else if(k==='OK'){if(pwIn==='5236')return solved('pw');$('pwm').textContent='ACCESS DENIED';$('pwd').classList.add('err');setTimeout(()=>$('pwd')&&$('pwd').classList.remove('err'),400);pwIn=''}else if(pwIn.length<4)pwIn+=k;drawPw()})}
 function drawPw(){$('pwd').innerHTML=[0,1,2,3].map(i=>'<span>'+(pwIn[i]||'_')+'</span>').join('')}
 
 // ---------- 주파수 맞추기 (위성 통신기) ----------
