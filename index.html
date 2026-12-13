@@ -1637,6 +1637,9 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
 .so.gimg.lsr .lb{left:calc(100% + 5px)!important;right:auto!important;top:50%!important;bottom:auto!important;translate:0 -50%!important}.so.gimg.lsl .lb{left:auto!important;right:calc(100% + 5px)!important;top:50%!important;bottom:auto!important;translate:0 -50%!important}
 #sv:not(.lbready) .so .lb{visibility:hidden!important}
 .so.gimg.lul .lb{left:0!important;right:auto!important;top:auto!important;bottom:calc(100% + 4px)!important;translate:0 0!important}
+.so.gimg.lfix .lb{translate:0 0!important;bottom:auto!important;right:auto!important}
+.so .lb .kc2.kin{position:absolute!important;right:-11px!important;left:auto!important;top:-9px!important;margin:0!important;vertical-align:baseline!important}
+.so .lb:has(.kin){padding-right:12px}.so .lb .kc2.kin{right:-11px!important;top:-9px!important}
 </style>
 
 </head>
@@ -2466,7 +2469,7 @@ function hsAlpha(el,a){const im=el.querySelector('img.spi');if(!im||!im.naturalW
     if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;let u=(x-r.left)/r.width;if(fl)u=1-u;const px=Math.min(d.width-1,Math.floor(u*d.width)),py=Math.min(d.height-1,Math.floor((y-r.top)/r.height*d.height));
     if(d.data[(py*d.width+px)*4+3]>40)n++}
   return n}
-function hsFit(){const sv=$('sv');if(!sv)return;const SW=sv.clientWidth,SH=sv.clientHeight;if(!SW)return;
+function hsFit(){const sv=$('sv');if(!sv)return;const an=document.getAnimations?document.getAnimations().filter(x=>{const t=x.effect&&x.effect.target;return t&&t.nodeType===1&&(t.contains(sv)||sv.contains(t))}).filter(x=>x.playState==='running'&&(x.effect.getComputedTiming().endTime||0)<=1200):[];if(an.length){if(!sv._wa){sv._wa=1;Promise.all(an.map(x=>x.finished.catch(()=>{}))).then(()=>{sv._wa=0;hsFit()})}return}const SW=sv.clientWidth,SH=sv.clientHeight;if(!SW)return;
   const els=[...sv.querySelectorAll('.so.gimg')];let pend=0;
   els.forEach(el=>{const im=el.querySelector('img.spi');if(!im||!im.naturalWidth||im.src.startsWith('data:image/gif')){if(im&&!im.complete){pend++;im.onload=()=>hsFit()}return}
     if(!el.dataset.fit){const L=el.offsetLeft,T=el.offsetTop,W=el.offsetWidth,H=el.offsetHeight,ar=im.naturalWidth/im.naturalHeight;let nw=W,nh=H,nl=L,nt=T;
@@ -2480,24 +2483,37 @@ function hsFit(){const sv=$('sv');if(!sv)return;const SW=sv.clientWidth,SH=sv.cl
   const rectOf=el=>{const im=el.querySelector('img.spi');return (im&&!im.src.startsWith('data:image/gif')?el:el).getBoundingClientRect()};
   const placed=[];
   all.forEach(el=>{const lb=el.querySelector('.lb');if(!lb)return;lb.style.transform='';
-    const fx=HS_LBXY[cur+':'+(lb.firstChild&&lb.firstChild.nodeType===3?lb.firstChild.textContent:lb.textContent).split(' · ')[0]];if(fx){el.classList.remove('la','ltr','ltl','li');const er=el.getBoundingClientRect();lb.style.setProperty('left',(sr.left+fx[0]/100*sr.width-er.left)+'px','important');lb.style.setProperty('top',(sr.top+fx[1]/100*sr.height-er.top)+'px','important');el.classList.add('lfix');placed.push(lb.getBoundingClientRect());return}
+    const nm=(lb.firstChild&&lb.firstChild.nodeType===3?lb.firstChild.textContent:lb.textContent).split(' · ')[0];
+    const fx=HS_LBXY[cur+':'+nm];if(fx){el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');const er=el.getBoundingClientRect();const K=sr.width/sv.offsetWidth||1;lb.style.setProperty('left',(sr.left+fx[0]/100*sr.width-er.left)/K+'px','important');lb.style.setProperty('top',(sr.top+fx[1]/100*sr.height-er.top)/K+'px','important');el.classList.add('lfix');placed.push(lb.getBoundingClientRect());return}
     if(!el.classList.contains('gimg')||el.classList.contains('ring')){placed.push(lb.getBoundingClientRect());return}
-    const own=el.getBoundingClientRect(),behind=HS_FG[cur]&&cur==='moon'&&!(parseInt(el.style.zIndex)>=9);
-    const othersEl=all.filter(o=>o!==el&&o.classList.contains('gimg')&&!o.classList.contains('ring'));const others=othersEl.map(o=>o.getBoundingClientRect());
-    const fk=HS_LBF[cur+':'+(lb.firstChild&&lb.firstChild.nodeType===3?lb.firstChild.textContent:lb.textContent).split(' · ')[0]];const cands=fk?[fk]:behind?['la','lsr','lsl','']:['','la','lsr','lsl'];
+    // 그림의 실제 보이는(불투명) 영역, 화면 안으로 자른 것
+    const er=el.getBoundingClientRect();hsAlpha(el,{left:0,right:0,top:0,bottom:0});let vb=er;const d=el._cv;
+    if(d){if(!el._bb){let x0=d.width,x1=-1,y0=d.height,y1=-1;for(let y=0;y<d.height;y++)for(let x=0;x<d.width;x++)if(d.data[(y*d.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}el._bb=x1<0?null:[x0/d.width,y0/d.height,(x1+1)/d.width,(y1+1)/d.height]}
+      const b=el._bb;if(b){let a0=b[0],a1=b[2];if(el.classList.contains('flip')){a0=1-b[2];a1=1-b[0]}vb={left:er.left+a0*er.width,right:er.left+a1*er.width,top:er.top+b[1]*er.height,bottom:er.top+b[3]*er.height}}}
+    vb={left:Math.max(vb.left,sr.left),right:Math.min(vb.right,sr.right),top:Math.max(vb.top,sr.top),bottom:Math.min(vb.bottom,sr.bottom)};
+    el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');el.classList.add('lfix');
+    lb.style.setProperty('left','0px','important');lb.style.setProperty('top','0px','important');
+    const l0=lb.getBoundingClientRect(),lw=l0.width,lh=l0.height,cx=(vb.left+vb.right)/2,cy=(vb.top+vb.bottom)/2;
+    const P={'':[cx-lw/2,vb.bottom+4],la:[cx-lw/2,vb.top-lh-4],lsr:[vb.right+5,cy-lh/2],lsl:[vb.left-lw-5,cy-lh/2],lul:[vb.left,vb.top-lh-4]};
+    const behind=HS_FG[cur]&&cur==='moon'&&!(parseInt(el.style.zIndex)>=9),fk=HS_LBF[cur+':'+nm];
+    const cands=fk?[fk]:behind?['la','lsr','lsl','']:['','la','lsr','lsl'];
+    const othersEl=all.filter(o=>o!==el&&o.classList.contains('gimg')&&!o.classList.contains('ring'));
     const ov=(a,c)=>Math.max(0,Math.min(a.right,c.right)-Math.max(a.left,c.left))*Math.max(0,Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top));
     let best=null,bs=1e18;
-    cands.forEach((cl,ci)=>{el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');if(cl)el.classList.add(cl);lb.style.transform='';
-      let a=lb.getBoundingClientRect();let dx=0;if(a.left<sr.left+4)dx=sr.left+4-a.left;else if(a.right>sr.right-4)dx=sr.right-4-a.right;
-      if(dx){lb.style.transform='translateX('+dx+'px)';a=lb.getBoundingClientRect()}
-      let s=ci*5;if(a.top<sr.top+2||a.bottom>sr.bottom-2)s+=1e6;
-      othersEl.forEach(o=>s+=hsAlpha(o,a)*4000);s+=hsAlpha(el,a)*4000;sv.querySelectorAll('.kc2').forEach(k=>s+=ov(a,k.getBoundingClientRect())*100);placed.forEach(p=>s+=ov(a,p)*100+(ov({left:a.left-6,right:a.right+6,top:a.top-4,bottom:a.bottom+4},p)>0?2000:0));
-      // 다른 그림이 자기 그림보다 이름표에 더 가까우면 감점
-      const cx=(a.left+a.right)/2,cy=(a.top+a.bottom)/2,dist=q=>Math.hypot(Math.max(q.left-cx,0,cx-q.right),Math.max(q.top-cy,0,cy-q.bottom));
-      const dOwn=dist(own);others.forEach(o=>{if(dist(o)<dOwn-2)s+=3000});
-      if(s<bs){bs=s;best=[cl,dx]}});
-    el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');if(best[0])el.classList.add(best[0]);lb.style.transform=best[1]?'translateX('+best[1]+'px)':'';placed.push(lb.getBoundingClientRect())});
-;sv.classList.add('lbready')}
+    const rowEdge=(y,side)=>{if(!d)return null;const b0=Math.max(0,Math.floor((y-er.top)/er.height*d.height)),b1=Math.min(d.height-1,Math.ceil((y+lh-er.top)/er.height*d.height));let mn=d.width,mx=-1;
+      for(let yy=b0;yy<=b1;yy++)for(let xx=0;xx<d.width;xx++)if(d.data[(yy*d.width+xx)*4+3]>40){if(xx<mn)mn=xx;if(xx>mx)mx=xx}if(mx<0)return null;const fl=el.classList.contains('flip');
+      const L=er.left+(fl?1-(mx+1)/d.width:mn/d.width)*er.width,R=er.left+(fl?1-mn/d.width:(mx+1)/d.width)*er.width;return side>0?Math.min(R,sr.right):Math.max(L,sr.left)};
+    if(d){const yR=P.lsr[1],r=rowEdge(yR,1),l=rowEdge(yR,-1);if(r!=null)P.lsr[0]=r+5;if(l!=null)P.lsl[0]=l-lw-5}
+    cands.forEach((cl,ci)=>{let [x,y]=P[cl];x=Math.min(Math.max(x,sr.left+4),sr.right-4-lw);const a={left:x,top:y,right:x+lw,bottom:y+lh};
+      let s=ci*5;if(y<sr.top+2||y+lh>sr.bottom-2)s+=1e6;
+      othersEl.forEach(o=>s+=hsAlpha(o,a)*4000);s+=hsAlpha(el,a)*4000;
+      sv.querySelectorAll('.kc2').forEach(k=>{if(!lb.contains(k))s+=ov(a,k.getBoundingClientRect())*100});
+      placed.forEach(p=>s+=ov(a,p)*100+(ov({left:a.left-6,right:a.right+6,top:a.top-4,bottom:a.bottom+4},p)>0?2000:0));
+      const mx=(a.left+a.right)/2,my=(a.top+a.bottom)/2,dist=q=>Math.hypot(Math.max(q.left-mx,0,mx-q.right),Math.max(q.top-my,0,my-q.bottom));
+      const dOwn=dist(vb);othersEl.forEach(o=>{const r=o.getBoundingClientRect();if(hsAlpha(o,{left:mx-1,right:mx+1,top:my-1,bottom:my+1})===0&&dist(r)<dOwn-2&&dist(r)<4)s+=600});
+      if(s<bs){bs=s;best=[x,y]}});
+    const K=sr.width/sv.offsetWidth||1;lb.style.setProperty('left',(best[0]-er.left)/K+'px','important');lb.style.setProperty('top',(best[1]-er.top)/K+'px','important');placed.push(lb.getBoundingClientRect())});
+sv.classList.add('lbready')}
 window.addEventListener('resize',()=>setTimeout(hsFit,50));
 function renderScene(){
   if(!cur)return;
