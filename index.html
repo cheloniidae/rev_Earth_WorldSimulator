@@ -3212,7 +3212,11 @@ $('shSave').onclick=async()=>{if(!shBlob)return;if(!dlNS){try{const a=document.c
 $('shCp').onclick=async()=>{try{await navigator.clipboard.writeText(shText);flash('소개 문구를 복사했어. 붙여 넣어 봐!')}catch(e){flash('복사가 막혀 있어. 문구를 직접 선택해서 복사해 줘.')}};
 const GAME_URL='https://cheloniidae.github.io/rev_Earth_WorldSimulator/';
 function openOut(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}
-$('shXt').onclick=()=>{try{navigator.clipboard.writeText(shText+' '+GAME_URL)}catch(e){}openOut('https://x.com/intent/post?text='+encodeURIComponent(shText)+'&url='+encodeURIComponent(GAME_URL))};
+$('shXt').onclick=async()=>{const u='https://x.com/intent/post?text='+encodeURIComponent(shText)+'&url='+encodeURIComponent(GAME_URL);
+  const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);const f=shBlob&&new File([shBlob],shName||'revEarth.png',{type:'image/png'});
+  if(mob&&f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shText+' '+GAME_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let img=false;try{if(shBlob&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':shBlob})]);img=true}}catch(e){}
+  openOut(u);flash(img?'카드 이미지를 복사해 뒀어. X 글쓰기 창에서 Ctrl+V(붙여넣기)하면 이미지가 올라가!':'X 글쓰기 창을 열었어. 이미지는 [이미지 저장]으로 받아서 첨부해 줘.')};
 $('shIg').onclick=async()=>{const f=shBlob&&new File([shBlob],shName||'revEarth.png',{type:'image/png'});
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shText+' '+GAME_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(shText+' '+GAME_URL)}catch(e){}
