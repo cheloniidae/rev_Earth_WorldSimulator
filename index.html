@@ -3310,7 +3310,8 @@ titleScreen();
     if(false&&open){W=Math.min(520,S.width-24);L=S.left+S.width/2;
       if(open.top-S.top>=th+20)T=open.top-th-12;else if(S.bottom-open.bottom>=th+20)T=open.bottom+12;else T=S.bottom-th-12}
     else{const nw=npc&&npc.querySelector('.win'),n=nw?nw.getBoundingClientRect():{right:S.left,bottom:S.top},free=hudL-n.right-24;
-      const cx=S.left+S.width/2,tw=Math.min(520,tg.offsetWidth||520);
+      tg.style.setProperty('max-width','520px','important');const nat=tg.offsetWidth;tg.style.removeProperty('max-width');// 줄바꿈 전 원래 너비로 판단(깜빡임 방지)
+      const cx=S.left+S.width/2,tw=Math.min(520,nat||520);
       if(free>=tw){L=Math.min(Math.max(cx,n.right+12+tw/2),hudL-12-tw/2);T=S.top+10;W=520}// 가운데에 최대한 가깝게
       else if(free>=360){L=n.right+12+free/2;T=S.top+10;W=Math.min(520,free)}
       else{L=S.left+S.width/2;T=Math.max(n.bottom,npc.getBoundingClientRect().bottom)+14;W=Math.min(520,S.width-24)}}
