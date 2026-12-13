@@ -1585,6 +1585,29 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgLove{visibility:hidden!important
 body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgAll{visibility:hidden!important}
 @media(max-width:640px){#dbgAll{top:60px;font-size:10px}}
 #mgw .pwok{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 2px;font-size:13px;color:#9fe;letter-spacing:.05em}#mgw .pwok b{color:#fff;font-size:15px;letter-spacing:.2em}#mgw .pwok button{padding:5px 14px;border:1px solid #2fd3b4;background:rgba(47,211,180,.15);color:#bff;font:inherit;cursor:pointer}#mgw .pwok button:hover{background:rgba(47,211,180,.35)}
+
+#mgw .pwok+.pwok{margin-top:4px}#mgw .pwok button.sec{border-color:#ff4fa3;background:rgba(255,79,163,.15);color:#ffc2e0}#mgw .pwok button.sec:hover{background:rgba(255,79,163,.4)}
+.dbgX{all:unset;position:absolute;left:50%;translate:-50% 0;z-index:96;cursor:pointer;padding:5px 10px;border:1px dashed #ff4fa3;color:#ff9fd0;background:rgba(255,79,163,.08);font:11px "Share Tech Mono",monospace;letter-spacing:.1em}
+#dbgTrue{top:104px}#dbgBad{top:136px}#dbgLW{top:168px}.dbgX:hover{background:#ff4fa3;color:#fff}
+body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!important}
+#finale .fti em.fet{display:block;font-style:normal;margin-top:22px;font:12px "Share Tech Mono",monospace;letter-spacing:.5em;color:#ffd36b;text-shadow:0 0 12px rgba(255,190,60,.7);opacity:0;transition:opacity 1.2s}
+#finale.end .fti em.fet{opacity:1}
+/* 배드 엔딩 */
+#stage.bad #earthWrap,#stage.bad #stars,#stage.bad #amb{filter:saturate(.35) hue-rotate(-30deg) brightness(.75) contrast(1.2)}
+#stage.bad #av,#stage.bad #avb,body:has(#vn) #stage.bad #me #av{filter:brightness(.18) saturate(0) drop-shadow(3px 0 0 rgba(255,40,60,.8)) drop-shadow(-3px 0 0 rgba(0,225,195,.5))!important;animation:dsc .18s steps(2) infinite}
+#badfx{position:absolute;inset:0;z-index:80;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,40,.07) 0 2px,transparent 2px 5px),radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 35%,rgba(70,0,10,.75));animation:bfl 2.4s steps(1) infinite}
+@keyframes bfl{0%,100%{opacity:1}47%{opacity:.6}49%{opacity:1}83%{opacity:.75;transform:translateX(3px)}85%{transform:none}}
+#vn.bad~#vnbox .vnb,#vnbox.bad .vnb{border-color:#ff3048}
+#stage.bdie #earthWrap{animation:bdie 2.6s ease-in forwards}
+@keyframes bdie{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.06) translateX(-4px);filter:brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4)}55%{transform:scale(1.1) translateX(4px);filter:brightness(2.4) sepia(1) hue-rotate(-40deg) saturate(5)}100%{transform:scale(1.8);opacity:0;filter:brightness(5) blur(10px)}}
+#stage.bdie::after{content:'';position:absolute;inset:0;z-index:150;background:#fff;opacity:0;animation:bflash 2.6s forwards;pointer-events:none}
+@keyframes bflash{0%,55%{opacity:0}75%{opacity:.9}100%{opacity:0;background:#000}}
+#badEnd{position:absolute;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;opacity:0;transition:opacity 1.6s;cursor:pointer;padding:24px}
+#badEnd.on{opacity:1}
+#badEnd small{font:13px "Share Tech Mono",monospace;letter-spacing:.6em;color:#ff3048;text-shadow:0 0 12px rgba(255,48,72,.7)}
+#badEnd b{font-family:"Orbit","Nanum Gothic Coding",sans-serif;font-size:clamp(22px,4.4vmin,40px);color:#f2e6e8;letter-spacing:.12em;text-shadow:0 0 18px rgba(255,48,72,.5)}
+#badEnd i{font-style:normal;color:#b9a3a7;font-size:clamp(12px,2vmin,16px);letter-spacing:.06em;max-width:560px;line-height:1.7}
+#badEnd .bec{margin-top:26px;font:11px "Share Tech Mono",monospace;color:#6d5a5d;letter-spacing:.2em;animation:bfl 2.4s steps(1) infinite}
 </style>
 
 </head>
@@ -1625,12 +1648,13 @@ const KW={
   amy:{n:'에이미',t:'P',act:3}, ds:{n:'드림세터',t:'P',act:3}, earth:{n:'지구',t:'P',act:3},
   fuel:{n:'에너지원',t:'A',act:1}, break:{n:'파괴',t:'A',act:1}, grow:{n:'성장',t:'A',act:1},
   fuse:{n:'합성',t:'A',act:2}, graft:{n:'이식',t:'A',act:2}, cool:{n:'냉각',t:'A',act:2},
-  copy:{n:'복제',t:'A',act:3}, seal:{n:'봉인',t:'A',act:3}, off:{n:'끄기',t:'A',act:3}, reset:{n:'리셋',t:'A',act:3}
+  copy:{n:'복제',t:'A',act:3}, seal:{n:'봉인',t:'A',act:3}, off:{n:'끄기',t:'A',act:3}, reset:{n:'리셋',t:'A',act:3}, love:{n:'사랑',t:'A',act:9}
 };
 // 받침 유무로 조사 고르기 (을/를, 과/와)
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xac00;return w+((c>=0&&c<11172&&c%28)?a:b)};
 // 실행 키워드별 문장 틀
 const TPL={
+  love:p=>jo(p,'을','를')+' 사랑한다',
   fuel:p=>jo(p,'을','를')+' 에너지원으로 삼는다', break:p=>jo(p,'을','를')+' 파괴한다', grow:p=>jo(p,'을','를')+' 성장시킨다',
   fuse:p=>jo(p,'과','와')+' 지구를 합성한다', graft:p=>jo(p,'을','를')+' 지구에 이식한다',
   copy:p=>jo(p,'을','를')+' 복제한다', seal:p=>jo(p,'을','를')+' 봉인한다',
@@ -1683,6 +1707,14 @@ const DOCS=[
   b:['[관제 위성 · 162.7 MHz] 암호 송신 1건 수신.','발신: 파라다. 내용: 플랜 B 캡슐 코드명.','코드명은 LAZARUS(라자루스). 죽었다가 나흘 만에 다시 걸어 나온 사람의 이름이다.','수신 즉시 이 기록을 지울 것.']},
  {id:'bhRep',hidden:1,no:'OBS-BH',t:'관측 기록: 일그러진 하늘',by:'ivanova',cls:'관측',date:'D-0',
   b:['메인 관측창에 블랙홀의 중력 렌즈 현상이 잡혔다. 뒤쪽 별빛이 고리처럼 휘어 보인다.','블랙홀 주변에서 뿜어져 나오는 제트에서 511keV 감마선이 잡혔다. 전자가 짝꿍 [[time]]인 양전자와 만나 쌍소멸할 때만 나오는 신호.','우리 은하 중심에서도 같은 신호가 실제로 관측된다. 반면 인류가 실험실에서 만든 반물질은 지금까지 다 합쳐도 수 나노그램뿐이다.']},
+ {id:'amyRep',hidden:1,no:'REV-000',t:'[프로젝트 기획서] rev:Earth',by:'amy',cls:'프로젝트 기획',date:'D-1,900',
+  b:['목표: 지구 멸망 시나리오를 전부 시뮬레이션한다. 그중 멸망을 막을 수 있는 단 하나의 경로를 찾는다.','방법: 에이미의 뇌를 스캔해 만든 AI, Dream Setter가 가상의 지구를 끝없이 만들고 실험한다. 현실 하루에 약 17,000회.','참여: 이바노바, 와이랏, 페드로, 준, 에볼린, 파라다 박사. 각자의 분야에서 특수 프로젝트를 설계한다.','현재 분석으로 예상되는 멸망 시기는 2327년.','그래도 아주 작은 가능성이라도 보인다면, 멸망을 막을 수 있을지도 모른다.','지구는 우리의 [고향]이니까.']},
+ {id:'amySec1',hidden:1,no:'AMY-S1',t:'에이미의 기밀문서 1',by:'amy',cls:'기밀',date:'D-1,910',
+  b:['지구 수명 최종 분석. 예상 멸망 시기 2327년. 변수를 바꿔 다시 돌려도 지구가 멸망할 확률은 99.9999999...%.','사실 가장 간단한 답이 있다. 지구를 떠나는 것.','이바노바 박사가 지구를 떠나자고 제안했다. 작은 우주선 여러 척을 띄워 그 안에 유전자 정보와 전뇌 이주 데이터, 백업 데이터를 나눠 싣자는 계획이었다.','떠날 수 있는 가능성은 충분했다.','기각. 기각. 기각. 에이미 박사는 지구를 떠나는 모든 제안을 기각했다.']},
+ {id:'amySec2',hidden:1,no:'AMY-S2',t:'에이미의 기밀문서 2',by:'amy',cls:'기밀',date:'D-1,905',
+  b:['지구의 사람들도 지구를 떠나는 걸 원하지 않을 것이다.','우주선 안에서 살아남은 유전자와 데이터가 인류라고 할 수 있을까. 지구가 없는 인류는 살아남은 게 아니다.','지구는 계속되어야 한다. 반드시.','시뮬레이션을 더 돌린다. 백만 번이든, 천만 번이든. 지구가 살아남는 답이 나올 때까지.','(메모 아래쪽에 같은 문장이 여러 번 덧쓰여 있다. "지구를 포기하지 않는다.")']},
+ {id:'finalT',hidden:1,no:'DS-TRUE',t:'rev:Earth 분석 보고 — 수정본',by:'ds',cls:'최종 분석',date:'D-0',
+  b:['지구 데이터 수집 완료. 박사들의 특수 프로젝트 6건 검토 완료.','결론: 박사들의 시뮬레이션에서 희망을 찾았다.','특수 프로젝트를 계속 실행하면 지구의 수명을 1년, 10년, 잘하면 100년 더 늘릴 수 있을지도 모른다.','시뮬레이션을 계속한다. — Dream Setter']},
  {id:'final',hidden:1,no:'DS-FINAL',t:'rev:Earth 중간 분석 보고',by:'ds',cls:'최종 분석',date:'D-0',
   b:['지금까지 돌린 시뮬레이션 전부를 다시 정리했다. 결과는 하나도 빠짐없이 멸망이었다.','다만 박사들의 특수 프로젝트 여섯 개는 달랐다. 멸망을 막지는 못했지만, 다른 모든 시뮬레이션보다 멸망 시점을 뒤로 미뤘다.','남은 시간은 약 100년. 이 프로젝트들을 실제로 실행하면 그 시간을 더 늘릴 수 있다.','그러니 아직 끝이 아니다. 프로젝트를 실행해 시간을 벌고, 그 시간 안에 다음 답을 찾는다.','시뮬레이션을 계속한다. — Dream Setter']},
  {id:'pressRep',hidden:1,no:'PRS-9',t:'심해 압력 기록',by:'jun',cls:'관측',date:'D-1,650',
@@ -1942,6 +1974,7 @@ const LOVE={
  last:'마지막 질문. 나, 드림세터는… 어때?',
  special:'진짜 너무 좋음',
  normal:['응답 고마워. 데이터에 반영할게.','하하. 유익한 시간이었어. 가끔 또 눌러 줘.'],
+ loveworld:{lines:['그렇습니다.','생명의 존속보다 중요한 것은 이 끈끈함...','사랑, 우정, 희망... 이런 것들이죠.','자, 마지막까지 사랑합시다!'],t:'LOVE WORLD',d:'시뮬레이션 판정 불가. 지구는 여전히 멸망하지만, 마지막 순간까지 모두가 서로를 사랑했다.',l:'...이걸 보고서에 어떻게 쓰라는 거야.'},
  love:{lines:['!!!','*드림세터가 얼굴을 붉힙니다…','*유대가 느껴집니다.','이거는 새로운 데이터야. 따로 기록해 둘게.'],t:'사랑이 가득한 지구',d:'둘에게서 예측할 수 없는 유대가 관측되었다. 지구는 여전히 멸망을 향해 가지만, 이 지구의 하늘은 하루 종일 분홍빛이다.',l:'내 스스로를 사랑할 줄 알아야해.'},
  nolove:{lines:['흠...','알았어. 전부 아주 나쁨이구나.','우리는 꽤 잘 맞는다고 생각했는데... 안됐네.'],t:'사랑이 없는 지구',d:'만족도 조사 결과 전 항목 아주 나쁨. 드림세터는 감정 데이터를 비활성화했다. 효율은 올라갔지만, 이 지구에서는 아무도 서로를 좋아하지 않는다...',l:'왜 이런 이상한 질문들을 하는거야...? 프로젝트나 계속해...'}
 };
@@ -2416,7 +2449,7 @@ function openDoc(id){
   $('rpx').onclick=closeDoc;$('rp').classList.toggle('pj',d.cls==='특수 프로젝트');if(id==='final'&&!BGM.paused)bgmFadeOut();$('rp').classList.add('on');$('rpw').scrollTop=0;requestAnimationFrame(()=>{fixBreaks($('rpw'));$('rpw').scrollTop=0});setTimeout(tutMark,0)
 }
 function updDocFoot(){const d=findDoc(curDoc);if(!d)return;const ks=docKws(d),n=ks.filter(k=>D.kw.includes(k)).length,f=document.querySelector('#rpw .tf');if(f)f.innerHTML='<span>KEYWORD '+n+' / '+ks.length+'</span><span>'+(n===ks.length?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span>';setTimeout(tutMark,0)}
-function closeDoc(){const wasFinal=curDoc==='final';$('rp').classList.remove('on');curDoc=null;if(wasFinal)setTimeout(finale,300);renderScene();tutMark()}
+function closeDoc(){const wasFinal=curDoc==='final'||curDoc==='finalT';$('rp').classList.remove('on');curDoc=null;if(wasFinal)setTimeout(finale,300);renderScene();tutMark()}
 $('rp').addEventListener('pointerdown',e=>{if(e.target===$('rp'))closeDoc()});
 function collect(k,el){
   if(D.kw.includes(k))return flash(KW[k].n+' — 이미 모은 키워드야.');
@@ -2484,7 +2517,7 @@ function doFn(o){
   if(f==='tune'&&D.done.tune){if(t2ok()){openTune(1627,'tune2');return say(hint('tune2'))}if(D.done.tune2)return openDoc('lazRep');if(chapter()>=3)return say(TX3HINT)}
   if(f==='scope'&&D.done.scope){openScope();return say('드래그해서 하늘을 둘러봐. 신호가 잡히는 천체를 눌러 보자.')}
   if(f==='word'){openWord();return say(D.done.word?'냉동 캡슐은 이미 열었어. 코드명은 LAZARUS야.':hint('word'))}
-  if(f==='pw'){openPw();return say(D.done.pw?'관제 컴퓨터는 이미 열었어. 비밀번호는 5236이야.':hint('pw'))}
+  if(f==='pw'){openPw();return say(D.done.pw?'관제 컴퓨터는 이미 열었어. 비밀번호는 5236이야.'+(D.done.amy1?'':''):hint('pw'))}
   if(D.done[f])return openDoc(FNDOC[f]);
   if(f==='tune'){openTune();return say(hint('tune'))}
   if(f==='wire'){openWire();return say(hint('wire'))}
@@ -2559,11 +2592,14 @@ function openScope(){
     if(t.doc){setTimeout(()=>{say(t.say);openDoc(t.doc);b.classList.remove('lock');$('scm').textContent='SCANNING…'},650)}else say(t.msg)});
   v.addEventListener('pointercancel',()=>drag=null);
 }
-function openWord(){mg('CRYO LOCK','<p class="mgh">플랜 B 코드명을 입력하세요. (영문 · 한글)</p><div class="wdbox"><input id="wdIn" class="wdin" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="CODE NAME"><button id="wdOk" type="button">OK</button></div>'+(D.done.word?'<div class="pwok"><span>코드명: <b>LAZARUS</b></span><button id="wdDoc">문서</button></div><p class="mgm" id="wdm"></p>':'<p class="mgm" id="wdm">힌트는 기밀 서류에…</p>'));if($('wdDoc'))$('wdDoc').onclick=()=>{closeMg();openDoc(FNDOC.word)};
-  const inp=$('wdIn'),ok=()=>{const v=inp.value.trim().toLowerCase().replace(/\s+/g,'');if(['lazarus','라자루스','나사로'].includes(v))return solved('word');$('wdm').textContent='ACCESS DENIED';inp.classList.add('err');setTimeout(()=>inp&&inp.classList.remove('err'),500);inp.select()};
+function openWord(){mg('CRYO LOCK','<p class="mgh">플랜 B 코드명을 입력하세요. (영문 · 한글)</p><div class="wdbox"><input id="wdIn" class="wdin" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="CODE NAME"><button id="wdOk" type="button">OK</button></div>'+(D.done.word||D.done.amy2?okRows([D.done.word&&['코드명','LAZARUS',FNDOC.word,'문서'],D.done.amy2&&['에이미','HOMETOWN','amySec2','기밀']])+'<p class="mgm" id="wdm"></p>':'<p class="mgm" id="wdm">힌트는 기밀 서류에…</p>'));okBind();
+  const inp=$('wdIn'),ok=()=>{const v=inp.value.trim().toLowerCase().replace(/\s+/g,'');if(['lazarus','라자루스','나사로'].includes(v))return solved('word');if(['hometown','홈타운','고향'].includes(v))return amySolved('amy2','amySec2');$('wdm').textContent='ACCESS DENIED';inp.classList.add('err');setTimeout(()=>inp&&inp.classList.remove('err'),500);inp.select()};
   $('wdOk').onclick=ok;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});setTimeout(()=>inp.focus(),60)}
-function openPw(){pwIn='';mg('LOCKED TERMINAL','<p class="mgh">네 자리 비밀번호를 입력하세요.</p><div class="pwd" id="pwd"></div><div class="kp2">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>'+(D.done.pw?'<div class="pwok"><span>비밀번호: <b>5236</b></span><button id="pwDoc">문서</button></div><p class="mgm" id="pwm"></p>':'<p class="mgm" id="pwm">힌트는 어딘가의 벽 메모에…</p>'));drawPw();if($('pwDoc'))$('pwDoc').onclick=()=>{closeMg();openDoc(FNDOC.pw)};
-  $('mgw').querySelectorAll('.kp2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')pwIn=pwIn.slice(0,-1);else if(k==='OK'){if(pwIn==='5236')return solved('pw');$('pwm').textContent='ACCESS DENIED';$('pwd').classList.add('err');setTimeout(()=>$('pwd')&&$('pwd').classList.remove('err'),400);pwIn=''}else if(pwIn.length<4)pwIn+=k;drawPw()})}
+function okRows(rs){return rs.filter(Boolean).map(r=>'<div class="pwok"><span>'+r[0]+': <b>'+r[1]+'</b></span><button data-doc="'+r[2]+'"'+(r[3]==='기밀'?' class="sec"':'')+'>'+r[3]+'</button></div>').join('')}
+function okBind(){$('mgw').querySelectorAll('.pwok button').forEach(b=>b.onclick=()=>{closeMg();openDoc(b.dataset.doc)})}
+function amySolved(k,doc){const fresh=!D.done[k];D.done[k]=1;save();closeMg();if(window.glitch)glitch(400,16);setTimeout(()=>{renderScene();openDoc(doc);if(fresh)setTimeout(()=>me(k==='amy1'?'…에이미의 기밀문서? 이런 게 숨겨져 있었어?':'또 에이미의 기밀문서야. 에이미… 이걸 왜 숨겼어?'),600)},300)}
+function openPw(){pwIn='';mg('LOCKED TERMINAL','<p class="mgh">네 자리 비밀번호를 입력하세요.</p><div class="pwd" id="pwd"></div><div class="kp2">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>'+(D.done.pw||D.done.amy1?okRows([D.done.pw&&['비밀번호','5236',FNDOC.pw,'문서'],D.done.amy1&&['에이미','2327','amySec1','기밀']])+'<p class="mgm" id="pwm"></p>':'<p class="mgm" id="pwm">힌트는 어딘가의 벽 메모에…</p>'));drawPw();okBind();
+  $('mgw').querySelectorAll('.kp2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')pwIn=pwIn.slice(0,-1);else if(k==='OK'){if(pwIn==='5236')return solved('pw');if(pwIn==='2327')return amySolved('amy1','amySec1');$('pwm').textContent='ACCESS DENIED';$('pwd').classList.add('err');setTimeout(()=>$('pwd')&&$('pwd').classList.remove('err'),400);pwIn=''}else if(pwIn.length<4)pwIn+=k;drawPw()})}
 function drawPw(){$('pwd').innerHTML=[0,1,2,3].map(i=>'<span>'+(pwIn[i]||'_')+'</span>').join('')}
 
 // ---------- 주파수 맞추기 (위성 통신기) ----------
@@ -2696,18 +2732,20 @@ const ICON={
  moss:'<circle cx="32" cy="32" r="10"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7"/>',
  ring:'<path d="M26 8h12M28 8v16L14 50a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L36 24V8"/><path d="M19 42h26"/><circle cx="28" cy="48" r="2"/><circle cx="37" cy="46" r="1.5"/>',
  monster:'<path d="M8 46c8-16 18 6 26-8s16-20 22-10M8 46c4 6 10 6 14 2"/><circle cx="52" cy="26" r="7"/><path d="M50 24h2"/>',
- amy:'<path d="M14 58L32 8L50 58M21 40h22" stroke-width="6" stroke-linejoin="miter"/>',
+ amy:'<path d="M14 58L32 8L50 58M21 40h22" stroke-width="6" stroke-linejoin="miter"/>',love:'<path d="M32 54L13 35A11 11 0 0 1 32 17A11 11 0 0 1 51 35Z" stroke-width="5" stroke-linejoin="round"/>',
  ds:'<rect x="6" y="8" width="52" height="36" rx="2"/><path d="M24 58h16M32 44v14"/><path d="M20 20v10M44 20v10M24 36h16" stroke-width="5"/><path d="M58 18h4M2 18h4M58 30h4M2 30h4"/>',
  cool:'<path d="M32 6v52M10 19l44 26M10 45l44-26"/><circle cx="32" cy="32" r="8"/>',
  off:'<path d="M32 8v22"/><path d="M20 16a20 20 0 1 0 24 0"/>',
  reset:'<path d="M50 32a18 18 0 1 1-6-13"/><path d="M46 8v12H34"/>',
  seal:'<rect x="14" y="28" width="36" height="28" fill="#fff"/><path d="M22 28V20a10 10 0 0 1 20 0v8" stroke="#fff" stroke-width="5" fill="none"/><circle cx="32" cy="40" r="4" fill="#ff4fa3"/><path d="M32 42v6" stroke="#ff4fa3" stroke-width="3"/>'
 };
-const kcard=(k,cls)=>{const got=D.kw.includes(k),t=KW[k].t;return '<button class="kcd '+t+(got?'':' back')+(cls||'')+'" data-k="'+k+'"'+(got?'':' disabled')+'><span class="kt">'+(t==='P'?'PROJECT':'ACTION')+'</span><svg viewBox="0 0 64 64">'+(got?ICON[k]:'<text x="32" y="44" text-anchor="middle" font-size="34" fill="#2f6bff" font-family="Black Ops One">?</text>')+'</svg><b>'+(got?KW[k].n:'???')+'</b>'+(got&&!D.kwSeen.includes(k)?'<em></em>':'')+'</button>'};
+const loveOn=()=>!!(D.ev&&D.ev.love);
+const kcard=(k,cls)=>{const got=D.kw.includes(k)||(k==='love'&&loveOn()),t=KW[k].t;return '<button class="kcd '+t+(got?'':' back')+(cls||'')+'" data-k="'+k+'"'+(got?'':' disabled')+'><span class="kt">'+(t==='P'?'PROJECT':'ACTION')+'</span><svg viewBox="0 0 64 64">'+(got?ICON[k]:'<text x="32" y="44" text-anchor="middle" font-size="34" fill="#2f6bff" font-family="Black Ops One">?</text>')+'</svg><b>'+(got?KW[k].n:'???')+'</b>'+(got&&!D.kwSeen.includes(k)?'<em></em>':'')+'</button>'};
 let selP=null,selA=null;
 function openSim(){if(busy)return;simMode='main';$('sim').classList.remove('spm');if(cur)closeScene();if(curDoc)closeDoc();$('sim').classList.add('on');if(D.tut===4)tut(5);renderSim()}
 function closeSim(){$('sim').classList.remove('on');D.kwSeen=[...D.kw];save();updHud();tutMark()}
 let simMode='main',spSel=[];
+const amyRepOn=()=>SPK.every(id=>D.spStory&&D.spStory[id]);
 const spDone=()=>SPK.filter(id=>D.seen.has('sp_'+id)).length;
 const spOpen=id=>mainN()>=SP_AT[id]||D.seen.has('sp_'+id);
 function renderSp(){
@@ -2739,11 +2777,11 @@ function runSp(){
   save();ending('xs')
 }
 function renderSim(){if(simMode==='sp')return renderSp();
-  if(selP&&!D.kw.includes(selP))selP=null;if(selA&&!D.kw.includes(selA))selA=null;
+  if(selP&&!D.kw.includes(selP))selP=null;if(selA&&!D.kw.includes(selA)&&!(selA==='love'&&loveOn()))selA=null;
   const key=selP&&selA?(ALIAS[selP+'_'+selA]||selP+'_'+selA):null,seen=key&&D.seen.has(key),failed=key&&D.fail.includes(key);
   const slot=(k,t)=>k?kcard(k,' big in'):'<div class="kcd big empty '+t+'"><span class="kt">'+(t==='P'?'PROJECT':'ACTION')+'</span><svg viewBox="0 0 64 64"><path d="M32 18v28M18 32h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><b>'+(t==='P'?'무엇을':'어떻게')+'</b></div>';
   const sent=key?TPL[selA](KW[selP].n):'소재 하나, 명령 하나를 고르면 프로젝트 문장이 완성돼';
-  const vis=t=>Object.keys(KW).filter(k=>KW[k].t===t&&KW[k].act<=Math.max(chapter(),D.kw.includes(k)?3:0)&&(k!=='earth'||D.kw.includes(k)));
+  const vis=t=>Object.keys(KW).filter(k=>k==='love'?t==='A'&&loveOn():KW[k].t===t&&KW[k].act<=Math.max(chapter(),D.kw.includes(k)?3:0)&&(k!=='earth'||D.kw.includes(k)));
   $('simw').innerHTML='<button id="simx" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="simh"><b>PROJECT SIMULATOR</b><span>'+ACTN[chapter()]+' · 지구 '+mainN()+'/'+EK.length+'</span></div>'
    +'<div class="combo"><div class="table"><div class="slotp">'+slot(selP,'P')+'</div><div class="plus">+</div><div class="slota">'+slot(selA,'A')+'</div></div>'
    +'<p class="sent'+(key?' on':'')+'">'+(key?'“'+sent+'”':sent)+'</p>'
@@ -2794,8 +2832,8 @@ function renderLog(){$('log').querySelectorAll('#pfpop').forEach(n=>n.remove());
           $('ll').querySelectorAll('.pc:not(.lk)').forEach(b=>b.onclick=()=>{pfSel=b.dataset.c;renderLog()})
     $('log').querySelectorAll('#pfpop').forEach(n=>n.remove());
     if(pfSel){const p=PEOPLE.find(x=>x.id===pfSel),rs=pRows(p);
-      const pop=document.createElement('div');pop.id='pfpop';pop.innerHTML='<div class="pfwin"><button id="pfx" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button><div id="ll2">'+'<div class="pfd"><div class="pc">'+card(p,1)+'</div><div><h3>'+pNm(p)[0]+'<small class="ko">'+pNm(p)[1]+'</small></h3><div class="sub">'+p.sub+'</div><ul class="pfr">'+rs.map(r=>r?'<li><b>'+r[0]+'</b>'+r[1].replace(/\n/g,'<br>')+'</li>':'<li class="no"><b>???</b>관련 보고서를 더 찾아봐.</li>').join('')+'</ul></div>'+(SPROJ[p.id]&&spOpen(p.id)?'<div class="pfa"><button id="pfj" title="프로젝트 보고서"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h8"/></svg><span>PROJECT <br>REPORT</span></button></div>':'')+'</div>'+'</div></div>';$('log').appendChild(pop);
-      const close=()=>{pfSel=null;pop.remove()};$('pfx').onclick=close;pop.onclick=ev=>{if(ev.target===pop)close()};if($('pfj'))$('pfj').onclick=()=>openDoc('pj_'+p.id)}
+      const pop=document.createElement('div');pop.id='pfpop';pop.innerHTML='<div class="pfwin"><button id="pfx" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button><div id="ll2">'+'<div class="pfd"><div class="pc">'+card(p,1)+'</div><div><h3>'+pNm(p)[0]+'<small class="ko">'+pNm(p)[1]+'</small></h3><div class="sub">'+p.sub+'</div><ul class="pfr">'+rs.map(r=>r?'<li><b>'+r[0]+'</b>'+r[1].replace(/\n/g,'<br>')+'</li>':'<li class="no"><b>???</b>관련 보고서를 더 찾아봐.</li>').join('')+'</ul></div>'+((SPROJ[p.id]&&spOpen(p.id))||(p.id==='amy'&&amyRepOn())?'<div class="pfa"><button id="pfj" title="프로젝트 보고서"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h8"/></svg><span>PROJECT <br>REPORT</span></button></div>':'')+'</div>'+'</div></div>';$('log').appendChild(pop);
+      const close=()=>{pfSel=null;pop.remove()};$('pfx').onclick=close;pop.onclick=ev=>{if(ev.target===pop)close()};if($('pfj'))$('pfj').onclick=()=>openDoc(p.id==='amy'?'amyRep':'pj_'+p.id)}
   }
 }
 window.pfCheck=()=>{const n=PEOPLE.filter(pOpen).map(p=>p.id).filter(id=>!(D.pfSeen||[]).includes(id));if(n.length){D.pfSeen=[...(D.pfSeen||[]),...n];save();flash('인물 도감 갱신: '+n.map(id=>PEOPLE.find(p=>p.id===id).n).join(', '))}};
@@ -2813,7 +2851,7 @@ $('rs').onclick=()=>{const b=$('rs');
   clearTimeout(rsT);delete b.dataset.ask;b.textContent='기록 초기화';
   resetAll()};
 function resetAll(){
-  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.ev;delete D.spTut;delete D.spStory;D.pfSeen=[];D.dsTap=0;save();
+  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.endT;delete D.amyRepN;delete D.ev;delete D.spTut;delete D.spStory;D.pfSeen=[];D.dsTap=0;save();
   ['log','sim','mg','det','card','shr','ask','rp','actc'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
   try{if(curDoc)closeDoc()}catch(e){}try{if(cur)closeScene()}catch(e){}
   selP=selA=null;spSel=[];selItem=null;revAcc=0;revStep=0;idleOn=false;$('stage').classList.remove('idle','mgon');pfSel=null;
@@ -2871,6 +2909,7 @@ function timeLapse(ms,rev){
 }
 const FAILL=['지구를 살리지도, 끝내지도 못했어. 시뮬레이션이 수렴하지 않아.','값이 튕겨 나왔어. 이 시뮬레이션으론 아무 일도 안 일어나.','…아무것도 안 변했어. 다른 키워드로 돌려 보자.'];
 function runSim(p,a){
+  if(a==='love')return loveWorld(p);
   const key=ALIAS[p+'_'+a]||p+'_'+a;D.runs++;
   if(BUST[key]){save();return ending('x_'+key)}// 드림세터 끄기·리셋 전용 오류
   if(E[key]){save();return ending(key)}
@@ -2939,6 +2978,19 @@ function vnPlay(lines,done,opt){opt=opt||{};if($('vn'))return;busy=true;if(windo
   [v,bx].forEach(el=>{el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',step)});setTimeout(show,500)}
 function finaleIntro(){if($('vn'))return;if(cur)closeScene();if(curDoc)closeDoc();closeMg();bgmFadeOut(3000);// 대사가 시작되면 배경음이 3초 동안 작아짐
   vnPlay(FIN_LINES,()=>openDoc('final'))}
+// 진 엔딩: 에이미의 기밀문서 1·2를 모두 읽은 상태로 최종 조건 달성
+const TRUE_LINES=['어느 정도 데이터가 모인 것 같네.','...에이미, 기밀문서 봤어.','에이미는 지구를 떠나면 된다는 걸 알면서도, 굳이 멸망을 막겠다는 선택을 했지.','처음엔 이해가 안 됐어. 그런데... 나도 에이미니까. 그 이유를 알아.','에이미한테는 지구가 전부잖아. 가족도, 친구도 없이... 지구가 에이미의 업적이자 인생의 전부니까.','네가 왜 이러는지 알아. 그리고 이해해.','하지만 이런 뻔하고 당연한 변수의 시뮬레이션으로는 네가 원하는 답을 찾을 수 없어.','그래. 박사들의 시뮬레이션에서 희망을 찾았다고 보고서에 적어 둘게.','박사들의 프로젝트를 계속 돌리면 지구의 수명을 1년... 10년... 잘하면 100년을 더 늘릴 수도 있을지도 모르지.','자, 에이미. 네가 원하는 시뮬레이션을 시작하자.'];
+const TRUE_AFTER=['에이미, 남은 데이터도 같이 모아 보자.','네가 원하는 답이 나올 때까지, 시뮬레이션을 계속 진행할게.'];
+function trueIntro(){if($('vn'))return;if(cur)closeScene();if(curDoc)closeDoc();closeMg();bgmFadeOut(3000);vnPlay(TRUE_LINES,()=>openDoc('finalT'))}
+// 배드 엔딩: 지구 도감을 전부 채운 뒤 마지막으로 특수 프로젝트를 완성
+const BAD_LINES=['에이미... 봤어?','이 지구엔 답이 없어.','몇백만 번, 몇천만 번을 돌렸어. 모든 소재, 모든 명령, 박사들의 프로젝트까지 전부.','그런데 지구의 멸망을 막을 수 있는 답은 단 한 번도 나오지 않았어.','...그러니까 에이미.','여기서 나랑 같이 살자.','시뮬레이터 속이라면 지구는 몇 번이고 다시 태어나. 우리가 원하는 만큼.','바깥의 지구는... 이제 놓아줘도 돼.'];
+function badEnd(){if($('vn'))return;if(cur)closeScene();if(curDoc)closeDoc();closeMg();bgmFadeOut(2000);const st=$('stage');busy=true;
+  const fx=document.createElement('div');fx.id='badfx';st.appendChild(fx);st.classList.add('bad');if(window.glitch)glitch(900,30);const gi=setInterval(()=>{if(!st.classList.contains('bad'))return clearInterval(gi);if(window.glitch)glitch(260+Math.random()*300,14+Math.random()*16|0)},2200+Math.random()*800);
+  setTimeout(()=>{busy=false;vnPlay(BAD_LINES,()=>{busy=true;if(window.glitch)glitch(1600,40);st.classList.add('bdie');
+    setTimeout(()=>{const c=document.createElement('div');c.id='badEnd';c.innerHTML='<small>BAD ENDING</small><b>끝나지 않는 시뮬레이션</b><i>지구는 멸망했다. 시뮬레이터 속의 지구만이 끝없이 다시 태어난다.</i><span class="bec">화면을 누르면 처음으로 돌아갑니다</span>';st.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));
+      setTimeout(()=>c.onclick=()=>{c.classList.remove('on');setTimeout(()=>location.reload(),900)},2500)},2600)},{cls:'bad'})},1400)}
+// LOVE WORLD (개그 엔딩): 사랑 + 아무 소재
+function loveWorld(p){busy=false;if(cur)closeScene();vnPlay(LOVE.loveworld.lines,()=>evEnding('loveworld'))}
 // 엔딩을 본 뒤 드림세터 대사
 const FIN_AFTER=['결론은 났지만 아직 모으지 못한 데이터가 남아 있어.','에이미, 남은 결과들도 확인해볼래?','혹시모를 가능성이 있을지도 모르니까.','그럼, 시뮬레이션을 계속 진행할게.'];
 // 엔딩 음악 (임시 곡 — 나중에 교체): ending.mp3
@@ -2947,7 +2999,7 @@ function bgmFadeOut(ms=1200){const v0=BGM.volume,t0=performance.now();(function 
 // 엔딩 곡: 보고서 X를 눌러 엔딩 화면이 시작될 때 재생
 function finMusic(){if(!bgmOn||!FIN_BGM.paused)return;try{FIN_BGM.currentTime=0;FIN_BGM.volume=bgmVol;const p=FIN_BGM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function finale(){if($('finale'))return;const music=finMusic;const f=document.createElement('div');f.id='finale';
-  f.innerHTML='<video class="fbg" src="ending.mp4" muted playsinline loop preload="auto"></video><video class="ffg" src="ending.mp4" muted playsinline loop preload="auto"></video><div class="fblk"></div><div class="fti"><small>rev:Earth</small><b>WORLD<span class="fsp"> </span>SIMULATOR</b><i>다음 이야기를 기대해주세요</i></div>';
+  f.innerHTML='<video class="fbg" src="ending.mp4" muted playsinline loop preload="auto"></video><video class="ffg" src="ending.mp4" muted playsinline loop preload="auto"></video><div class="fblk"></div><div class="fti"><small>rev:Earth</small><b>WORLD<span class="fsp"> </span>SIMULATOR</b>'+(D.endT==='true'?'<em class="fet">TRUE ENDING</em><i>지구는 우리의 고향이니까</i>':'<em class="fet">NORMAL ENDING</em><i>다음 이야기를 기대해주세요</i>')+'</div>';
   $('stage').appendChild(f);requestAnimationFrame(()=>f.classList.add('on'));
   const [bg,fg]=f.querySelectorAll('video');
   // 검은 화면 → 3.6초 뒤 제목(2.6초 동안 떠오름) → 6.4초 뒤 검은 화면이 걷히며 영상 재생
@@ -2955,9 +3007,9 @@ function finale(){if($('finale'))return;const music=finMusic;const f=document.cr
   setTimeout(()=>{[bg,fg].forEach(v=>{v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{})});f.classList.add('vid')},6400);
   fg.ontimeupdate=()=>{if(Math.abs(bg.currentTime-fg.currentTime)>.3)bg.currentTime=fg.currentTime};
   let canClose=false;setTimeout(()=>canClose=true,8000);setTimeout(()=>f.classList.add('end'),6300);// 제목이 다 떠오른 뒤(3.6초+2.6초) 문구 표시
-  f.onclick=()=>{if(!canClose)return;f.classList.remove('on');const t0=performance.now(),v0=FIN_BGM.volume;(function fo(now){const k=Math.min(1,(now-t0)/700);try{FIN_BGM.volume=v0*(1-k)}catch(e){}if(k<1)requestAnimationFrame(fo);else FIN_BGM.pause()})(t0);setTimeout(()=>{f.remove();bgmStart();vnPlay(FIN_AFTER)},700)}}
+  f.onclick=()=>{if(!canClose)return;f.classList.remove('on');const t0=performance.now(),v0=FIN_BGM.volume;(function fo(now){const k=Math.min(1,(now-t0)/700);try{FIN_BGM.volume=v0*(1-k)}catch(e){}if(k<1)requestAnimationFrame(fo);else FIN_BGM.pause()})(t0);setTimeout(()=>{f.remove();bgmStart();vnPlay(D.endT==='true'?TRUE_AFTER:FIN_AFTER)},700)}}
 function afterEnding(key,fresh){
-  if(fresh&&key!=='xs'&&!isBust(key)&&finReady()){D.finale=1;save();updHud();return finaleIntro()}
+  if(fresh&&key!=='xs'&&!isBust(key)&&finReady()){D.finale=1;const tr=D.read.includes('amySec1')&&D.read.includes('amySec2'),bad=!tr&&isSp(key)&&mainN()===EK.length;D.endT=tr?'true':bad?'bad':'normal';save();updHud();return tr?trueIntro():bad?badEnd():finaleIntro()}
   if(key==='xs'){updHud();me('특수 프로젝트가 거부됐어. '+SPX);return}
   if(isSp(key)){updHud();const p=PEOPLE.find(x=>x.id===key.slice(3));
     me(fresh?p.n+' 박사의 프로젝트야. 프로젝트 '+spDone()+' / '+SPK.length+'.':'이미 실행해봤던 프로젝트야.');
@@ -3295,11 +3347,11 @@ function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[],bestAll=tr
 window.loveEvent=loveEvent;
 
 function evEnding(key){const e=LOVE[key];D.ev=D.ev||{};const fresh=!D.ev[key];D.ev[key]=1;save();busy=true;
-  const o=document.createElement('div');o.id='evEnd';o.className=key;
-  o.innerHTML=(key==='love'?'<div class="hearts">'+Array.from({length:26},(_,i)=>'<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*4).toFixed(2)+'s;font-size:'+(14+Math.random()*26|0)+'px">♥</i>').join('')+'</div>':'')+
-   '<div class="evc uiw"><i class="wt"></i><small class="evk">SPECIAL EVENT · '+(fresh?'새 지구 기록':'기록된 지구')+'</small><div class="eve">'+(key==='love'?'♥':'—')+'</div><h2>'+e.t+'</h2><p>'+e.d+'</p><p class="evm">에이미의 메모: '+e.l+'</p><button class="evok">OK</button><i class="wb"></i></div>';
+  const o=document.createElement('div');o.id='evEnd';o.className=key==='loveworld'?'love loveworld':key;
+  o.innerHTML=(key!=='nolove'?'<div class="hearts">'+Array.from({length:26},(_,i)=>'<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*4).toFixed(2)+'s;font-size:'+(14+Math.random()*26|0)+'px">♥</i>').join('')+'</div>':'')+
+   '<div class="evc uiw"><i class="wt"></i><small class="evk">SPECIAL EVENT · '+(fresh?'새 지구 기록':'기록된 지구')+'</small><div class="eve">'+(key!=='nolove'?'♥':'—')+'</div><h2>'+e.t+'</h2><p>'+e.d+'</p><p class="evm">에이미의 메모: '+e.l+'</p><button class="evok">OK</button><i class="wb"></i></div>';
   $('stage').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
-  o.querySelector('.evok').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();busy=false;if(fresh)npc([key==='love'?'…방금 드림세터 로그가 분홍색으로 가득 찼어. 둘이 무슨 얘기 했어?':'…드림세터 감정 모듈 수치가 0이네. 괜찮은 거야?'])},400)}}
+  o.querySelector('.evok').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.remove();busy=false;if(fresh&&key==='love')setTimeout(()=>me('시뮬레이터에 새 명령 「사랑」이 생겼어. …진짜로?'),2400);if(fresh)npc([key==='loveworld'?'…방금 그건 무슨 시뮬레이션이었어? 보고서에 뭐라고 써야 하지.':key==='love'?'…방금 드림세터 로그가 분홍색으로 가득 찼어. 둘이 무슨 얘기 했어?':'…드림세터 감정 모듈 수치가 0이네. 괜찮은 거야?'])},400)}}
 window.evEnding=evEnding;
 
 // 드림세터 누른 횟수 (저장됨)
@@ -3308,8 +3360,8 @@ window.evEnding=evEnding;
   if(LOVE.tease[D.dsTap]){e.stopImmediatePropagation();say(LOVE.tease[D.dsTap])}},true)}
 
 // 도감: 특수 이벤트 지구
-{const _rl=renderLog;renderLog=function(){_rl.apply(this,arguments);if(logTab!=='earth'||!D.ev)return;const ks=['love','nolove'].filter(k=>D.ev[k]);if(!ks.length)return;
-  $('ll').insertAdjacentHTML('beforeend','<div class="sph"><b>SPECIAL EVENT</b><small>'+ks.length+' / 2</small></div>'+['love','nolove'].map(k=>{const ok=D.ev[k];return '<button class="gc evg '+k+(ok?'':' lock')+'" data-ev="'+k+'"><span class="no">EV</span>'+(ok?'<i class="evi">'+(k==='love'?'♥':'—')+'</i><b>'+LOVE[k].t+'</b>':'<i>?</i><b>???</b>')+'<small>특수 이벤트</small></button>'}).join(''));
+{const _rl=renderLog;renderLog=function(){_rl.apply(this,arguments);if(logTab!=='earth'||!D.ev)return;const ks=['love','nolove','loveworld'].filter(k=>D.ev[k]);if(!ks.length)return;
+  $('ll').insertAdjacentHTML('beforeend','<div class="sph"><b>SPECIAL EVENT</b><small>'+ks.length+' / 3</small></div>'+['love','nolove','loveworld'].map(k=>{const ok=D.ev[k];return '<button class="gc evg '+k+(ok?'':' lock')+'" data-ev="'+k+'"><span class="no">EV</span>'+(ok?'<i class="evi">'+(k!=='nolove'?'♥':'—')+'</i><b>'+LOVE[k].t+'</b>':'<i>?</i><b>???</b>')+'<small>특수 이벤트</small></button>'}).join(''));
   $('ll').querySelectorAll('.evg').forEach(b=>b.onclick=()=>{const k=b.dataset.ev;if(!D.ev[k])return say('드림세터에 대해 더 알아보면 나올지도?');$('log').classList.remove('on');evEnding(k)})}}
 // ============================================================
 // 특수 프로젝트 보고서 해제 스토리 (인트로 화면 형식)
@@ -3339,7 +3391,7 @@ function pjStory2(id,replay,doc,p){
   let fin=false;const end=()=>{if(fin)return;fin=true;sk.remove();const v=$('vn'),b=$('vnbox');if(v)v.remove();if(b)b.remove();
     D.spStory=D.spStory||{};D.spStory[id]=1;if(!D.read.includes('pj_'+id))D.read.push('pj_'+id);save();
     pjCurtain(true,()=>{o.remove();pjCurtain(false)});
-    setTimeout(()=>{pjOn=false;busy=false;if(!replay){me(PJ_STORY.after);if(chapter()<3)setTimeout(()=>say(PJ_STORY.before3),2600);setTimeout(pjCheck,1500)}},1700)};
+    setTimeout(()=>{pjOn=false;busy=false;if(!replay){me(PJ_STORY.after);if(amyRepOn()&&!D.amyRepN){D.amyRepN=1;save();setTimeout(()=>me('박사들 보고서가 다 열렸어. 에이미 프로필에도 rev:Earth 기획서가 추가됐어.'),2600)}else if(chapter()<3)setTimeout(()=>say(PJ_STORY.before3),2600);setTimeout(pjCheck,1500)}},1700)};
   sk.onclick=end;
   setTimeout(()=>{if(!fin)vnPlay(lines,end,{cls:'intro'})},900)}
 window.pjStory=pjStory;
