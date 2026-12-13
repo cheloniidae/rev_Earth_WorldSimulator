@@ -1641,6 +1641,8 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
 .so .lb .kc2.kin{position:absolute!important;right:-11px!important;left:auto!important;top:-9px!important;margin:0!important;vertical-align:baseline!important}
 .so .lb:has(.kin){padding-right:12px}.so .lb .kc2.kin{right:-11px!important;top:-9px!important}
 .tgr{display:none;position:fixed;z-index:120;pointer-events:none;translate:-100% -50%;color:#ff3b3b;font-size:40px;line-height:1;text-shadow:0 0 12px #ff3b3b,0 0 2px #000;animation:tgr .6s ease-in-out infinite alternate}@keyframes tgr{to{margin-left:-12px}}body:has(#intro) .tgr,body:has(#vn) .tgr,body:has(#finale) .tgr,body:has(#stage.bz) .tgr{visibility:hidden!important}
+#shr .shsns{margin-bottom:8px}#shr .shsns button b{font-weight:900;margin-right:4px}#shr #shXt{background:#000;border-color:#e7e9ea;color:#e7e9ea}#shr #shIg{background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);border-color:transparent;color:#fff}
+#shr .shsns{flex-wrap:wrap;gap:8px}
 </style>
 
 </head>
@@ -1664,7 +1666,7 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
   <div id="actc"></div>
   <div id="bgm"><button id="bgmB" aria-label="배경음 재생/멈춤"></button><input id="bgmV" type="range" min="0" max="100" aria-label="배경음 볼륨"></div>
   <div id="tg"></div><div id="tga">▼</div>
-  <div id="shr"><div class="shw"><span class="wt"></span><button id="shX" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><img id="shImg" alt="공유 이미지"><p class="shTip">이미지를 길게 누르거나(모바일) 우클릭해서 저장할 수도 있어.</p><p id="shTx"></p><div class="cbtn"><button id="shSave">이미지 저장</button><button id="shCp">문구 복사</button></div></div></div>
+  <div id="shr"><div class="shw"><span class="wt"></span><button id="shX" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><img id="shImg" alt="공유 이미지"><p class="shTip">이미지를 길게 누르거나(모바일) 우클릭해서 저장할 수도 있어.</p><p id="shTx"></p><div class="cbtn shsns"><button id="shIg"><b>◎</b> 인스타그램 · 공유</button><button id="shXt"><b>𝕏</b> X에 올리기</button><button id="shSave">이미지 저장</button><button id="shCp" style="display:none">문구 복사</button></div></div></div>
 </div>
 <script>
 // ============================================================
@@ -3202,10 +3204,19 @@ let shBlob=null,shName='',shText='';
 async function shareCanvas(c,text,name){
   try{await document.fonts.ready}catch(e){}
   shBlob=await new Promise(r=>c.toBlob(r,'image/png'));shName=name;shText=text;
-  $('shImg').src=c.toDataURL('image/png');$('shTx').textContent=text;$('shSave').style.display=dlNS?'':'none';$('shr').classList.add('on')
+  $('shImg').src=c.toDataURL('image/png');$('shTx').textContent=text;$('shr').classList.add('on')
 }
-$('shSave').onclick=async()=>{if(!dlNS||!shBlob)return;try{await dlNS.save({filename:shName,data:shBlob});flash('저장을 완료했어.')}catch(e){try{await dlNS.save({filename:shName,data:new Uint8Array(await shBlob.arrayBuffer())});flash('저장을 완료했어.')}catch(e2){flash('저장이 취소됐어. 이미지를 길게 눌러도 저장할 수 있어!')}}};
+$('shSave').onclick=async()=>{if(!shBlob)return;if(!dlNS){try{const a=document.createElement('a');a.href=$('shImg').src;a.download=shName||'revEarth.png';document.body.appendChild(a);a.click();a.remove();flash('이미지를 저장했어.')}catch(e){flash('이미지를 길게 누르거나 우클릭해서 저장해 줘.')}return}try{await dlNS.save({filename:shName,data:shBlob});flash('저장을 완료했어.')}catch(e){try{await dlNS.save({filename:shName,data:new Uint8Array(await shBlob.arrayBuffer())});flash('저장을 완료했어.')}catch(e2){flash('저장이 취소됐어. 이미지를 길게 눌러도 저장할 수 있어!')}}};
 $('shCp').onclick=async()=>{try{await navigator.clipboard.writeText(shText);flash('소개 문구를 복사했어. 붙여 넣어 봐!')}catch(e){flash('복사가 막혀 있어. 문구를 직접 선택해서 복사해 줘.')}};
+const GAME_URL='https://cheloniidae.github.io/rev_Earth_WorldSimulator/';
+function openOut(u){let w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}if(!w){try{window.top.location.href=u}catch(e){location.href=u}}}
+$('shXt').onclick=()=>{try{navigator.clipboard.writeText(shText+' '+GAME_URL)}catch(e){}openOut('https://twitter.com/intent/tweet?text='+encodeURIComponent(shText)+'&url='+encodeURIComponent(GAME_URL))};
+$('shIg').onclick=async()=>{const f=shBlob&&new File([shBlob],shName||'revEarth.png',{type:'image/png'});
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shText+' '+GAME_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(shText+' '+GAME_URL)}catch(e){}
+  if(dlNS&&shBlob){try{await dlNS.save({filename:shName,data:shBlob})}catch(e){}}
+  else{try{const a=document.createElement('a');a.href=$('shImg').src;a.download=shName||'revEarth.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+  flash('이미지를 저장하고 문구를 복사했어. 인스타그램에서 이미지를 올리고 문구를 붙여 넣어 줘!')};
 $('shX').onclick=()=>$('shr').classList.remove('on');$('shr').addEventListener('pointerdown',e=>{if(e.target===$('shr'))$('shr').classList.remove('on')});
 function shareFirst(){const k=D.first;if(!k)return;const[t,d,,look]=E[k],[p,a]=k.split('_');
   shareCanvas(makeCard({look,kicker:'rev:Earth · 나의 첫 번째 지구',title:t,sub:'"'+TPL[a](KW[p].n)+'"',desc:d,tags:['#나의첫지구','#revEarth','#지구도감']}),'rev:Earth에서 만든 나의 첫 번째 지구는 「'+t+'」. "'+TPL[a](KW[p].n)+'" 너의 첫 지구는? #나의첫지구 #revEarth','my-first-earth-'+k+'.png')}
