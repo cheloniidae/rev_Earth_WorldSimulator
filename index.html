@@ -1636,6 +1636,7 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
 .so .lb .kc2.kin{position:static!important;display:inline-block!important;vertical-align:1px;margin-left:5px!important;width:22px!important;height:22px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#ff4fa3!important;color:#fff!important;font:800 12px/22px 'Share Tech Mono',monospace!important;box-shadow:0 0 6px #ff4fa3!important;translate:none!important;left:auto!important;right:auto!important;top:auto!important}
 .so.gimg.lsr .lb{left:calc(100% + 5px)!important;right:auto!important;top:50%!important;bottom:auto!important;translate:0 -50%!important}.so.gimg.lsl .lb{left:auto!important;right:calc(100% + 5px)!important;top:50%!important;bottom:auto!important;translate:0 -50%!important}
 #sv:not(.lbready) .so .lb{visibility:hidden!important}
+.so.gimg.lul .lb{left:0!important;right:auto!important;top:auto!important;bottom:calc(100% + 4px)!important;translate:0 0!important}
 </style>
 
 </head>
@@ -2450,6 +2451,7 @@ const HS_FG={moon:'data:image/webp;base64,UklGRhx0AABXRUJQVlA4WAoAAAAQAAAAvwMAGw
 const HS_CLS={};
 const HS_LB={'deep:수온 센서':'lbt','deep:분석기':'lbtr','deep:해양 조사 서류':'lbt'};
 const HS_LBXY={'p2:광센서 배열':[73,8]};
+const HS_LBF={'ast:광석 상자':'la','ast:관제 컴퓨터':'lul'};
 const HS_Z={'p2:대기 분석기':9,'p2:이끼 표본':9,'moon:관제 단말':9,'moon:대원 사물함':9,'pole:기록 보관함':7,'sat:예비 부품함':6,'sat:봉인된 서류함':7,'sat:통신 단말':3,'ast:관제 컴퓨터':4,'moon:벽 메모':9};
 const HS_POS={"moon:탐사대 깃발": [44, 31, 8, 12], "moon:관제 단말": [2, 62, 20, 32], "moon:대원 사물함": [78, 70, 18, 18], "moon:망원경": [62, 20, 34, 52], "moon:분화구": [22, 34, 10, 8], "moon:벽 메모": [53, 52, 9, 25], "sat:냉동 캡슐": [58, 30, 20, 58], "sat:통신 단말": [21, 22, 41, 77], "sat:태양광 패널": [3, 3, 24, 20], "sat:예비 부품함": [-1, 72, 20, 24], "sat:봉인된 서류함": [41, 59, 11, 11], "sat:스러스터": [63, 4, 26, 22], "sat:통신기": [75, 45, 22, 49], "ast:채굴 현장 모니터": [34, 32, 10, 22], "ast:관제 컴퓨터": [66, 60, 48, 54], "ast:광석 상자": [76, 18, 38, 36], "ast:예비 배터리": [24, 38, 4, 16], "ast:채굴 보고서 더미": [36, 84, 16, 20], "sun:차광 필터 레버": [84, 73, 10, 17], "sun:흑점 기록지": [6, 84, 15, 13], "sun:꺼진 분광기": [34, 62, 14, 32], "sun:관측 모니터": [35, 17, 33, 28], "desert:우물": [48, 56, 7, 12], "desert:지하수 펌프": [73, 40, 6, 22], "desert:조사단 서류": [12, 84, 16, 13], "volcano:분화구": [46, 18, 26, 16], "volcano:암석 샘플": [40, 78, 16, 14], "volcano:지진계 출력": [6, 32, 28, 24], "deep:창밖": [66, 6, 30, 30], "deep:수온 센서": [-22, 0, 52, 120], "deep:분석기": [50, 46, 62, 56], "deep:해양 조사 서류": [37, 8, 22, 32], "pole:기지 모니터": [20, 22, 26, 28], "pole:측정 기록 출력기": [26, 66, 14, 32], "pole:빙하 코어": [82, 74, 4, 18], "pole:기록 보관함": [-10, 40, 40, 74], "pole:송신 일지 묶음": [62, 64, 9, 34], "forest:베인 나무": [58, 12, 12, 18], "forest:종자 보관함": [-6, 30, 34, 90], "forest:채집 기록 더미": [36, 72, 12, 38], "p1:회수한 탐사선": [58, 66, 28, 28], "p1:심해 압력계": [34, 58, 16, 40], "p1:관측 모니터": [4, 14, 32, 36], "p2:광센서 배열": [18, -40, 64, 155], "p2:이끼 표본": [70, 66, 6, 26], "p2:대기 분석기": [12, 75, 11, 22], "p3:빛나는 광석": [44, 82, 13, 11], "p3:고리 성분 분석기": [6, 62, 30, 30], "p3:종료 로그 단말": [62, 58, 30, 24]};
 
@@ -2482,10 +2484,10 @@ function hsFit(){const sv=$('sv');if(!sv)return;const SW=sv.clientWidth,SH=sv.cl
     if(!el.classList.contains('gimg')||el.classList.contains('ring')){placed.push(lb.getBoundingClientRect());return}
     const own=el.getBoundingClientRect(),behind=HS_FG[cur]&&cur==='moon'&&!(parseInt(el.style.zIndex)>=9);
     const othersEl=all.filter(o=>o!==el&&o.classList.contains('gimg')&&!o.classList.contains('ring'));const others=othersEl.map(o=>o.getBoundingClientRect());
-    const cands=behind?['la','lsr','lsl','']:['','la','lsr','lsl'];
+    const fk=HS_LBF[cur+':'+(lb.firstChild&&lb.firstChild.nodeType===3?lb.firstChild.textContent:lb.textContent).split(' · ')[0]];const cands=fk?[fk]:behind?['la','lsr','lsl','']:['','la','lsr','lsl'];
     const ov=(a,c)=>Math.max(0,Math.min(a.right,c.right)-Math.max(a.left,c.left))*Math.max(0,Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top));
     let best=null,bs=1e18;
-    cands.forEach((cl,ci)=>{el.classList.remove('la','ltr','ltl','li','lsr','lsl');if(cl)el.classList.add(cl);lb.style.transform='';
+    cands.forEach((cl,ci)=>{el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');if(cl)el.classList.add(cl);lb.style.transform='';
       let a=lb.getBoundingClientRect();let dx=0;if(a.left<sr.left+4)dx=sr.left+4-a.left;else if(a.right>sr.right-4)dx=sr.right-4-a.right;
       if(dx){lb.style.transform='translateX('+dx+'px)';a=lb.getBoundingClientRect()}
       let s=ci*5;if(a.top<sr.top+2||a.bottom>sr.bottom-2)s+=1e6;
@@ -2494,7 +2496,7 @@ function hsFit(){const sv=$('sv');if(!sv)return;const SW=sv.clientWidth,SH=sv.cl
       const cx=(a.left+a.right)/2,cy=(a.top+a.bottom)/2,dist=q=>Math.hypot(Math.max(q.left-cx,0,cx-q.right),Math.max(q.top-cy,0,cy-q.bottom));
       const dOwn=dist(own);others.forEach(o=>{if(dist(o)<dOwn-2)s+=3000});
       if(s<bs){bs=s;best=[cl,dx]}});
-    el.classList.remove('la','ltr','ltl','li','lsr','lsl');if(best[0])el.classList.add(best[0]);lb.style.transform=best[1]?'translateX('+best[1]+'px)':'';placed.push(lb.getBoundingClientRect())});
+    el.classList.remove('la','ltr','ltl','li','lsr','lsl','lul');if(best[0])el.classList.add(best[0]);lb.style.transform=best[1]?'translateX('+best[1]+'px)':'';placed.push(lb.getBoundingClientRect())});
 ;sv.classList.add('lbready')}
 window.addEventListener('resize',()=>setTimeout(hsFit,50));
 function renderScene(){
