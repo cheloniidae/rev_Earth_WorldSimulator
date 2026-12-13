@@ -1584,6 +1584,7 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgLove{visibility:hidden!important
 #dbgAll:hover{background:#ff4fa3;color:#fff}
 body:has(#vn,#intro,#love,#evEnd,#titleScr) #dbgAll{visibility:hidden!important}
 @media(max-width:640px){#dbgAll{top:60px;font-size:10px}}
+#mgw .pwok{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 2px;font-size:13px;color:#9fe;letter-spacing:.05em}#mgw .pwok b{color:#fff;font-size:15px;letter-spacing:.2em}#mgw .pwok button{padding:5px 14px;border:1px solid #2fd3b4;background:rgba(47,211,180,.15);color:#bff;font:inherit;cursor:pointer}#mgw .pwok button:hover{background:rgba(47,211,180,.35)}
 </style>
 
 </head>
@@ -2482,8 +2483,8 @@ function doFn(o){
   if(NEEDH[f]&&!D.done[f]&&!(f==='wire'&&D.pow)){const it=NEEDH[f][0];return say(o.say+' '+(has(it)?'가방에서 '+eul(ITEMS[it].n)+' 눌러 들고, 여기를 눌러 봐.':D.got[it]?'':NEEDH[f][1]))}
   if(f==='tune'&&D.done.tune){if(t2ok()){openTune(1627,'tune2');return say(hint('tune2'))}if(D.done.tune2)return openDoc('lazRep');if(chapter()>=3)return say(TX3HINT)}
   if(f==='scope'&&D.done.scope){openScope();return say('드래그해서 하늘을 둘러봐. 신호가 잡히는 천체를 눌러 보자.')}
+  if(f==='pw'){openPw();return say(D.done.pw?'관제 컴퓨터는 이미 열었어. 비밀번호는 5236이야.':hint('pw'))}
   if(D.done[f])return openDoc(FNDOC[f]);
-  if(f==='pw'){openPw();return say(hint('pw'))}
   if(f==='word'){openWord();return say(hint('word'))}
   if(f==='tune'){openTune();return say(hint('tune'))}
   if(f==='wire'){openWire();return say(hint('wire'))}
@@ -2561,7 +2562,7 @@ function openScope(){
 function openWord(){mg('CRYO LOCK','<p class="mgh">플랜 B 코드명을 입력하세요. (영문 · 한글)</p><div class="wdbox"><input id="wdIn" class="wdin" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="CODE NAME"><button id="wdOk" type="button">OK</button></div><p class="mgm" id="wdm">힌트는 기밀 서류에…</p>');
   const inp=$('wdIn'),ok=()=>{const v=inp.value.trim().toLowerCase().replace(/\s+/g,'');if(['lazarus','라자루스','나사로'].includes(v))return solved('word');$('wdm').textContent='ACCESS DENIED';inp.classList.add('err');setTimeout(()=>inp&&inp.classList.remove('err'),500);inp.select()};
   $('wdOk').onclick=ok;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}});setTimeout(()=>inp.focus(),60)}
-function openPw(){pwIn='';mg('LOCKED TERMINAL','<p class="mgh">네 자리 비밀번호를 입력하세요.</p><div class="pwd" id="pwd"></div><div class="kp2">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div><p class="mgm" id="pwm">힌트는 어딘가의 벽 메모에…</p>');drawPw();
+function openPw(){pwIn='';mg('LOCKED TERMINAL','<p class="mgh">네 자리 비밀번호를 입력하세요.</p><div class="pwd" id="pwd"></div><div class="kp2">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>'+(D.done.pw?'<div class="pwok"><span>비밀번호: <b>5236</b></span><button id="pwDoc">문서</button></div><p class="mgm" id="pwm"></p>':'<p class="mgm" id="pwm">힌트는 어딘가의 벽 메모에…</p>'));drawPw();if($('pwDoc'))$('pwDoc').onclick=()=>{closeMg();openDoc(FNDOC.pw)};
   $('mgw').querySelectorAll('.kp2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')pwIn=pwIn.slice(0,-1);else if(k==='OK'){if(pwIn==='5236')return solved('pw');$('pwm').textContent='ACCESS DENIED';$('pwd').classList.add('err');setTimeout(()=>$('pwd')&&$('pwd').classList.remove('err'),400);pwIn=''}else if(pwIn.length<4)pwIn+=k;drawPw()})}
 function drawPw(){$('pwd').innerHTML=[0,1,2,3].map(i=>'<span>'+(pwIn[i]||'_')+'</span>').join('')}
 
