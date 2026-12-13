@@ -3014,7 +3014,7 @@ window.endStory=endStory;
 const docLines=id=>{const d=findDoc(id);if(!D.read.includes(id)){D.read.push(id);save()}return [{t:d.t}].concat(d.b.map(t=>t.replace(/\[\[(\w+)\]\]/g,(m,k)=>KW[k]?KW[k].n:k)))};
 const BAD_STORY=['지구는 멸망했다.','에이미 박사의 접속 기록은 그날 이후로 끊겼다.','시뮬레이터는 멈추지 않았다. 시뮬레이터 속의 지구만이 끝없이 다시 태어난다.'];
 // LOVE WORLD (개그 엔딩): 사랑 + 아무 소재
-function loveWorld(p){busy=false;if(cur)closeScene();vnPlay(LOVE.loveworld.lines,()=>evEnding('loveworld'))}
+function loveWorld(p){busy=false;if(cur)closeScene();$('stage').classList.add('pinkst');vnPlay(LOVE.loveworld.lines,()=>evEnding('loveworld'))}
 // 엔딩을 본 뒤 드림세터 대사
 const FIN_AFTER=['결론은 났지만 아직 모으지 못한 데이터가 남아 있어.','에이미, 남은 결과들도 확인해볼래?','혹시모를 가능성이 있을지도 모르니까.','그럼, 시뮬레이션을 계속 진행할게.'];
 // 엔딩 음악 (임시 곡 — 나중에 교체): ending.mp3
@@ -3371,7 +3371,7 @@ function loveEvent(){if(busy)return;busy=true;let heart=50,answers=[],bestAll=tr
 window.loveEvent=loveEvent;
 
 function evEnding(key){const e=LOVE[key];D.ev=D.ev||{};const fresh=!D.ev[key];D.ev[key]=1;save();
-  endStory({key,pink:key==='love',fb:key==='nolove'?'galaxy':'earth',no:'EV-'+({love:'LOVE',nolove:'ZERO',loveworld:'LW'})[key],num:'♥',head:'SPECIAL EVENT // '+(fresh?'새 지구 기록':'기록된 지구'),who:'SPECIAL EVENT',hd:'SYSTEM // SPECIAL EVENT',
+  endStory({key,pink:key==='love'||key==='loveworld',fb:key==='nolove'?'galaxy':'earth',no:'EV-'+({love:'LOVE',nolove:'ZERO',loveworld:'LW'})[key],num:'♥',head:'SPECIAL EVENT // '+(fresh?'새 지구 기록':'기록된 지구'),who:'SPECIAL EVENT',hd:'SYSTEM // SPECIAL EVENT',
     lines:[{t:e.t},e.d,{who:'AMY',hd:'AMY // MEMO',t:e.l}]},()=>{if(fresh&&key==='love')setTimeout(()=>me('시뮬레이터에 새 명령 「사랑」이 생겼어. …진짜로?'),2400);if(fresh)npc([key==='loveworld'?'…방금 그건 무슨 시뮬레이션이었어? 보고서에 뭐라고 써야 하지.':key==='love'?'…방금 드림세터 로그가 분홍색으로 가득 찼어. 둘이 무슨 얘기 했어?':'…드림세터 감정 모듈 수치가 0이네. 괜찮은 거야?'])})}
 window.evEnding=evEnding;
 
