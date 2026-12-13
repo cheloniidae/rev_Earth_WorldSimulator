@@ -3211,7 +3211,7 @@ async function shareCanvas(c,text,name){
 $('shSave').onclick=async()=>{if(!shBlob)return;if(!dlNS){try{const a=document.createElement('a');a.href=$('shImg').src;a.download=shName||'revEarth.png';document.body.appendChild(a);a.click();a.remove();flash('이미지를 저장했어.')}catch(e){flash('이미지를 길게 누르거나 우클릭해서 저장해 줘.')}return}try{await dlNS.save({filename:shName,data:shBlob});flash('저장을 완료했어.')}catch(e){try{await dlNS.save({filename:shName,data:new Uint8Array(await shBlob.arrayBuffer())});flash('저장을 완료했어.')}catch(e2){flash('저장이 취소됐어. 이미지를 길게 눌러도 저장할 수 있어!')}}};
 $('shCp').onclick=async()=>{try{await navigator.clipboard.writeText(shText);flash('소개 문구를 복사했어. 붙여 넣어 봐!')}catch(e){flash('복사가 막혀 있어. 문구를 직접 선택해서 복사해 줘.')}};
 const GAME_URL='https://cheloniidae.github.io/rev_Earth_WorldSimulator/';
-function openOut(u){let w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}if(!w){try{window.top.location.href=u}catch(e){location.href=u}}}
+function openOut(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}
 $('shXt').onclick=()=>{try{navigator.clipboard.writeText(shText+' '+GAME_URL)}catch(e){}openOut('https://x.com/intent/post?text='+encodeURIComponent(shText)+'&url='+encodeURIComponent(GAME_URL))};
 $('shIg').onclick=async()=>{const f=shBlob&&new File([shBlob],shName||'revEarth.png',{type:'image/png'});
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shText+' '+GAME_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
