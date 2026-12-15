@@ -1901,7 +1901,7 @@ const DOCS=[
  {id:'bhRep',hidden:1,no:'OBS-BH',t:'관측 기록: 일그러진 하늘',by:'ivanova',cls:'관측',date:'D-0',
   b:['메인 관측창에 블랙홀의 중력 렌즈 현상이 잡혔다. 뒤쪽 별빛이 고리처럼 휘어 보인다.','블랙홀 주변에서 뿜어져 나오는 제트에서 511keV 감마선이 잡혔다. 전자가 짝꿍 [[time]]인 양전자와 만나 쌍소멸할 때만 나오는 신호.','우리 은하 중심에서도 같은 신호가 실제로 관측된다. 반면 인류가 실험실에서 만든 반물질은 지금까지 다 합쳐도 수 나노그램뿐이다.']},
  {id:'amyRep',hidden:1,no:'REV-000',t:'[프로젝트 기획서] rev:Earth',by:'amy',cls:'프로젝트 기획',date:'D-1,900',
-  b:['목표: 지구 멸망 시나리오를 전부 시뮬레이션한다. 그중 멸망을 막을 수 있는 단 하나의 경로를 찾는다.','방법: 에이미의 뇌를 스캔해 만든 AI, Dream Setter가 가상의 지구를 끝없이 만들고 실험한다. 현실 하루에 약 17,000회.','참여: 이바노바, 와이랏, 페드로, 준, 에볼린, 파라다 박사. 각자의 분야에서 특수 프로젝트를 설계한다.','현재 분석으로 예상되는 멸망 시기는 2327년.','그래도 아주 작은 가능성이라도 보인다면, 멸망을 막을 수 있을지도 모른다.','지구는 우리의 [고향]이니까.']},
+  b:['목표: 지구 멸망 시나리오를 전부 시뮬레이션한다. 그중 멸망을 막을 수 있는 단 하나의 경로를 찾는다.','방법: 에이미의 뇌를 스캔해 만든 AI, Dream Setter가 가상의 지구를 끝없이 만들고 실험한다. 현실 하루에 약 17,000회.','참여: 이바노바, 와이랏, 페드로, 준, 에볼린, 파라다 박사. 각자의 분야에서 특수 프로젝트를 설계한다.','현재 분석으로 예상되는 멸망 시기는 {{2327년}}.','그래도 아주 작은 가능성이라도 보인다면, 멸망을 막을 수 있을지도 모른다.','지구는 우리의 집... {{고향}}이니까.']},
  {id:'amySec1',hidden:1,no:'AMY-S1',t:'에이미의 기밀문서 1',by:'amy',cls:'기밀',date:'D-1,910',
   b:['지구 수명 최종 분석. 예상 멸망 시기 2327년. 변수를 바꿔 다시 돌려도 지구가 멸망할 확률은 99.9999999...%.','사실 가장 간단한 답이 있다. 지구를 떠나는 것.','이바노바 박사가 지구를 떠나자고 제안했다. 작은 우주선 여러 척을 띄워 그 안에 유전자 정보와 전뇌 이주 데이터, 백업 데이터를 나눠 싣자는 계획이었다.','떠날 수 있는 가능성은 충분했다.','기각. 기각. 기각. 에이미 박사는 지구를 떠나는 모든 제안을 기각했다.']},
  {id:'amySec2',hidden:1,no:'AMY-S2',t:'에이미의 기밀문서 2',by:'amy',cls:'기밀',date:'D-1,905',
@@ -2743,7 +2743,7 @@ function openDoc(id){
   if(D.tut===2)setTimeout(()=>tut(3),50);
   const ks=docKws(d),au=PEOPLE.find(p=>p.id===d.by);
   $('rpw').innerHTML='<button id="rpx" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="term2"><div class="th"><span>rev:Earth // RESEARCH ARCHIVE</span><span>'+d.no+'</span></div><div class="tm"><span>AUTHOR <b>'+(au?au.n:'???')+'</b></span><span>CLASS <b>'+d.cls+'</b></span><span>DATE <b>'+d.date+'</b></span></div><h2>'+d.t+'</h2>'
-    +(d.cls==='특수 프로젝트'?'<div class="pjimg">'+(d.img?'<img src="'+d.img+'" alt="">':'<span>PROJECT IMAGE</span>')+'</div>':'')+d.b.map(p=>'<p>'+sbHtml(p.replace(/\[\[(\w+)\]\]/g,(m,k)=>ks.includes(k)?'<button class="kw '+KW[k].t+(D.kw.includes(k)?' got':'')+'" data-k="'+k+'">'+KW[k].n+'</button>':KW[k].n))+'</p>').join('')
+    +(d.cls==='특수 프로젝트'?'<div class="pjimg">'+(d.img?'<img src="'+d.img+'" alt="">':'<span>PROJECT IMAGE</span>')+'</div>':'')+d.b.map(p=>'<p>'+sbHtml(p.replace(/\[\[(\w+)\]\]/g,(m,k)=>ks.includes(k)?'<button class="kw '+KW[k].t+(D.kw.includes(k)?' got':'')+'" data-k="'+k+'">'+KW[k].n+'</button>':KW[k].n)).replace(/\{\{([^}]*)\}\}/g,'<mark class="hint">$1</mark>')+'</p>').join('')
     +'<div class="tf"><span>KEYWORD '+ks.filter(k=>D.kw.includes(k)).length+' / '+ks.length+'</span><span>'+(!ks.length?'NO DATA':ks.every(k=>D.kw.includes(k))?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span></div></div>';
   $('rpw').querySelectorAll('.kw').forEach(b=>b.onclick=()=>collect(b.dataset.k,b));
   $('rpx').onclick=closeDoc;$('rp').classList.toggle('pj',d.cls==='특수 프로젝트');if(id==='final'&&!BGM.paused)bgmFadeOut();$('rp').classList.add('on');$('rpw').scrollTop=0;requestAnimationFrame(()=>{fixBreaks($('rpw'));$('rpw').scrollTop=0});setTimeout(tutMark,0)
