@@ -1648,6 +1648,38 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
 html:not(.rdy) body::after{content:'';position:fixed;inset:0;background:#000;z-index:2147483647}
 .tgr{color:#3dffb0!important;text-shadow:0 0 10px #3dffb0,0 0 2px #000!important}
 #vnbox .vnb,#vnbox .vnb.term2{width:min(760px,94vw)!important;height:168px!important;min-height:0!important;box-sizing:border-box;overflow:hidden}#vnbox.intro .vnb,#vnbox.intro .vnb.term2{height:176px!important}#vnbox .vnb p{max-height:calc(100% - 52px);overflow-y:auto}@media(max-width:640px){#vnbox .vnb,#vnbox .vnb.term2,#vnbox.intro .vnb{height:150px!important}#vnbox .vnb p{font-size:15px}}
+#cP{color:#fff!important}
+mark.hint{background:rgba(255,214,90,.2);color:#ffe7a3;padding:0 3px;border-radius:3px;box-shadow:inset 0 -1px 0 rgba(255,214,90,.55)}
+#todo{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;pointer-events:none;z-index:40}
+#todo .td{background:rgba(2,12,16,.85);border-left:3px solid #00e1c3;padding:4px 10px 5px 9px;font-size:13px;line-height:1.4;color:#fff;box-shadow:0 0 12px rgba(0,225,195,.15);word-break:keep-all}
+#todo .td b{font-weight:700;color:#fff}
+#todo .td small{font-size:12px;color:#9ff3e4;margin-left:8px}
+#todo .td small::before{content:"› ";color:#00e1c3}
+#tov{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tov svg{position:absolute;inset:0}
+#tov .tovr{animation:tovP 1.2s ease-in-out infinite}
+@keyframes tovP{50%{stroke-opacity:.35}}
+#tovt{position:absolute;left:50%;transform:translate(-50%,-50%);width:min(520px,88vw);padding:12px 20px 14px;text-align:center;background:rgba(3,14,20,.96);border:1px solid rgba(0,225,195,.8);box-shadow:0 0 30px rgba(0,225,195,.3);color:#fff;font-size:16px;line-height:1.6;word-break:keep-all}
+#tovt b{display:block;font:12px "Share Tech Mono",monospace;letter-spacing:.3em;color:#3dffb0;margin-bottom:4px}
+#tovt p{margin:0}#tovt em{font-style:normal;color:#3dffb0;font-weight:700}
+#tov.fin{pointer-events:auto;cursor:pointer}#tov.fin #tovt{font-size:20px;padding:20px 24px}
+#tov.fin #tovt::after{content:"화면을 눌러 계속";display:block;margin-top:8px;font-size:12px;color:#9ff3e4;opacity:.8}
+#card.first{box-shadow:0 0 0 2px #ff4fa3,0 0 50px #ff4fa366!important;border-color:#ff4fa3!important}#card.first #cEm{color:#ff4fa3!important}
+.firstb{background:rgba(40,4,24,.6)!important;border:1px solid #ff4fa3!important}.firstb em,#dK{color:#ff4fa3!important}
+#tov:not(.fin) #tovt{padding:7px 18px 9px;font-size:15px;line-height:1.5}#tov:not(.fin) #tovt b{font-size:11px;margin-bottom:2px}
+@media(min-width:641px){#tg{left:50%!important;top:10px!important;translate:-50% 0!important;max-width:min(460px,calc(100% - 24px))!important}}
+#npc .win{width:calc(var(--amyW,25vw) * .72)!important;height:calc(clamp(96px,17vmin,150px) * .8)!important}
+#tovt small.tovs{display:block;margin-top:6px;font-size:14px;color:#9ff3e4;line-height:1.5}
+#tov.fin #tovt{width:min(640px,92vw)}
+#spt p em,#tovt p em{font-style:normal;color:#00e1c3;font-weight:700}
+#tovt{width:min(520px,88vw)!important;padding:22px 24px 18px!important;text-align:left!important;background:linear-gradient(180deg,rgba(0,40,36,.94),rgba(2,14,13,.95))!important;border:1px solid rgba(0,225,195,.6)!important;box-shadow:0 0 30px rgba(0,225,195,.25)!important;color:#d8fff8!important;font-size:15px!important;line-height:1.75!important}
+#tov:not(.fin) #tovt{padding:16px 22px 14px!important}
+#tovt .spth b{display:inline;margin:0;font:700 15px/1 "Share Tech Mono",monospace!important;letter-spacing:.14em!important;color:#00e1c3!important}
+#tovt p{margin:0!important}
+#tovt .tovb{display:none;margin-top:14px}
+#tov.fin #tovt .tovb{display:flex}
+#tov.fin #tovt{font-size:16px!important;width:min(600px,92vw)!important}
+#tov.fin #tovt::after{content:none!important}
 </style>
 
 </head>
@@ -1736,7 +1768,7 @@ const DOCS=[
      '이걸 지구의 에너지원으로 쓸 수 있다면 화석 연료는 필요 없다.',
      '문제는 운반. 너무 크면 파괴해서 가져와야 하는데, 부서진 조각이 어디로 갈지 아무도 모른다.']},
  {id:'sat2',sc:'sat',art:'term',x:44,y:18,w:34,h:44,label:'통신 단말',act:1,no:'SAT-2',t:'궤도 에너지 보고서',by:'wairat',cls:'공학',date:'D-1,650',
-  b:['위성 태양광 패널 5장, 출력 정상.','구상: 궤도에 거울을 펼쳐 별의 빛을 모으면 지구 전체의 에너지원이 된다.','단점: 거울이 조금만 틀어져도 지구가 구워진다.','공학자는 "조금만"이라는 말을 싫어하지롱!']},
+  b:['위성 태양광 패널 5장, 출력 정상.','관제 통신 주파수: 147.3 MHz. 지상 기지와의 신호가 끊긴 지 사흘째다.','구상: 궤도에 거울을 펼쳐 별의 빛을 모으면 지구 전체의 에너지원이 된다.','단점: 거울이 조금만 틀어져도 지구가 구워진다.','공학자는 "조금만"이라는 말을 싫어하지롱!']},
  {id:'sea07',sc:'deep',art:'pile',x:66,y:52,w:24,h:30,label:'해양 조사 서류',act:1,no:'SEA-07',t:'해양 조사 메모',by:'jun',cls:'해양',date:'D-1,702',
   b:['[[sea]]의 수온이 또 올랐다. 산호는 하얗게 죽어 가는데 해조류만 미친 듯이 성장하고 있다...','바다를 더 키우면 열을 품어 줄까... 아니면 줄여야 할까...','창밖은 새까만 어둠뿐이다...']},
  {id:'cmp',hidden:1,no:'CMP-1',t:'비교 분석 보고서',by:'jun',cls:'분석',date:'D-1,090',
@@ -1817,7 +1849,7 @@ const DECO={
        {x:72,y:74,w:22,h:16,art:'crater',label:'분화구',say:'운석이 파고든 자국. 가장자리 지반이 약해서 접근 금지래.'},
        {x:66,y:30,w:14,h:36,art:'scope',label:'망원경',fn:'scope',say:'망원경이야. 기본 렌즈로는 흐릿하게만 보여. 고배율 렌즈가 있으면 좋겠는데.'},
        {x:22,y:72,w:12,h:18,art:'locker',label:'대원 사물함',fn:'get',item:'keycard',say:'사물함에 출입 카드가 있어. "극지 기지 기록 보관실"이래.'},
-       {x:4,y:6,w:14,h:20,art:'memo',label:'작은 메모',say:'"채굴 관제실 비밀번호 = 위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성 수." 누가 이렇게 적어 놨네.'}],
+       {x:4,y:6,w:14,h:20,art:'memo',label:'작은 메모',say:'"{{채굴 관제실 비밀번호 = 위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성 수}}." 누가 이렇게 적어 놨네.'}],
  sun:[{x:84,y:30,w:10,h:40,art:'lever',label:'차광 필터 레버',say:'이걸 내리면 관측소가 태양빛에 그대로 노출돼. 안 건드릴래.'},
       {x:4,y:56,w:20,h:30,art:'spots',label:'흑점 기록지',say:'흑점이 해마다 늘고 있어. 태양도 하나의 별일 뿐이야.'},
       {x:22,y:70,w:16,h:20,art:'spectro',label:'꺼진 분광기',fn:'wire',act:2,say:'분광기야. 전원이 나갔어. 배터리가 있으면 배선을 다시 이어 볼 수 있을 것 같아.'}],
@@ -2018,10 +2050,10 @@ const LOVE={
 
 // ---------- 특수 프로젝트 튜토리얼 (3단계 진입 시 1회) ----------
 const SPTUT=[
- {h:'SPECIAL PROJECT',t:'3단계부터는 박사들의 특수 프로젝트를 시뮬레이션할 수 있어.\n각 박사가 실제로 준비하던 프로젝트를 이 시뮬레이터로 재현해 보는 거야.'},
- {h:'STEP 1 · 보고서 확인',t:'박사들의 프로젝트 보고서는 행성 도감을 채울수록 하나씩 열려. 먼저 열린 보고서를 확인해.\n화면 왼쪽의 SPECIAL PROJECT 버튼을 누르고, 박사 이름의 [보고서 보기]를 누르면 볼 수 있어.'},
- {h:'STEP 2 · 키워드 선택',t:'보고서를 참고해서 그 박사가 하려는 일에 맞는 키워드 세 개를 골라.\n소재든 명령이든 상관없어.'},
- {h:'STEP 3 · 실행',t:'세 개를 고르고 실행하면 그 박사의 프로젝트가 시뮬레이션돼.\n틀리면 얼마나 가까웠는지 신호로 알려 줄게.'}
+ {h:'SPECIAL PROJECT',t:'3단계부터 박사들의 {{특수 프로젝트}}를 시뮬레이션할 수 있습니다.'},
+ {h:'STEP 1 · 보고서 확인',t:'도감을 채울수록 박사들의 보고서가 열립니다.\n왼쪽 {{SPECIAL PROJECT}} 버튼 → [보고서 보기]에서 확인해 보세요.'},
+ {h:'STEP 2 · 키워드 선택',t:'보고서를 참고해 {{키워드 세 개}}를 골라 보세요.\n소재든 명령이든 상관없습니다.'},
+ {h:'STEP 3 · 실행',t:'실행하면 박사의 프로젝트가 시뮬레이션됩니다.\n틀리면 얼마나 가까웠는지 신호로 알려 줍니다.'}
 ];
 
 // ---------- 특수 프로젝트 보고서 해제 (행성 도감 수집 수) — SPK 순서와 같음 ----------
@@ -2356,7 +2388,7 @@ $('stage').addEventListener('pointerdown',e=>{if(e.target.closest('#npc'))return
 $('npc').onclick=next;$('callBtn').onclick=e=>{e.stopPropagation();if(q.length)next();else{showNpc();autoScroll($('npcT'))}};$('npc').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')next()};
 function me(t){kwText($('meT'),t);showMe();autoScroll($('meT'))}
 // 대사 속 [[키워드]]를 눌러서 모을 수 있는 버튼으로 바꿈
-function kwText(el,t){el.textContent='';t.split(/(\[\[\w+\]\])/).forEach(part=>{const m=part.match(/^\[\[(\w+)\]\]$/);if(!m){el.appendChild(document.createTextNode(part));return}
+function kwText(el,t){el.textContent='';t.split(/(\[\[\w+\]\]|\{\{[^}]*\}\})/).forEach(part=>{const hm=part.match(/^\{\{([^}]*)\}\}$/);if(hm){const k=document.createElement('mark');k.className='hint';kwText(k,hm[1]);el.appendChild(k);return}const m=part.match(/^\[\[(\w+)\]\]$/);if(!m){el.appendChild(document.createTextNode(part));return}
   const k=m[1],b=document.createElement('button');b.className='kw dk '+KW[k].t+(D.kw.includes(k)?' got':'');b.textContent=KW[k].n;
   b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();if(!D.kw.includes(k)){collect(k,b);clearTimeout(npcHideT);clearTimeout(meHideT)}};el.appendChild(b)})}
 const say=me;
@@ -2449,6 +2481,26 @@ function sceneObjs(id){
   const ch=chapter(),docs=DOCS.filter(d=>d.sc===id&&d.act<=ch).map(d=>({...d,doc:d})),deco=(DECO[id]||[]).filter(o=>(o.act||1)<=ch);
   return [...deco,...docs]
 }
+function todoList(sc){const L=[],ch=chapter(),dn=D.done,rd=k=>D.read.includes(k);
+  (DECO[sc]||[]).forEach(o=>{if(!o.fn||(o.act||1)>ch)return;const f=o.fn;let t=null,s=[];
+    if(f==='get'){if(D.got[o.item])return;{const nm=ITEMS[o.item].n;t=(nm===o.label||nm.includes(o.label)||o.label.includes(nm)?'':o.label+'에서 ')+nm+' 챙기기'}}
+    else if(f==='pw'){if(dn.pw)return;t='관제 컴퓨터 비밀번호 알아내기';s=[saw('작은 메모')?'힌트: 위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성 수':'달 관측소에서 비밀번호 힌트 찾기']}
+    else if(f==='tune'){if(!dn.tune){t='통신기 주파수 맞추기';s=[rd('sat2')?'관제 주파수: 147.3 MHz':'주파수 관련 문서: 이 위성의 통신 단말 보고서']}
+      else if(ch>=3&&!dn.tune2){t='다른 주파수 맞추기';s=[rd('tx3')?'송신 주파수: 162.7 MHz':'극지 연구 기지에서 송신 일지 찾기']}else return}
+    else if(f==='word'){if(dn.word)return;t='냉동 캡슐 코드명 입력하기';s=[rd('lazRep')?'전파로 받은 코드명 입력 (영어·한글 모두 가능)':rd('hum0')?'송신 주파수를 맞춰 코드명 받기':'위성 어딘가의 기밀 서류 읽기']}
+    else if(f==='scope'){if(dn.scope)return;t='망원경에 고배율 렌즈 끼우기';s=[has('lens')?'가방에서 렌즈를 들고 망원경 누르기':'관제 위성 예비 부품함에서 렌즈 찾기']}
+    else if(f==='arch'){if(dn.arch)return;t='기록 보관함 열기';s=[has('keycard')?'가방에서 출입 카드를 들고 보관함 누르기':'달 관측소 대원 사물함에서 출입 카드 찾기']}
+    else if(f==='wire'){if(dn.wire)return;t='꺼진 분광기 전원 켜기';s=[D.pow?'배선을 이어 전원 연결하기':has('battery')?'가방에서 배터리를 들고 분광기 누르기':'소행성 채굴 관제실에서 예비 배터리 찾기']}
+    else if(f==='anal'){const W={icedata:'극지 연구 기지 출력기',core:'극지 연구 기지',rock:'화산 관측소'};const ks=Object.keys(SAMPLES).filter(k=>!dn['an_'+k]);if(!ks.length)return;t='분석기로 샘플 분석하기';
+      s=ks.map(k=>has(k)?'가방의 '+ITEMS[k].n+' 넣기':D.got[k]?null:ITEMS[k].n+' 챙기기 ('+W[k]+')').filter(Boolean)}
+    else{if(dn[f])return;t={pipe:'지하수 펌프 배관 잇기',press:'심해 압력계 압력 안정시키기',light:'광센서에 별빛 보내기'}[f]}
+    if(t)L.push([t,s])});
+  return L}
+function renderTodo(){const sp=$('scn').querySelector('.sp');if(!sp)return;let el=$('todo');if(!el){el=document.createElement('div');el.id='todo';sp.appendChild(el)}
+  const L=cur?todoList(cur):[];el.style.display=L.length?'':'none';
+  el.innerHTML=L.map(([t,s])=>'<div class="td"><b>'+t+'</b>'+s.map(x=>'<small>'+x+'</small>').join('')+'</div>').join('');
+  const fit=()=>{sp.style.marginTop='';if(!L.length||!sp.offsetParent)return;const top=sp.getBoundingClientRect().top,need=el.offsetHeight+Math.min(70,innerHeight*.09);if(top<need)sp.style.marginTop=Math.ceil((need-top)*2)+'px';fitMeWin()};
+  fit();setTimeout(fit,420)}
 function enterScene(id){
   cur=id;$('stage').classList.add('insc');$('sn').textContent=PLACES[id].n;renderScene();$('scn').classList.add('on');say(PLACES[id].intro);setTimeout(fitMeWin,450);
   if(D.tut===1)tut(2)
@@ -2527,7 +2579,7 @@ function renderScene(){
   if(!cur)return;
   $('sv').classList.remove('lbready');$('sv').innerHTML=(HS_BG[cur]?'<img class="bgimg" src="'+HS_BG[cur]+'">':BG[cur])+sceneObjs(cur).map((o,i)=>{const d=o.doc,left=d?docLeft(d):objLeft(o);
     const pp=HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h];return '<div class="so'+((pp[1]+pp[3]>100||(HS_FG[cur]&&!((HS_Z[cur+':'+o.label]||0)>=9)&&HS_SPOT[cur+':'+o.label]))?(pp[0]<5?' lbtr':' lbtl'):pp[1]+pp[3]>86?' lbt':'')+(HS_SPOT[cur+':'+o.label]?' gimg':'')+(HS_SPOT[cur+':'+o.label]==='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'?' ring':'')+(HS_CLS[cur+':'+o.label]?' '+HS_CLS[cur+':'+o.label]:'')+(cur+':'+o.label==='deep:분석기'?' flip':'')+(HS_LB[cur+':'+o.label]?' lbx '+HS_LB[cur+':'+o.label]:'')+(pp[0]+pp[2]>97?' kcl':'')+(d?' rdoc':'')+(left?' hasKw':'')+'" data-i="'+i+'" '+(d?'data-d="'+d.id+'"':'')+' style="'+(p=>'left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%')(HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h])+(HS_Z[cur+':'+o.label]?';z-index:'+HS_Z[cur+':'+o.label]:'')+'">'+(HS_SPOT[cur+':'+o.label]?'<img class="spi" src="'+HS_SPOT[cur+':'+o.label]+'">':ART[o.art](o,d))+'<span class="lb">'+o.label+(d&&d.no?' · '+d.no:'')+(left?'<em class="kc2 kin">'+left+'</em>':'')+'</span>'+'</div>'}).join('')+(HS_FG[cur]?'<img class="fgimg" src="'+HS_FG[cur]+'">':'');
-  renderInv();setTimeout(tutMark,0);setTimeout(hsFit,0);setTimeout(hsFit,300)
+  renderInv();renderTodo();setTimeout(tutMark,0);setTimeout(hsFit,0);setTimeout(hsFit,300)
 }
 $('sv').addEventListener('click',e=>{const el=e.target.closest('.so');if(!el||busy||!cur)return;const o=sceneObjs(cur)[+el.dataset.i];if(!o)return;if(selItem)return useOn(o);if(o.doc)return openDoc(o.doc.id);if(o.fn)return doFn(o);D.saw=D.saw||{};if(!D.saw[o.label]){D.saw[o.label]=1;save()}const ks=(o.kws||[]).filter(k=>!D.kw.includes(k)&&KW[k].act<=chapter());say(o.line);ks.forEach(k=>collect(k,el));if(ks.length)setTimeout(renderScene,500)});
 const docKws=d=>(d.b.join(' ').match(/\[\[(\w+)\]\]/g)||[]).map(s=>s.slice(2,-2)).filter(k=>KW[k].act<=chapter()||D.kw.includes(k));
@@ -2566,7 +2618,7 @@ function collect(k,el){
   flash((KW[k].t==='P'?'실행 소재':'실행 명령')+' 획득: '+KW[k].n);updHud();
   el.classList.add('got');el.classList.remove('tut');if(curDoc&&!el.classList.contains('dk'))updDocFoot();
   const nP=D.kw.filter(x=>KW[x].t==='P').length,nA=D.kw.filter(x=>KW[x].t==='A').length;
-  if(D.tut===3){if(nP&&nA)setTimeout(()=>tut(4),500);else npc([nP?'좋아. 이번엔 분홍색 실행 키워드도 하나 모아 봐.':'좋아. 이번엔 하늘색 프로젝트 키워드도 하나 모아 봐.'])}
+  if(D.tut===3){if(nP>=2&&nA>=3)setTimeout(()=>tut(4),500);else npc(['좋아. (소재 {{'+Math.min(nP,2)+'/2}} · 명령 {{'+Math.min(nA,3)+'/3}})'+(curDoc&&!document.querySelector('#rpw .kw:not(.got)')?' 다른 장소도 조사해 봐.':'')])}
   if(k==='earth')npc(['지구 그 자체라...','...'])
 }
 
@@ -2614,7 +2666,7 @@ function fnPending(o){
   if(D.done[o.fn])return docLeft(findDoc(FNDOC[o.fn]));
   return 1
 }
-const TX3HINT='관제 주파수는 이미 맞췄어. 다른 주파수가 있어야 해… 송신 일지 같은 게 있으면 좋겠는데. 극지 연구 기지 쪽을 찾아볼까?';
+const TX3HINT='관제 주파수는 이미 맞췄어. 다른 주파수가 있어야 해… {{송신 일지}} 같은 게 있으면 좋겠는데. {{극지 연구 기지}} 쪽을 찾아볼까?';
 const t2ok=()=>chapter()>=3&&D.read.includes('tx3')&&!D.done.tune2;
 function doFn(o){
   const f=o.fn;
@@ -2623,8 +2675,8 @@ function doFn(o){
   if(NEEDH[f]&&!D.done[f]&&!(f==='wire'&&D.pow)){const it=NEEDH[f][0];return say(o.say+' '+(has(it)?'가방에서 '+eul(ITEMS[it].n)+' 눌러 들고, 여기를 눌러 봐.':D.got[it]?'':NEEDH[f][1]))}
   if(f==='tune'&&D.done.tune){if(t2ok()){openTune(1627,'tune2');return say(hint('tune2'))}if(D.done.tune2)return openDoc('lazRep');if(chapter()>=3)return say(TX3HINT)}
   if(f==='scope'&&D.done.scope){openScope();return say('드래그해서 하늘을 둘러봐. 신호가 잡히는 천체를 눌러 보자.')}
-  if(f==='word'){openWord();return say(D.done.word?'냉동 캡슐은 이미 열었어. 코드명은 LAZARUS야.':hint('word'))}
-  if(f==='pw'){openPw();return say(D.done.pw?'관제 컴퓨터는 이미 열었어. 비밀번호는 5236이야.'+(D.done.amy1?'':''):hint('pw'))}
+  if(f==='word'){openWord();return say(D.done.word?'냉동 캡슐은 이미 열었어. 코드명은 {{LAZARUS}}야.':hint('word'))}
+  if(f==='pw'){openPw();return say(D.done.pw?'관제 컴퓨터는 이미 열었어. 비밀번호는 {{5236}}이야.'+(D.done.amy1?'':''):hint('pw'))}
   if(D.done[f])return openDoc(FNDOC[f]);
   if(f==='tune'){openTune();return say(hint('tune'))}
   if(f==='wire'){openWire();return say(hint('wire'))}
@@ -2649,28 +2701,28 @@ function dataHint(){
     if(w==='reset')return head+'아직 확보하지 못한 '+t+' 있어. 지구가 도는 방향 쪽 기록이 이상해. 거꾸로 돌려 보면 뭔가 나올지도?';
     if(w==='earth')return head+(mainN()<40?'아직 확보하지 못한 실행 소재가 있어. 지구 그 자체에 대한 데이터야. 지구를 40개 넘게 모으면 뭔가 보일지도 몰라. ('+mainN()+'/40)':D.read.includes('origin')?'원본 설계서에 빛나는 단어가 남아 있었어. 다시 열어 볼까?':'지구 뒷면에서 분홍색 신호가 깜빡이고 있어. 지구를 돌려서 찾아봐.');
     if(w==='off')return head+'아직 확보하지 못한 '+t+' 있어. 가끔은 아무것도 안 하고 기다리는 것도 실험이야.';
-    return head+'아직 확보하지 못한 '+t+' 있어. '+KWWHERE[w]+(w==='ds'?' 쪽 데이터가… 음, 나한테 직접 물어봐 줄래?':' 쪽 데이터가 비어 있는 것 같아.')}
+    return head+'아직 확보하지 못한 '+t+' 있어. '+'{{'+KWWHERE[w]+'}}'+(w==='ds'?' 쪽 데이터가… 음, 나한테 직접 물어봐 줄래?':' 쪽 데이터가 비어 있는 것 같아.')}
   const cnt={};ready.forEach(k=>{const[p,a]=k.split('_');cnt['P:'+p]=(cnt['P:'+p]||0)+1;cnt['A:'+a]=(cnt['A:'+a]||0)+1});
   const pick=Object.entries(cnt).filter(([q])=>q[0]===(Math.random()<.5?'P':'A')).sort((x,y)=>y[1]-x[1])[0]||Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
   const [ty,w]=pick[0].split(':'),n=pick[1];
-  return ty==='P'?head+'「'+KW[w].n+'」 소재에 대한 데이터가 부족한 것 같아. 아직 기록되지 않은 결과가 '+n+'개 남아 있어.'
-    :head+'「'+KW[w].n+'」 명령은 아직 덜 시험해 봤어. 이걸로 나올 수 있는 지구가 '+n+'개 더 있어.'
+  return ty==='P'?head+'{{「'+KW[w].n+'」}} 소재에 대한 데이터가 부족한 것 같아. 아직 기록되지 않은 결과가 '+n+'개 남아 있어.'
+    :head+'{{「'+KW[w].n+'」}} 명령은 아직 덜 시험해 봤어. 이걸로 나올 수 있는 지구가 '+n+'개 더 있어.'
 }
 function hint(f){
-  if(f==='pw'){if(!saw('작은 메모'))return '비밀번호 힌트가 어딘가 적혀 있을 거야. 달 관측소를 뒤져 볼까?';
+  if(f==='pw'){if(!saw('작은 메모'))return '비밀번호 힌트가 어딘가 적혀 있을 거야. {{달 관측소}}를 뒤져 볼까?';
     const n=[saw('태양광 패널')?'위성 패널은 5장':'위성 패널 수는 위성에서',saw('채굴 현장 모니터')?'드릴은 2대':'드릴 수는 이 관제실 모니터에서',saw('탐사대 깃발')?'달 깃발은 3개':'깃발 수는 달에서','소행성은 지구 주변에 떠 있는 개수'];
-    return '메모엔 "위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성의 수"라고 적혀 있었어. '+n.join(', ')+'.'}
-  if(f==='word')return D.read.includes('lazRep')?'전파로 받은 코드명이 있었지. 영어로 쳐도, 한글로 쳐도 될 것 같아.':D.read.includes('hum0')?'파라다 박사는 코드명을 종이에 안 남기고 전파로만 보낸다고 했어. 송신 주파수를 알아야 해. 극지 연구 기지에 송신 일지가 있을지도?':'코드명이라… 이 위성 어딘가에 기밀 서류가 있었던 것 같은데. 먼저 그걸 읽어 볼까?';
-  if(f==='tune2')return '송신 일지에 162.7 MHz라고 적혀 있었어. 이번엔 다른 주파수야.';
-  if(f==='tune')return D.read.includes('sat2')?'위성 보고서에 관제 주파수가 147.3 MHz라고 적혀 있었어. 잡음이 줄어드는 쪽으로 돌려 봐.':'주파수가 어디 기록돼 있을 텐데… 이 위성의 통신 단말 보고서를 먼저 볼까?';
+    return '메모엔 {{"위성 패널 수 · 채굴 드릴 수 · 달의 깃발 수 · 소행성의 수"}}라고 적혀 있었어. '+n.join(', ')+'.'}
+  if(f==='word')return D.read.includes('lazRep')?'{{전파로 받은 코드명}}이 있었지. 영어로 쳐도, 한글로 쳐도 될 것 같아.':D.read.includes('hum0')?'파라다 박사는 코드명을 종이에 안 남기고 전파로만 보낸다고 했어. 송신 주파수를 알아야 해. {{극지 연구 기지에 송신 일지}}가 있을지도?':'코드명이라… 이 위성 어딘가에 {{기밀 서류}}가 있었던 것 같은데. 먼저 그걸 읽어 볼까?';
+  if(f==='tune2')return '송신 일지에 {{162.7 MHz}}라고 적혀 있었어. 이번엔 다른 주파수야.';
+  if(f==='tune')return D.read.includes('sat2')?'위성 보고서에 관제 주파수가 {{147.3 MHz}}라고 적혀 있었어. 잡음이 줄어드는 쪽으로 돌려 봐.':'주파수가 어디 기록돼 있을 텐데… 이 위성의 {{통신 단말 보고서}}를 먼저 볼까?';
   if(f==='wire')return '색만 보면 안 돼. 단색이랑 줄무늬 선이 섞여 있어. 하나라도 잘못 이으면 다 풀리니까 천천히.';
   if(f==='press')return '바늘이 초록 구간에 들어올 때 밸브를 잠가. 빗나가도 한 칸만 내려가니까 천천히 해 봐.';
   if(f==='light')return '거울을 눌러 기울기를 바꿔 봐. 빛이 부딪히면 꺾이니까, 빛줄기를 따라가면서 센서 쪽으로 돌리면 돼.';
   if(f==='pipe')return '입구에서 출구까지 물길이 이어지게 조각을 돌려 봐. 파랗게 빛나는 게 지금 물이 닿는 길이야.';
-  if(f==='anal'){const miss=Object.keys(SAMPLES).filter(k=>k!=='core'&&!D.got[k]).map(k=>({icedata:'극지 출력기의 측정 기록',core:'극지 빙하 코어',rock:'화산 암석 샘플'}[k]));return miss.length?'샘플마다 다른 결과가 나와. 아직 안 챙긴 것: '+miss.join(', ')+'.':'넣을 수 있는 건 다 챙겼어. 하나씩 넣어 보자.'}
+  if(f==='anal'){const miss=Object.keys(SAMPLES).filter(k=>k!=='core'&&!D.got[k]).map(k=>({icedata:'극지 출력기의 측정 기록',core:'극지 빙하 코어',rock:'화산 암석 샘플'}[k]));return miss.length?'샘플마다 다른 결과가 나와. 아직 안 챙긴 것: {{'+miss.join(', ')+'}}.':'넣을 수 있는 건 다 챙겼어. 하나씩 넣어 보자.'}
   return ''
 }
-const NEEDH={wire:['battery','배터리는 소행성 관제실에 예비품이 있었던 것 같아.'],arch:['keycard','출입 카드는 달 관측소 대원 사물함에 있었어.'],scope:['lens','고배율 렌즈… 관제 위성 예비 부품함에 있지 않을까?']};
+const NEEDH={wire:['battery','배터리는 {{소행성 관제실}}에 예비품이 있었던 것 같아.'],arch:['keycard','출입 카드는 {{달 관측소 대원 사물함}}에 있었어.'],scope:['lens','고배율 렌즈… {{관제 위성 예비 부품함}}에 있지 않을까?']};
 function solved(f){D.done[f]=1;save();closeMg();if(window.glitch)glitch(200,8);setTimeout(()=>{renderScene();openDoc(FNDOC[f])},250)}
 // ---------- 공용 미니게임 창 ----------
 function mg(title,html){$('mgw').innerHTML='<button id="mgx" class="xbtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="term2 mgt"><div class="th"><span>rev:Earth // '+title+'</span><span>SYSTEM</span></div>'+html+'</div>';$('mgx').onclick=closeMg;$('mg').classList.add('on');$('stage').classList.add('mgon')}
@@ -2871,7 +2923,7 @@ function renderSp(){
    +'<div class="runbar"><button id="run" class="runb sp"'+(full?'':' disabled')+'><span class="r1">INITIATE</span></button></div>';
   $('simx').onclick=closeSim;{const sx=$('simx'),sh=$('simw').querySelector('.simh');if(sh){sx.classList.add('lclose');sh.appendChild(sx)}}
   $('simw').querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!spOpen(id))return say('행성 도감을 '+SP_AT[id]+'개까지 채우면 이 박사의 보고서가 열릴 거야. ('+mainN()+'/'+SP_AT[id]+')');openDoc('pj_'+id)});
-  $('simw').querySelectorAll('.hand .kcd').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(spSel.includes(k))spSel=spSel.filter(x=>x!==k);else if(spSel.length<3)spSel.push(k);else return say('키워드는 세 개까지야. 위 칸을 눌러서 빼 줘.');renderSp()});
+  $('simw').querySelectorAll('.hand .kcd').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(spSel.includes(k))spSel=spSel.filter(x=>x!==k);else if(spSel.length<3)spSel.push(k);else return say('키워드는 세 개까지야.');renderSp()});
   $('simw').querySelectorAll('.table .kcd.in').forEach(b=>b.onclick=()=>{spSel=spSel.filter(x=>x!==b.dataset.k);renderSp()});
   $('run').onclick=()=>{if(!full)return;$('askS').textContent='특수 프로젝트 “'+spSel.map(k=>KW[k].n).join(' + ')+'”';$('ask').classList.add('on')}
 }
@@ -2974,7 +3026,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
 // 튜토리얼: 처음 지구 하나를 만들 때까지만
 // 1 달 누르기 → 2 관제 단말 → 3 키워드 모으기 → 4 시뮬레이터 버튼 → 5 카드 고르고 실행 → 6 YES
 // ============================================================
-const TG={1:'지구 주변의 천체나 지구 위 기지 스팟을 눌러서 조사해 봐.',2:'모니터나 서류를 눌러 보고서를 열어 봐.',3:'보고서 속 빛나는 단어를 눌러 모아. 하늘색 = 소재, 분홍색 = 명령. 하나씩 이상! 부족하면 다른 장소도 조사해 봐.',4:'왼쪽 아래 SIMULATE 버튼을 눌러 봐.',5:'실행 소재 하나, 실행 명령 하나를 골라서 INITIATE를 눌러봐.',6:'YES를 누르면 시뮬레이션을 실행해.'};
+const TG={1:'지구 주변의 천체나 지구 위 기지 스팟을 눌러서 조사해 봐.',2:'모니터나 서류를 눌러 보고서를 열어 봐.',3:'보고서 속 빛나는 단어를 눌러 모아. 하늘색 = 소재 2개 이상, 분홍색 = 명령 3개 이상! 부족하면 다른 장소도 조사해 봐.',4:'왼쪽 아래 SIMULATE 버튼을 눌러 봐.',5:'실행 소재 하나, 실행 명령 하나를 골라서 INITIATE를 눌러봐.',6:'YES를 누르면 시뮬레이션을 실행해.'};
 let tutEl=null,tutRows=[];
 function tutMark(){
   $('tutBtn').classList.toggle('on',D.tut>0&&D.tut<9);$('tutBtn').title=D.tut>0&&D.tut<9?'튜토리얼 끄기':'튜토리얼 다시 보기';
@@ -2991,21 +3043,24 @@ function tutMark(){
   if(t===5){el=$('run');if(el&&el.disabled){const hs=[...document.querySelectorAll('.hand')];tutRows=[!selP&&hs[0],!selA&&hs[1]].filter(Boolean);el=null}}
   if(t===6)el=$('askY');
   if(el){el.classList.add('tut');tutEl=el}
+  // 튜토리얼이 끝나기 전(첫 시뮬레이션 전)에는 조사 스팟을 계속 빛나게
+  [...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b),...document.querySelectorAll('#sv .so')].forEach(e=>e.classList.add('tut'))
 }
 function tutRowArrows(){const hide=$('titleScr')||$('stage').classList.contains('intro')||$('actc').classList.contains('on');let k=0;
   (hide?[]:tutRows).forEach(h=>{if(!h.isConnected||!h.offsetParent)return;const c=h.querySelector('.kcd')||h;const r=c.getBoundingClientRect();let a=document.getElementById('tgr'+k);
     if(!a){a=document.createElement('div');a.id='tgr'+k;a.className='tgr';a.textContent='▶';document.body.appendChild(a)}a.style.display='block';a.dataset.x=r.left-14;a.style.left=(r.left-14)+'px';a.style.top=(r.top+r.height/2)+'px';k++});
   for(let i=k;i<2;i++){const a=document.getElementById('tgr'+i);if(a)a.style.display='none'}
   const xs=[0,1].map(i=>document.getElementById('tgr'+i)).filter(a=>a&&a.style.display==='block');if(xs.length>1){const m=Math.min(...xs.map(a=>+a.dataset.x));xs.forEach(a=>a.style.left=m+'px')}}
-function tutArrow(){const a=$('tga');tutRowArrows();if($('titleScr')||$('stage').classList.contains('intro')||$('actc').classList.contains('on')){a.style.display='none';return}if(!tutEl||!tutEl.isConnected||!tutEl.offsetParent){a.style.display='none';return}const r=tutEl.getBoundingClientRect();a.style.display='block';a.style.left=(r.left+r.width/2)+'px';a.style.top=(r.top-6)+'px'}
+function tgFit(){const g=$('tg'),n=$('npc');if(!g||innerWidth<=640)return;const nr=n?n.getBoundingClientRect():null,r=nr&&nr.width?nr.right:0;const w=Math.max(260,Math.min(460,2*(innerWidth/2-r-10)));if(g.style.getPropertyValue('max-width')!==w+'px')g.style.setProperty('max-width',w+'px','important')}
+function tutArrow(){tovUpdate();tgFit();const a=$('tga');tutRowArrows();if($('titleScr')||$('stage').classList.contains('intro')||$('actc').classList.contains('on')){a.style.display='none';return}if(!tutEl||!tutEl.isConnected||!tutEl.offsetParent){a.style.display='none';return}const r=tutEl.getBoundingClientRect();a.style.display='block';a.style.left=(r.left+r.width/2)+'px';a.style.top=(r.top-6)+'px'}
 function tut(step){
   D.tut=step;save();
-  if(step===0){D.tut=1;save();npc(['...시뮬레이터 가동 시작할게.','이 안에서는 시간이 빠르게 흘러. 지구를 살릴 방법을 시험해 보고, 어떤 지구가 되는지 테스트하는거지...','방법은 이래. 여러 장소를 조사해서 보고서 속 키워드를 모으고, 소재 하나와 명령 하나를 골라서 시뮬레이션을 돌리는 거야.','지구 주변을 도는 천체나 지구 위 기지가 전부 조사 스팟이야. 마음에 드는 곳을 눌러 봐.']);me('좋아. 시뮬레이션의 장소들을 눌러서 조사해보자.')}
-  if(step===2)npc(['모니터나 서류더미에 보고서가 들어 있어...','하나 열어 봐.']);
-  if(step===3&&D.kw.some(k=>KW[k].t==='P')&&D.kw.some(k=>KW[k].t==='A')){setTimeout(()=>tut(4),1200)}
-  if(step===3)npc(['이게 보고서야. 빛나는 단어가 키워드야. 눌러서 모아봐.','하늘색은 실행 소재, 무엇을 다룰지. 분홍색은 실행 명령, 어떻게 할래?']);
-  if(step===4){npc(['모은 키워드는 시뮬레이터에 등록돼.','이제 왼쪽 아래 SIMULATE 버튼을 눌러 봐.'])}
-  if(step===5)npc(['소재 하나, 명령 하나를 골라.','어떤 지구가 나올지는 시뮬레이션 해보면 알 수 있어.']);
+  if(step===0){D.tut=1;save();npc(['...시뮬레이터 가동 시작할게.','장소를 조사해서 키워드를 모으고, 시뮬레이션을 돌려 보자.']);me('좋아. 조사부터 시작해 보자.')}
+  if(step===2)npc(['보고서를 하나 열어 봐.']);
+  if(step===3&&D.kw.filter(k=>KW[k].t==='P').length>=2&&D.kw.filter(k=>KW[k].t==='A').length>=3){setTimeout(()=>tut(4),1200)}
+  if(step===3)npc(['빛나는 단어가 키워드야. 눌러서 모아 봐.']);
+  if(step===4){if(curDoc)closeDoc();if(cur)closeScene();npc(['모은 키워드는 시뮬레이터에 등록돼.'])}
+  if(step===5)npc(['어떤 지구가 나올지 돌려 보자.']);
   tutMark()
 }
 
@@ -3030,7 +3085,7 @@ function runSim(p,a){
   busy=true;me('시뮬레이션 실행. "'+TPL[a](KW[p].n)+'"');timeLapse(900);
   setTimeout(()=>{busy=false;
     const other=EK.filter(k=>k.startsWith(p+'_')&&!D.seen.has(k)&&KW[k.split('_')[1]].act<=chapter()).length;
-    me(FAILL[D.runs%FAILL.length]+(other?' '+KW[p].n+eul2(KW[p].n)+' 테스트 할 수 있는 결과가 아직 '+other+'개 남아 있어.':''))},1000)
+    me(FAILL[D.runs%FAILL.length]+(other?' '+KW[p].n+eul2(KW[p].n)+' 테스트 할 수 있는 결과가 {{아직 '+other+'개}} 남아 있어.':''))},1000)
 }
 function eul2(w){const c=w.charCodeAt(w.length-1)-0xAC00;if(c<0||c>11171)return '(으)로';const j=c%28;return (j===0||j===8)?'로':'으로'}
 let cardLook=null;
@@ -3057,7 +3112,7 @@ function dsClones(){const st=$('stage'),src=$('av')&&$('av').src;if(!src)return;
     c.style.cssText='width:'+w+'%;left:'+(Math.random()*100-w/2)+'%;top:'+(Math.random()*80-10)+'%;--hx:'+(Math.random()*360|0)+'deg';st.appendChild(c);setTimeout(()=>c.remove(),2600-i*60)},i*90)}
 function ending(key){
   if(busy)return;busy=true;if(cur)closeScene();if(curDoc)closeDoc();$('det').classList.remove('on');$('log').classList.remove('on');$('stage').classList.add('bz');
-  const bust=isBust(key);const [title,desc,lesson,look]=getE(key),fresh=!D.seen.has(key),first=!D.first&&!bust;if(!bust)D.seen.add(key);if(first){D.first=key}if(D.tut<9&&!bust)D.tut=9;save();tutMark();document.querySelectorAll('.tut').forEach(e=>e.classList.remove('tut'));
+  const bust=isBust(key);const [title,desc,lesson,look]=getE(key),fresh=!D.seen.has(key),first=!D.first&&!bust;if(!bust)D.seen.add(key);if(first){D.first=key}if(D.tut<9&&!bust){D.tut=9;D.tutFin=1}save();tutMark();document.querySelectorAll('.tut').forEach(e=>e.classList.remove('tut'));
   const sp=isSp(key)||key==='xs',[p,a]=sp?['','']:bust?(q=>[q[0],q[1]||selA])(key.slice(2).split('_')):key.split('_'),phr=sp?'특수 프로젝트 「'+spSel.map(k=>KW[k].n).join(' + ')+'」':TPL[a](KW[p].n);
   if(window.dsMood)dsMood('sim');if(window.glitch){glitch(420,16);setTimeout(()=>glitch(600,22),1500)}
   me('시뮬레이션 실행. '+(sp?phr:'"'+phr+'"')+(key==='x_ds_reset'?' 시간을 되감을게…':' 시간을 빨리 돌릴게…'));timeLapse(1500,key==='x_ds_reset');if(key==='x_ds_reset')dsResetFx();if(key==='x_ds_off')dsOffFx();
@@ -3287,7 +3342,7 @@ function startLines(){
 // ============================================================
 // 드림세터 · 에이미를 누르면
 // ============================================================
-const DSL=['불렀어?','지구는 정말 아름답지?','희망적인 데이터가 나오면 좋겠네.','흥미로운 반응이네.','궁금한 게 있어, 에이미? 나는 너를 스캔해서 만든 시뮬레이션 AI잖아. 하하.'];
+const DSL=['불렀어?','지구는 정말 아름답지?','희망적인 데이터가 나오면 좋겠네.','흥미로운 반응이네.','궁금한 게 있어?'];
 const AML=['드림세터, 화면 잘 보여?','달, 태양, 위성, 소행성… 눌러 보면 다 조사할 수 있어.','실행 키워드 하나로 여러 지구를 만들 수 있으니까... 데이터를 수집해봐...','지구 위에 붙은 핀은 기지야. 지구를 끌어서 돌려 봐...','…잠깐 쉬고와도 될까?'];
 let dsN=0,amN=0;
 {const hit=document.createElement('div');hit.id='avHit';hit.title='Dream Setter';$('stage').appendChild(hit);
@@ -3318,7 +3373,7 @@ let dsN=0,amN=0;
   let bhN=0;
   function blackhole(){if(!busy&&chapter()>=3&&!$('amb').querySelector('.bh')){const el=document.createElement('i');el.className='bh';el.title='일그러진 하늘';el.style.left=(Math.random()<.5?rnd(6,26):rnd(66,84))+'%';el.style.top=rnd(12,58)+'%';
     el.onclick=e=>{e.stopPropagation();if(busy||cur)return;el.classList.add('gone');say(D.kw.includes('time')?'저 제트 안에서 반물질이 만들어지고 있어.':'블랙홀이었네.');openDoc('bhRep');setTimeout(()=>el.remove(),600)};
-    amb.appendChild(el);if(!D.kw.includes('time')&&bhN++<2&&window.dsMood)dsMood('curious',4000);if(!D.kw.includes('time')&&bhN<=2)say('에이미, 지금 화면에 특이한 현상이 관측되는데 확인해볼래?');setTimeout(()=>{el.classList.add('gone');setTimeout(()=>el.remove(),900)},14000)}
+    amb.appendChild(el);if(!D.kw.includes('time')&&bhN++<2&&window.dsMood)dsMood('curious',4000);if(!D.kw.includes('time')&&bhN<=2)say('지금 화면에 특이한 현상이 관측되는데 확인해볼래?');setTimeout(()=>{el.classList.add('gone');setTimeout(()=>el.remove(),900)},14000)}
     setTimeout(blackhole,chapter()>=3&&!D.kw.includes('time')?rnd(40000,70000):rnd(80000,150000))}
   setTimeout(comet,3500);setTimeout(serpent,9000);setTimeout(blackhole,15000)
 })();
@@ -3472,7 +3527,7 @@ let sptOn=false;
 function spTutorial(){if(sptOn||D.spTut)return;if(busy||$('card').classList.contains('on')||$('actc').classList.contains('on')||(q&&q.length))return setTimeout(spTutorial,600);
   sptOn=true;busy=true;let i=0;const o=document.createElement('div');o.id='spt';$('stage').appendChild(o);$('spBtn').classList.add('sptHL');
   const draw=()=>{const p=SPTUT[i],last=i===SPTUT.length-1;
-    o.innerHTML='<div class="sptw uiw"><i class="wt"></i><div class="spth"><b>'+p.h+'</b><span>'+(i+1)+' / '+SPTUT.length+'</span></div><p>'+p.t.replace(/\n/g,'<br>')+'</p><div class="sptb">'+(last?'<button class="sk">나중에</button><button class="go">특수 프로젝트 열기</button>':'<button class="go">다음</button>')+'</div><i class="wb"></i></div>';
+    o.innerHTML='<div class="sptw uiw"><i class="wt"></i><div class="spth"><b>'+p.h+'</b><span>'+(i+1)+' / '+SPTUT.length+'</span></div><p>'+p.t.replace(/\{\{([^}]*)\}\}/g,'<em>$1</em>').replace(/\n/g,'<br>')+'</p><div class="sptb">'+(last?'<button class="sk">나중에</button><button class="go">특수 프로젝트 열기</button>':'<button class="go">다음</button>')+'</div><i class="wb"></i></div>';
     o.querySelector('.go').onclick=()=>{if(!last){i++;return draw()}end(true)};const sk=o.querySelector('.sk');if(sk)sk.onclick=()=>end(false)};
   const end=open=>{D.spTut=1;save();o.classList.add('out');$('spBtn').classList.remove('sptHL');setTimeout(()=>{o.remove();sptOn=false;busy=false;if(open)openSp();else me('준비되면 SPECIAL PROJECT 버튼을 눌러.')},350)};
   draw();requestAnimationFrame(()=>o.classList.add('on'))}
@@ -3568,6 +3623,43 @@ setInterval(()=>{if(!pjOn&&D.intro&&!busy&&pjNext())pjCheck()},4000);
   window.addEventListener('keydown',ev=>{if(gate()&&!document.querySelector('#intro,#vn'))ev.stopImmediatePropagation()},true)})();
 
 setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
+
+// ---------- 튜토리얼 오버레이: 화면을 어둡게 하고 눌러야 할 곳만 뚫어 둠 ----------
+let tovAllow=[],tovMode='';
+function tovCalc(){
+  const hide=$('titleScr')||$('intro')||$('vn')||$('spt')||$('love')||$('stage').classList.contains('intro')||$('actc').classList.contains('on')||$('pjcur')||$('curtain')||$('mg').classList.contains('on');
+  if(hide)return null;
+  if(D.tutFin===1&&!busy&&D.tut>=9&&!$('card').classList.contains('on')&&!$('shr').classList.contains('on')&&!$('det').classList.contains('on'))return {fin:1,step:'COMPLETE',holes:[],allow:[],msg:'잘했습니다!<br>다른 장소도 조사하여 데이터를 모아보세요.<br>수집한 지구의 데이터가 늘어날수록 더 많은 장소와 스팟이 해금됩니다!'};
+  if(!D.tut||D.tut>=9||busy)return null;
+  const vis=e=>e&&e.isConnected&&e.offsetParent&&getComputedStyle(e).display!=='none';
+  const t=D.tut;let holes=[],allow=[],msg='',step='';
+  if(t===1&&!cur){holes=[...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b)];msg='<em>스팟</em>을 눌러서 조사해 보세요.';step='STEP 1 · 조사'}
+  else if(t===4&&!cur&&!curDoc&&!$('sim').classList.contains('on')){holes=[$('nbBtn')];step='STEP 2 · SIMULATE';msg='키워드가 모였습니다!<br>왼쪽 아래 <em>SIMULATE</em> 버튼을 눌러 시뮬레이션을 돌려 보세요.'}
+  else if(t===5&&$('sim').classList.contains('on')){
+    if($('ask').classList.contains('on')){holes=[$('ask').querySelector('.askw')||$('ask')];step='STEP 3 · 실행';msg='<em>확인</em>을 누르면 시뮬레이션이 시작합니다.'}
+    else{holes=[$('simw')];step='STEP 3 · 실행';const run=$('run');msg=run&&!run.disabled?'<em>실행</em> 버튼을 눌러 보세요.':'테스트해보고 싶은 <em>소재</em> 하나와 <em>명령</em> 각 하나씩 골라 보세요.'}}
+  else return null;
+  holes=holes.filter(vis);if(!holes.length)return null;
+  return {holes,allow:[...holes,...allow].filter(Boolean),msg,step}}
+function tovUpdate(){const c=tovCalc();let o=$('tov');
+  if(!c){if(o)o.remove();tovAllow=[];tovMode='';return}
+  if(!o){o=document.createElement('div');o.id='tov';o.innerHTML='<svg width="100%" height="100%"><defs><mask id="tovm"><rect width="100%" height="100%" fill="#fff"/><g id="tovh"></g></mask></defs><rect width="100%" height="100%" fill="rgba(0,0,0,.78)" mask="url(#tovm)"/><g id="tovr"></g></svg><div id="tovt" class="sptw uiw"><i class="wt"></i><div class="spth"><b>TUTORIAL</b><span id="tovs"></span></div><p></p><div class="sptb tovb"><button class="go">확인</button></div><i class="wb"></i></div>';document.body.appendChild(o);
+    o.addEventListener('click',()=>{if(tovMode==='fin'){D.tutFin=2;save();o.remove()}})}
+  tovAllow=c.allow;tovMode=c.fin?'fin':'on';o.classList.toggle('fin',!!c.fin);
+  const p=o.querySelector('#tovt p');if(p.innerHTML!==c.msg)p.innerHTML=c.msg;const st=o.querySelector('#tovs');if(st.textContent!==c.step)st.textContent=c.step;
+  let hm='',rm='';const rs=c.holes.map(e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,Rt=r.right,B=r.bottom;e.querySelectorAll('span').forEach(x=>{const q=x.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rt=Math.max(Rt,q.right);B=Math.max(B,q.bottom)});return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}});
+  rs.forEach(r=>{const pd=7,x=r.left-pd,y=r.top-pd,w=r.width+pd*2,h=r.height+pd*2;hm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#000"/>';rm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="none" stroke="#3dffb0" stroke-width="2" class="tovr"/>'});
+  const nb=$('npc');if(!c.fin&&nb&&!nb.classList.contains('hid')&&nb.offsetParent){const r=nb.getBoundingClientRect();hm+='<rect x="'+r.left+'" y="'+r.top+'" width="'+r.width+'" height="'+r.height+'" fill="#000"/>'}
+  if(o._hm!==hm){o.querySelector('#tovh').innerHTML=hm;o.querySelector('#tovr').innerHTML=rm;o._hm=hm}
+  const tb=o.querySelector('#tovt');
+  if(c.fin){tb.style.top='50%';return}
+  const sim=$('sim').classList.contains('on');let y;
+  if(sim){const w=$('simw').getBoundingClientRect(),bh=tb.offsetHeight||60;y=w.top-bh/2-8;if(y-bh/2<4)y=bh/2+4}else y=innerHeight*.4;
+  tb.style.top=Math.round(y)+'px'}
+['pointerdown','click','mousedown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(!tovMode||tovMode==='fin')return;const tg=e.target;
+  if(tg.closest&&(tg.closest('#tutBtn,[id^=dbg]')||tovAllow.some(a=>a&&a.contains(tg))))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{capture:true,passive:false}));
 
 </script>
 </body>
