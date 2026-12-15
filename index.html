@@ -3533,7 +3533,7 @@ let dsN=0,amN=0;
   };
   const av=$('av'),avb=av.cloneNode();avb.id='avb';avb.alt='';st.appendChild(avb);
   const syncAvb=()=>{const a=av.getBoundingClientRect(),r=st.getBoundingClientRect();Object.assign(avb.style,{left:(a.left-r.left)+'px',top:(a.top-r.top)+'px',width:a.width+'px',height:a.height+'px'})};
-  syncAvb();addEventListener('resize',syncAvb);if(window.ResizeObserver)new ResizeObserver(syncAvb).observe(av);
+  syncAvb();addEventListener('resize',syncAvb);(function vis(){const c=getComputedStyle(av),h=c.visibility==='hidden'||c.display==='none'||+c.opacity<.05||(av.closest('#me')&&getComputedStyle($('me')).visibility==='hidden');const v=h?'hidden':'';if(avb.style.visibility!==v)avb.style.visibility=v;requestAnimationFrame(vis)})();/* 스탠딩이 숨으면 잔상(빛)도 같이 숨김 */if(window.ResizeObserver)new ResizeObserver(syncAvb).observe(av);
   (function auto(){const ch=window.CH||1,k=[1,1,1.7,2.4][ch];setTimeout(()=>{if(!busy&&!document.querySelector('.ov.on')){glitch((180+Math.random()*200)*(ch>2?1.4:1),(4+Math.random()*5)*k);if(ch>=2&&Math.random()<(ch>2?.45:.25)){fx.classList.add('blink');setTimeout(()=>fx.classList.remove('blink'),ch>2?110:70)}}auto()},ch>2?9000+Math.random()*7000:ch>1?4000+Math.random()*5000:6000+Math.random()*9000)})();
 })();
 
