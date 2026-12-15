@@ -1645,6 +1645,8 @@ body:has(#vn,#intro,#love,#evEnd,#titleScr,#badEnd) .dbgX{visibility:hidden!impo
 #shr .shsns{margin-bottom:8px}#shr .shsns button b{font-weight:900;margin-right:4px}#shr #shXt{background:#000;border-color:#e7e9ea;color:#e7e9ea}#shr #shIg{background:linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);border-color:transparent;color:#fff}
 #shr .shsns{flex-wrap:wrap;gap:8px}
 #shr .shsns button{font-size:12px!important;padding:6px 12px!important;min-height:0!important;height:auto!important;letter-spacing:0!important}
+html:not(.rdy) body::after{content:'';position:fixed;inset:0;background:#000;z-index:2147483647}
+.tgr{color:#3dffb0!important;text-shadow:0 0 10px #3dffb0,0 0 2px #000!important}
 </style>
 
 </head>
@@ -3269,7 +3271,7 @@ $('bgmB').onclick=()=>{bgmOn=!bgmOn;bgmSave();bgmUI();if(bgmOn){try{BGM.volume=b
 $('bgmV').oninput=()=>{bgmVol=$('bgmV').value/100;try{BGM.volume=bgmVol}catch(e){}bgmSave()};
 ['pointerdown','click'].forEach(ev=>$('bgm').addEventListener(ev,e=>e.stopPropagation()));
 bgmUI();
-function titleScreen(){
+function titleScreen(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('rdy')));
   const t=document.createElement('div');t.id='titleScr';t.innerHTML='<div><small>rev:Earth</small><b>WORLD SIMULATOR</b><i>CLICK TO START</i></div>';$('stage').appendChild(t);
 
   $('stage').classList.add('intro');busy=true;
@@ -3563,6 +3565,8 @@ setInterval(()=>{if(!pjOn&&D.intro&&!busy&&pjNext())pjCheck()},4000);
   const stop=ev=>{if(!gate())return;const t=ev.target;if(t&&t.closest&&t.closest(OK)&&!document.querySelector('#pjcur,#curtain'))return;ev.stopPropagation();ev.stopImmediatePropagation();if(ev.cancelable&&ev.type!=='touchstart')ev.preventDefault()};
   ['pointerdown','mousedown','mouseup','click','dblclick','touchstart','contextmenu'].forEach(n=>window.addEventListener(n,stop,{capture:true,passive:false}));
   window.addEventListener('keydown',ev=>{if(gate()&&!document.querySelector('#intro,#vn'))ev.stopImmediatePropagation()},true)})();
+
+setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
 
 </script>
 </body>
