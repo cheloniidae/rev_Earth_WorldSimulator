@@ -1780,6 +1780,9 @@ body:has(#log.on,#det.on,#pfpop.on) #tg,body:has(#log.on,#det.on,#pfpop.on) #tga
 #finale .fet,#badEnd small{color:#ff4fa3!important;text-shadow:0 0 14px rgba(255,79,163,.6)!important;border-color:#ff4fa3!important}
 body:has(#vn) #avb{z-index:97!important}
 #badEnd>*{transition:opacity .6s}#badEnd.txo>*{opacity:0!important}
+
+#log #ll .sph button.lvre{margin:0 0 4px auto!important;padding:2px 10px!important;line-height:1.5;height:auto;min-height:0;width:auto;border:1px solid #ff4fa3;background:rgba(255,79,163,.12);color:#ff7fbf;font:inherit;font-size:12px;letter-spacing:.08em;cursor:pointer;border-radius:2px;text-shadow:0 0 6px rgba(255,79,163,.6);transition:background .2s,color .2s}
+#log #ll .sph button.lvre:hover{background:rgba(255,79,163,.3);color:#fff}
 </style>
 
 </head>
@@ -3691,8 +3694,8 @@ function loveEvent(){if(busy)return;busy=true;window._dsBase='love';dsMood('love
   drawH();
   const casual=(i,cb)=>{if(i>=LOVE.qs.length)return cb();const q2=LOVE.qs[i];ask(q2.t,q2.o.map(x=>({t:x[0]})),k=>{if(q2.o[k][1]<Math.max(...q2.o.map(x=>x[1])))bestAll=false;add(q2.o[k][1]);line(q2.o[k][2],()=>casual(i+1,cb))})};
   const survey=(i,cb)=>{if(i>=LOVE.survey.length)return cb();ask(LOVE.survey[i],LOVE.scale.map(t=>({t})),k=>{answers.push(k);add(LOVE.delta[k]);line(LOVE.react[k],()=>survey(i+1,cb))})};
-  const toEnd=k=>{o.classList.add('out2');setTimeout(()=>evEnding(k),700);setTimeout(()=>{o.remove();window._dsBase='idle';dsMood('idle')},2200)};
-  const finish=()=>{o.classList.add('out');setTimeout(()=>{o.remove();window._dsBase='idle';dsMood('idle');if(!$('evEnd')&&!$('intro')&&!$('pjcur'))busy=false},1500)};
+  const toEnd=k=>{D.loveSeen=1;save();o.classList.add('out2');setTimeout(()=>evEnding(k),700);setTimeout(()=>{o.remove();window._dsBase='idle';dsMood('idle')},2200)};
+  const finish=()=>{D.loveSeen=1;save();o.classList.add('out');setTimeout(()=>{o.remove();window._dsBase='idle';dsMood('idle');if(!$('evEnd')&&!$('intro')&&!$('pjcur'))busy=false},1500)};
   setTimeout(()=>seq(LOVE.intro,()=>casual(0,()=>{o.classList.add('srv');seq(LOVE.mid,()=>survey(0,()=>{
     const allMin=answers.every(a=>a===0),allMax=bestAll&&answers.every(a=>a===4);
     const opts=LOVE.scale.map(t=>({t}));opts.push({t:LOVE.special,sp:allMax?1:0,off:!allMax});
@@ -3716,9 +3719,9 @@ const EV_LOOK={love:{z:1.15,h:-100,s:1.5,b:1.2,k:['#ff5fae',.72],g:'#ff4fa3',gs:
   if(LOVE.tease[D.dsTap]){e.stopImmediatePropagation();say(LOVE.tease[D.dsTap])}},true)}
 
 // 도감: 특수 이벤트 지구
-{const _rl=renderLog;renderLog=function(){_rl.apply(this,arguments);if(logTab!=='earth'||!D.ev)return;const EVL=['love','nolove'];/* 러브월드는 엔딩 이름이라 도감에 안 넣음 */const ks=EVL.filter(k=>D.ev[k]);if(!ks.length)return;
-  const _evh='<div class="sph"><b>SPECIAL EVENT</b><small>'+ks.length+' / '+EVL.length+'</small></div>'+EVL.map(k=>{const ok=D.ev[k];return '<button class="gc evg '+k+(ok?'':' lock')+'" data-ev="'+k+'"><span class="no">EV</span>'+(ok?'<canvas class="evc2" width="120" height="120"></canvas><b>'+LOVE[k].t+'</b>':'<i>?</i><b>???</b>')+'<small>특수 이벤트</small></button>'}).join('');/* 도감 위쪽에 표시: 행성 목록 앞(특수 프로젝트 다음) */const _ph=[...$('ll').querySelectorAll('.sph')].find(h=>h.querySelector('b')&&h.querySelector('b').textContent==='PLANET');if(_ph)_ph.insertAdjacentHTML('beforebegin',_evh);else $('ll').insertAdjacentHTML('afterbegin',_evh+'<div class="sph"><b>PLANET</b><small>'+mainN()+' / '+EK.length+'</small></div>');
-  $('ll').querySelectorAll('.evg').forEach(b=>{const cv=b.querySelector('canvas');if(cv)renderLook(cv,EV_LOOK[b.dataset.ev],1,.4)});$('ll').querySelectorAll('.evg').forEach(b=>b.onclick=()=>{const k=b.dataset.ev;if(!D.ev[k])return say('드림세터에 대해 더 알아보면 나올지도?');$('log').classList.remove('on');evEnding(k)})}}
+{const _rl=renderLog;renderLog=function(){_rl.apply(this,arguments);if(logTab!=='earth'||!D.ev)return;const EVL=['love','nolove'];/* 러브월드는 엔딩 이름이라 도감에 안 넣음 */const ks=EVL.filter(k=>D.ev[k]);if(!ks.length&&!D.loveSeen)return;
+  const _evh='<div class="sph"><b>SPECIAL EVENT</b><small>'+ks.length+' / '+EVL.length+'</small><button class="lvre" title="미연시 이벤트 다시 하기">♥ 다시 하기</button></div>'+EVL.map(k=>{const ok=D.ev[k];return '<button class="gc evg '+k+(ok?'':' lock')+'" data-ev="'+k+'"><span class="no">EV</span>'+(ok?'<canvas class="evc2" width="120" height="120"></canvas><b>'+LOVE[k].t+'</b>':'<i>?</i><b>???</b>')+'<small>특수 이벤트</small></button>'}).join('');/* 도감 위쪽에 표시: 행성 목록 앞(특수 프로젝트 다음) */const _ph=[...$('ll').querySelectorAll('.sph')].find(h=>h.querySelector('b')&&h.querySelector('b').textContent==='PLANET');if(_ph)_ph.insertAdjacentHTML('beforebegin',_evh);else $('ll').insertAdjacentHTML('afterbegin',_evh+'<div class="sph"><b>PLANET</b><small>'+mainN()+' / '+EK.length+'</small></div>');
+  {const re=$('ll').querySelector('.lvre');if(re)re.onclick=e=>{e.stopPropagation();$('log').classList.remove('on');busy=false;if(cur)closeScene();if(curDoc)closeDoc();setTimeout(loveEvent,300)}}$('ll').querySelectorAll('.evg').forEach(b=>{const cv=b.querySelector('canvas');if(cv)renderLook(cv,EV_LOOK[b.dataset.ev],1,.4)});$('ll').querySelectorAll('.evg').forEach(b=>b.onclick=()=>{const k=b.dataset.ev;if(!D.ev[k])return say('드림세터에 대해 더 알아보면 나올지도?');$('log').classList.remove('on');evEnding(k)})}}
 // ============================================================
 // 특수 프로젝트 보고서 해제 스토리 (인트로 화면 형식)
 // ============================================================
