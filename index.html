@@ -3273,7 +3273,7 @@ $('rs').onclick=()=>{const b=$('rs');
   clearTimeout(rsT);delete b.dataset.ask;b.textContent='기록 초기화';
   resetAll()};
 function resetAll(){
-  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.endT;delete D.amyRepN;delete D.ev;delete D.spTut;delete D.spStory;D.pfSeen=[];D.dsTap=0;save();
+  D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.endT;delete D.endSeen;delete D.endNote;delete D.endGuided;delete D.amyRepN;delete D.ev;delete D.spTut;delete D.spStory;D.pfSeen=[];D.dsTap=0;save();
   ['log','sim','mg','det','card','shr','ask','rp','actc'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
   try{if(curDoc)closeDoc()}catch(e){}try{if(cur)closeScene()}catch(e){}
   selP=selA=null;spSel=[];spPick=null;selItem=null;revAcc=0;revStep=0;idleOn=false;$('stage').classList.remove('idle','mgon');pfSel=null;
