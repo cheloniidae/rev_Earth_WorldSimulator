@@ -1801,6 +1801,11 @@ body:has(#vn) #avb{z-index:97!important}
 #badEnd>small,#badEnd>b,#badEnd>i,#badEnd>span{position:relative;z-index:2}
 #badEnd .bec{margin-top:10px}
 #badEnd.txo>img{opacity:0!important}
+
+/* 모바일 튜토리얼 바: 대화창 위, 좌우 꽉 차게 (PC·태블릿은 영향 없음) */
+@media(max-width:640px){#tg{top:auto!important;bottom:var(--tgBot,150px)!important;left:12px!important;right:12px!important;translate:none!important;width:auto!important;max-width:none!important;font-size:13px!important;padding:8px 12px!important}}
+
+@media(max-width:640px){#stage:not(.insc) #av{bottom:var(--avB,0px)!important;scale:var(--avSc,1);transform-origin:50% 100%}}
 </style>
 
 </head>
@@ -3193,12 +3198,25 @@ function tutRowArrows(){const hide=$('titleScr')||$('stage').classList.contains(
     if(!a){a=document.createElement('div');a.id='tgr'+k;a.className='tgr';a.textContent='▶';document.body.appendChild(a)}a.style.display='block';a.dataset.x=r.left-14;a.style.left=(r.left-14)+'px';a.style.top=(r.top+r.height/2)+'px';k++});
   for(let i=k;i<2;i++){const a=document.getElementById('tgr'+i);if(a)a.style.display='none'}
   const xs=[0,1].map(i=>document.getElementById('tgr'+i)).filter(a=>a&&a.style.display==='block');if(xs.length>1){const m=Math.min(...xs.map(a=>+a.dataset.x));xs.forEach(a=>a.style.left=m+'px')}}
-function tgFit(){const g=$('tg');if(!g||innerWidth<=640)return;const R=document.documentElement,st=$('stage').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
+function tgFit(){const g=$('tg');if(!g)return;if(innerWidth<=640){/* 모바일: 드림세터 대화창 바로 위(12px 띄움) */const R=document.documentElement,mw=$('me')&&$('me').querySelector('.win'),st=$('stage').getBoundingClientRect();if(mw&&mw.offsetParent){const v=Math.round(st.bottom-mw.getBoundingClientRect().top+12)+'px';if(R.style.getPropertyValue('--tgBot')!==v)R.style.setProperty('--tgBot',v)}return}const R=document.documentElement,st=$('stage').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
   let w=Math.min(300,Math.max(200,st.width*.24));const sp=$('stage').classList.contains('insc')&&$('scn').querySelector('.sp');
   if(sp&&sp.offsetParent){let l=0;for(let e=sp;e;e=e.offsetParent)l+=e.offsetLeft;const room=st.right-(l+sp.offsetWidth)-28;w=Math.max(180,Math.min(w,room))}
   {/* 보고서 창(최대 560px, 가운데)과 항상 14px 이상 떨어지는 고정 너비 */const rpR=st.left+st.width/2+Math.min(560,st.width*.94)/2+6;w=Math.max(150,Math.min(w,st.right-14-rpR-14))}
   const top=Math.round(hud.bottom-st.top+30)+'px',v=Math.round(w)+'px';if(R.style.getPropertyValue('--tgMax')!==v)R.style.setProperty('--tgMax',v);if(R.style.getPropertyValue('--tgTop')!==top)R.style.setProperty('--tgTop',top)}
-function tutArrow(){tovUpdate();tgFit();const a=$('tga');tutRowArrows();if($('titleScr')||$('stage').classList.contains('intro')||$('actc').classList.contains('on')){a.style.display='none';return}if(!tutEl||!tutEl.isConnected||!tutEl.offsetParent){a.style.display='none';return}const r=tutEl.getBoundingClientRect();a.style.display='block';a.style.left=(r.left+r.width/2)+'px';a.style.top=(r.top-6)+'px'}
+// 모바일: 드림세터 얼굴이 지구·안내바·대화창에 가리지 않게 스탠딩을 올리거나 살짝 줄임 (641px 이상은 영향 없음)
+function mobAv(){const R=document.documentElement,av=$('av'),st=$('stage'),gv=k=>R.style.getPropertyValue(k);
+  const off=innerWidth>640||st.classList.contains('insc')||!av||!av.offsetParent||$('titleScr')||$('vn')||$('love');
+  if(off){if(gv('--avB')||gv('--avSc')){R.style.removeProperty('--avB');R.style.removeProperty('--avSc');dispatchEvent(new Event('resize'))}return}
+  const sc=parseFloat(gv('--avSc'))||1,bb=parseFloat(gv('--avB'))||0,r=av.getBoundingClientRect();if(!r.height)return;
+  const H=r.height/sc,base=r.bottom+bb,mw=$('me').querySelector('.win');if(!mw)return;
+  let obs=mw.getBoundingClientRect().top-8;const g=$('tg');
+  if(g){const cs=getComputedStyle(g);if(cs.display!=='none'&&cs.visibility!=='hidden'){const gt=g.getBoundingClientRect().top;if(gt>0)obs=Math.min(obs,gt-24-8)}}
+  const eb=$('earth').getBoundingClientRect().bottom+4;
+  let s=1;if(obs-eb<.21*H)s=Math.max(.62,(obs-eb)/(.21*H));s=Math.round(s*50)/50;
+  const h=H*s,bottom=Math.min(base,obs+.59*h),shift=Math.max(0,Math.round((base-bottom)/4)*4);
+  const sv=String(s),bv=shift+'px';
+  if(gv('--avSc')!==sv||gv('--avB')!==bv){R.style.setProperty('--avSc',sv);R.style.setProperty('--avB',bv);dispatchEvent(new Event('resize'))}}
+function tutArrow(){tovUpdate();tgFit();try{mobAv()}catch(e){}const a=$('tga');tutRowArrows();if($('titleScr')||$('stage').classList.contains('intro')||$('actc').classList.contains('on')){a.style.display='none';return}if(!tutEl||!tutEl.isConnected||!tutEl.offsetParent){a.style.display='none';return}const r=tutEl.getBoundingClientRect();a.style.display='block';a.style.left=(r.left+r.width/2)+'px';a.style.top=(r.top-6)+'px'}
 function tut(step){
   D.tut=step;save();
   if(step===0){D.tut=1;save();npc(['...시뮬레이터 가동 시작할게.','장소를 조사해서 키워드를 모으고, 시뮬레이션을 돌려 보자.']);me('좋아. 조사부터 시작해 보자.')}
