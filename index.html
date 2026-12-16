@@ -1828,6 +1828,9 @@ body:has(#vn) #avb{z-index:97!important}
 #rpw .spask div{display:flex;gap:12px;justify-content:center}
 #rpw .spask button{min-width:96px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer;border:1px solid #3dffb0}
 #rpw .spask .y{background:#3dffb0;color:#02140f}#rpw .spask .n{background:transparent;color:#3dffb0}
+
+/* 특수 프로젝트 확인창: 박사 이름 / 키워드 줄을 나눠 애니메이션 중 줄바꿈이 바뀌지 않게 */
+#askS .asd,#askS .ask3{display:block;white-space:nowrap}#askS .asd{font-size:.85em;opacity:.8;margin-bottom:4px}#askS .ask3{font-size:.95em}
 </style>
 
 </head>
@@ -3095,12 +3098,12 @@ function renderSp(){
   $('simw').querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!spOpen(id))return say('행성 도감을 '+SP_AT[id]+'개까지 채우면 이 박사의 보고서가 열릴 거야. ('+mainN()+'/'+SP_AT[id]+')');openDoc('pj_'+id)});
   $('simw').querySelectorAll('.hand .kcd').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(spSel.includes(k))spSel=spSel.filter(x=>x!==k);else if(spSel.length<3)spSel.push(k);else return say('키워드는 세 개까지야.');renderSp()});
   $('simw').querySelectorAll('.table .kcd.in').forEach(b=>b.onclick=()=>{spSel=spSel.filter(x=>x!==b.dataset.k);renderSp()});
-  $('run').onclick=()=>{if(!full)return;if(!spPick)return spWarn('보고서를 먼저 선택해 주세요.','위의 박사 이름을 눌러 보고서를 열고, 그 프로젝트를 돌릴지 정해 주세요.');$('askS').textContent=PEOPLE.find(x=>x.id===spPick).n+' 박사의 프로젝트 “'+spSel.map(k=>KW[k].n).join(' + ')+'”';$('ask').classList.add('on')}
+  $('run').onclick=()=>{if(!full)return;if(!spPick)return spWarn('보고서를 먼저 선택해 주세요.','위의 박사 이름을 눌러 보고서를 열고, 그 프로젝트를 돌릴지 정해 주세요.');$('askS').innerHTML='<span class="asd">'+PEOPLE.find(x=>x.id===spPick).n+' 박사의 프로젝트</span><span class="ask3">“'+spSel.map(k=>KW[k].n).join(' + ')+'”</span>';$('ask').classList.add('on')}
 }
 function spWarn(h,t){const w=$('simw');if(!w)return;w.querySelectorAll('.spwarn').forEach(e=>e.remove());const d=document.createElement('div');d.className='spwarn';d.innerHTML='<div><small>rev:Earth // NOTICE</small><b>'+h+'</b><p>'+t+'</p><button>확인</button></div>';d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};w.appendChild(d)}
 function openSp(){if(busy||chapter()<3)return;if(cur)closeScene();if(curDoc)closeDoc();simMode='sp';$('sim').classList.add('on','spm');renderSp()}
 function runSp(){
-  D.runs++;const pk=spPick,sel=spSel.slice();spPick=null;spSel=[];/* 돌리고 나면 선택 리셋 */
+  D.runs++;const pk=spPick,sel=spSel.slice();spPick=null;/* 키워드는 카드 닫을 때 리셋 */
   const hit=pk&&spOpen(pk)&&SPROJ[pk].k.every(k=>sel.includes(k))?pk:null;
   if(hit){save();return ending('sp_'+hit)}
   const best=pk?[pk,SPROJ[pk].k.filter(k=>sel.includes(k)).length]:[null,0];
@@ -3303,14 +3306,15 @@ function ending(key){
   if(busy)return;busy=true;if(cur)closeScene();if(curDoc)closeDoc();$('det').classList.remove('on');$('log').classList.remove('on');$('stage').classList.add('bz');
   const bust=isBust(key);const [title,desc,lesson,look]=getE(key),fresh=!D.seen.has(key),first=!D.first&&!bust;if(!bust)D.seen.add(key);if(first){D.first=key}if(D.tut<9&&!bust){D.tut=9;D.tutFin=1}save();tutMark();document.querySelectorAll('.tut').forEach(e=>e.classList.remove('tut'));
   const sp=isSp(key)||key==='xs',[p,a]=sp?['','']:bust?(q=>[q[0],q[1]||selA])(key.slice(2).split('_')):key.split('_'),phr=sp?'특수 프로젝트 「'+spSel.map(k=>KW[k].n).join(' + ')+'」':TPL[a](KW[p].n);
+  setTimeout(()=>{try{const a=texOf(look),c=texOf(look,true);if(a)tint(a,look);if(c)tint(c,look);if(look.img&&IMG[look.img]){const g=new Image();g.src=IMG[look.img];if(g.decode)g.decode().catch(()=>{})}}catch(e){}},60);/* 결과 지구 텍스처를 미리 계산 → 카드·지구가 잠깐 다른 모습으로 뜨지 않게 */
   if(window.dsMood)dsMood('sim');if(window.glitch){glitch(420,16);setTimeout(()=>glitch(600,22),1500)}
   me('시뮬레이션 실행. '+(sp?phr:'"'+phr+'"')+(key==='x_ds_reset'?' 시간을 되감을게…':' 시간을 빨리 돌릴게…'));timeLapse(1500,key==='x_ds_reset');if(key==='x_ds_reset')dsResetFx();if(key==='x_ds_off')dsOffFx();
   setTimeout(()=>{if((look.p||[]).some(q=>q.startsWith('wobble'))||/흔들|진동/.test(title))earth.classList.add('shake');setLook(look)},1500);
   setTimeout(()=>{earth.classList.remove('shake');if(bust&&window.dsMood)dsMood('curious');if(bust&&/^x_ds(_|$)/.test(key)&&key!=='x_ds_off'&&key!=='x_ds_reset')popSwarm();if(key==='ds_copy')dsClones();if(key==='ds_seal'&&window.dsMood)dsMood('curious');me(key==='ds_seal'?'어… 그럼 프로젝트는…?':key==='x_ds_off'||key==='x_ds_reset'?'…응? 방금 무슨 일 있었어?':bust?'오류가 난 것 같은데?':fresh?'시뮬레이터 결과야.':'이 데이터는 본 적 있는 거네.')},3000);
   setTimeout(()=>$('blk').classList.add('on'),4600);
-  setTimeout(()=>{cardLook=look;$('cEm').textContent=key==='xs'?'SPECIAL PROJECT · REJECTED':isSp(key)?'SPECIAL PROJECT · '+PEOPLE.find(x=>x.id===key.slice(3)).n+' 박사':bust?'SIMULATION ERROR · 성립하지 않는 가설':first?'■ 나의 첫 번째 지구':(fresh?'새 지구 기록':'기록된 지구')+' · No.'+String(EK.indexOf(key)+1).padStart(2,'0');$('card').classList.toggle('bust',bust);$('card').classList.toggle('first',first);$('cSh').textContent=first?'첫 지구 공유하기':'공유하기';{const m=/^(ERROR:)\s*(.*)$/.exec(title);$('cT').innerHTML='';if(m){const s=document.createElement('span');s.className='errk';s.textContent=m[1];$('cT').append(s,document.createTextNode(m[2]))}else $('cT').textContent=title}$('cS').textContent=sp?'“'+spSel.map(k=>KW[k].n).join(' + ')+'”':'"'+phr+'"';sbSet($('cP'),desc+(isSp(key)?' — '+lesson:''));$('card').classList.add('on')},5300);
+  setTimeout(()=>{cardLook=look;$('cEm').textContent=key==='xs'?'SPECIAL PROJECT · REJECTED':isSp(key)?'SPECIAL PROJECT · '+PEOPLE.find(x=>x.id===key.slice(3)).n+' 박사':bust?'SIMULATION ERROR · 성립하지 않는 가설':first?'■ 나의 첫 번째 지구':(fresh?'새 지구 기록':'기록된 지구')+' · No.'+String(EK.indexOf(key)+1).padStart(2,'0');$('card').classList.toggle('bust',bust);$('card').classList.toggle('first',first);$('cSh').textContent=first?'첫 지구 공유하기':'공유하기';{const m=/^(ERROR:)\s*(.*)$/.exec(title);$('cT').innerHTML='';if(m){const s=document.createElement('span');s.className='errk';s.textContent=m[1];$('cT').append(s,document.createTextNode(m[2]))}else $('cT').textContent=title}$('cS').textContent=sp?'“'+spSel.map(k=>KW[k].n).join(' + ')+'”':'"'+phr+'"';sbSet($('cP'),desc+(isSp(key)?' — '+lesson:''));try{const cv=$('cCv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);renderLook(cv,look,performance.now()/1000,performance.now()/40000)}catch(e){}$('card').classList.add('on')},5300);
   $('cSh').onclick=()=>first?shareFirst():shareEnding(key);$('cSh').style.display=bust||sp?'none':'';$('cOk').textContent=bust?'RETRY':'OK';
-  $('cOk').onclick=()=>{
+  $('cOk').onclick=()=>{if(sp){spSel=[];spPick=null}
     if(key==='ds_seal'){$('card').classList.remove('on');cardLook=null;return projectEnd()}
     $('card').classList.remove('on');cardLook=null;if(window.dsMood)dsMood(isBust(key)?'curious':'idle',isBust(key)?4000:0);$('stage').classList.add('intro');
     setLook(home);$('blk').classList.remove('on');updHud();
