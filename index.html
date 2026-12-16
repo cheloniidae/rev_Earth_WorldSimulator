@@ -1806,6 +1806,28 @@ body:has(#vn) #avb{z-index:97!important}
 @media(max-width:640px){#tg{top:auto!important;bottom:var(--tgBot,150px)!important;left:12px!important;right:12px!important;translate:none!important;width:auto!important;max-width:none!important;font-size:13px!important;padding:8px 12px!important}}
 
 @media(max-width:640px){#stage:not(.insc) #av{bottom:var(--avB,0px)!important;scale:var(--avSc,1);transform-origin:50% 100%}}
+
+/* 에이미 대화창: 글이 창 밖으로 넘치지 않게 남은 높이만큼만 쓰고 안에서 자동 스크롤 (PC·태블릿) */
+@media(min-width:641px){#npc .win{display:flex!important;flex-direction:column}#npc .win>#npcT{flex:1 1 0;min-height:0;max-height:none!important;overflow-y:auto!important;scrollbar-width:none}#npc .win>#npcT::-webkit-scrollbar{display:none}}
+@media(min-width:641px){#npc .win>#npcT{-webkit-mask-image:linear-gradient(#000 calc(100% - 9px),transparent);mask-image:linear-gradient(#000 calc(100% - 9px),transparent)}}
+
+/* 특수 프로젝트: INITIATE 글자 보이게 */
+#simw .runbar .runb.sp:not([disabled]) .r1{color:#02140f!important;text-shadow:none!important;animation:none!important}
+/* 보고서 선택 */
+#simw .spd.pick{outline:2px solid #3dffb0;outline-offset:-2px;background:rgba(61,255,176,.16)!important}
+#simw .spd.pick b i{font-style:normal;font-size:10px;margin-left:6px;padding:1px 6px;background:#3dffb0;color:#02140f;letter-spacing:.06em;vertical-align:middle}
+#simw .spwarn{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(0,6,8,.6)}
+#simw .spwarn>div{width:min(360px,86%);padding:18px 20px 16px;background:rgba(4,22,24,.96);box-shadow:0 0 0 1px rgba(61,255,176,.5),0 0 30px rgba(61,255,176,.25);text-align:center}
+#simw .spwarn small{display:block;font-size:10px;letter-spacing:.18em;color:rgba(61,255,176,.7);margin-bottom:10px}
+#simw .spwarn b{display:block;font-size:17px;color:#3dffb0;margin-bottom:8px}
+#simw .spwarn p{font-size:13px;line-height:1.6;color:#d8f6ee;margin:0 0 14px}
+#simw .spwarn button{padding:6px 26px;background:#3dffb0;color:#02140f;border:0;font:inherit;font-size:13px;cursor:pointer}
+/* 보고서 아래 '돌리시겠습니까?' */
+#rpw .spask{margin:14px 0 4px;padding:14px 16px;text-align:center;background:linear-gradient(rgba(61,255,176,.1),rgba(61,255,176,.1)),rgb(3,18,20);box-shadow:inset 0 0 0 1px rgba(61,255,176,.4)}
+#rpw .spask p{margin:0 0 12px;font-size:15px;color:#3dffb0}
+#rpw .spask div{display:flex;gap:12px;justify-content:center}
+#rpw .spask button{min-width:96px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer;border:1px solid #3dffb0}
+#rpw .spask .y{background:#3dffb0;color:#02140f}#rpw .spask .n{background:transparent;color:#3dffb0}
 </style>
 
 </head>
@@ -1879,7 +1901,7 @@ const PLACES={
 // ---------- 보고서: 각 장소의 모니터·서류더미를 누르면 열림. [[키워드id]] = 눌러서 모으는 단어 ----------
 // sc 장소, art 모양(term 모니터 / pile 서류더미 / paper 서류 / meter 계측기), x y w h 장면 속 위치(%), act 등장 막, total 엔딩 수 조건
 const DOCS=[
- {id:'pj_jun',act:3,no:'PJ-JUN',t:'[프로젝트 제안] 바다 네트워크',by:'jun',cls:'특수 프로젝트',date:'D-30',b:['생명은 바다에서 시작됐죠... 그렇다면 돌아갈 곳도 그곳일지 모르겠네요.','멈추지 않고 밀려오는 것은 곧 힘... 거기에 거대한 의지가 생긴다면...','얼음을 녹이자는 안, 비를 더 내리게 하자는 안도 나왔지만요...','남은 질문은... 이 거대한 네트워크 속에서 인간이 얼마나 버틸 수 있을지...']},
+ {id:'pj_jun',act:3,no:'PJ-JUN',t:'[프로젝트 제안] 바다 네트워크',by:'jun',cls:'특수 프로젝트',date:'D-30',b:['생명은 바다에서 시작됐죠... 그렇다면 돌아갈 곳도 그곳일지 모르겠네요.','멈추지 않고 밀려오는 것은 곧 힘... 거기에 거대한 의지가 생긴다면...','그리고 인간들은 그 깊은 바다 아래에서 보호받으며 살 수 있을 겁니다...','남은 질문은...','이 거대한 네트워크 속에서 인간이 얼마나 버틸 수 있을지...']},
  {id:'pj_wairat',act:3,no:'PJ-WRT',t:'[프로젝트 제안] 전뇌 이주',by:'wairat',cls:'특수 프로젝트',date:'D-30',b:['몸은 비효율적인 배터리라고 할 수 있지.','그래서...뇌의 패턴을 한 치 오차 없이 옮겨 적을 수 있다면','에너지를 효율적으로 절약하고 시간을 벌 수 있을거야!','쉽게 말하면 사람을 가상의 세계로 옮기는 거지.','','시간을 이용하자는 의견도 있었지만...','그건 내 전공이 아니고 아무래도 어렵지... 아직은!']},
  {id:'pj_ivanova',act:3,no:'PJ-IVN',t:'[프로젝트 제안] 신성 에너지',by:'ivanova',cls:'특수 프로젝트',date:'D-30',b:['태양 하나에 기대는 건 위험하다. 하늘엔 이웃이 많다.','빛나고 폭발하고 수축하는 별... 그것 자체를 연료로 쓸 수 있다면.','중력을 이용한 발전소와 송신장치는 개발을 마쳤다.','','다만... 별을 찾는 여정이 얼마나 걸릴지...','그리고 거대한 에너지의 반동의 여파는 미지수군.','하이 리스크 하이 리턴이라는 거지.']},
  {id:'pj_evolin',act:3,no:'PJ-EVL',t:'[프로젝트 제안] 생태 진화',by:'evolin',cls:'특수 프로젝트',date:'D-30',b:['오히려 원래의 모습으로 돌아가는 것도 해결책이 될 수 있겠죠.','숲을 키우고 생물을 복원하는 것만으로는 부족하고...','필요한 건 진화, 그리고 우두머리를 만들고 무리를 통솔하는 것.','되돌린 생태계가 어느 방향으로 진화할지는 분석해봐야겠지만...','중요한 것은 그만큼 멸망까지의 시간을 늦출 수 있다는 것이겠죠.']},
@@ -2115,7 +2137,7 @@ const BUST={
 };
 // ---------- 3막 특수 프로젝트: 박사별 ?+?+? ----------
 const SPROJ={
- jun:{k:['sea','graft','seal'],t:'PROJECT LEVIATHAN',d:'리바이어던(Leviathan)은 성서 속 거대한 바다 괴물. 바다 전체를 거대한 생명망으로 엮고, 사람들은 해저 도시로 내려갔다. 해류와 생물과 도시가 마치 하나의 의지를 가진 것처럼 움직이며 공생한다. 작은 개체 수천이 한 몸처럼 사는 관해파리 군체처럼. 다만 그 의지가 무엇을 원하는지는 아무도 모른다.',l:'바다가 생각을 갖기 시작했다. 우리 편일까?',look:{s:.3,b:.95,k:['#1a3a9a',.72],g:'#5ac8ff',gs:.8,gra:.25,p:['grid:#9fe6ff','lights:#dff6ff','aura:#5ac8ff','ov:9/#8fe0ff','ov:38']}},
+ jun:{k:['sea','human','seal'],t:'PROJECT LEVIATHAN',d:'리바이어던(Leviathan)은 성서 속 거대한 바다 괴물. 바다 전체를 거대한 생명망으로 엮고, 사람들은 해저 도시로 내려갔다. 해류와 생물과 도시가 마치 하나의 의지를 가진 것처럼 움직이며 공생한다. 작은 개체 수천이 한 몸처럼 사는 관해파리 군체처럼. 다만 그 의지가 무엇을 원하는지는 아무도 모른다.',l:'바다가 생각을 갖기 시작했다. 우리 편일까?',look:{s:.3,b:.95,k:['#1a3a9a',.72],g:'#5ac8ff',gs:.8,gra:.25,p:['grid:#9fe6ff','lights:#dff6ff','aura:#5ac8ff','ov:9/#8fe0ff','ov:38']}},
  wairat:{k:['human','copy','graft'],t:'PROJECT ANIMA',d:'아니마(Anima)는 라틴어로 영혼. 약 100조 개에 이르는 뇌의 신경 연결을 통째로 스캔해 복제하고, 가상 공간에 이식했다. 몸은 잠들고 지구는 조용해졌다. 사람들은 그 안에서 영원히 산다. 바깥 세상이 어떻게 되는지는, 안에서는 알 수 없다.',l:'영원히, 라는 말은 공학자가 쓰면 안 된다.',look:{s:.3,b:.95,k:['#4a2a00',.4],g:'#ffb040',gs:1.5,p:['grid:#c6ff4f','glitch','halo:#ffb020','lights:#ffe14f','ov:7']}},
  ivanova:{k:['star','gravity','fuel'],t:'PROJECT EKPYROSIS',d:'에크피로시스(Ekpyrosis)는 그리스어로 ‘불타오름’. 우주가 불타 사라지고 다시 태어난다는 고대의 순환 우주론이다. 별의 중력이 모은 에너지를 연료로 끌어 쓰려고 태양 주위에 거대한 수집기 무리(다이슨 스웜)를 띄웠다. 수집기가 햇빛을 가려 낮에도 하늘은 어둡고 별만 빛난다. 지구는 보호받지만, 이웃 별이 언제 신성처럼 폭발할지는 아무도 장담할 수 없다.',l:'별은 가장 다정한 시한폭탄이다.',look:{b:.5,s:.9,k:['#2a10b8',.7],g:'#6a4bff',gs:.6,p:['cracks:#efe6ff','pierce']}},
  evolin:{k:['nature','reset','grow'],t:'PROJECT ALPHA',d:'알파(Alpha)는 무리의 우두머리. 무너진 생태계를 복원하고, 인류가 그 생태계의 알파 개체가 되어 무리를 이끌기로 했다. 숲과 동물이 돌아오고 사람은 늑대 무리처럼 질서를 세웠다. 하지만 진화에는 설계도가 없다. 생물들이 어느 방향으로 진화할지, 우두머리가 언제까지 우리일지 아무도 모른다.',l:'이끄는 쪽이 언제까지 우리일까.',look:{h:-120,s:1.5,b:1,z:1.05,p:['vines:#2dd881','clouds:#e9fff2','aura:#3dffb0']}},
@@ -2454,11 +2476,11 @@ function goPlace(id){
 }
 
 let last=performance.now(),T=0,lastF=0,partsBlank=false;
-const FPS_MAX=30,FPS_BG=8;
+const FPS_MAX=60,FPS_BG=8;
 function coverOn(){return cur||['sim','log','mg','rp','shr'].some(id=>$(id).classList.contains('on'))}
 function loop(now){
   requestAnimationFrame(loop);
-  const cov=coverOn(),gap=1000/(cov?FPS_BG:FPS_MAX);
+  const cov=coverOn(),gap=1000/(cov?FPS_BG:(innerWidth<=640?45:FPS_MAX));/* 휴대폰 45fps */
   if(now-lastF<gap-2)return;lastF=now;
   const dt=Math.min((now-last)/1000,.1);last=now;T+=dt*Math.min(spinMul,6);
   const w=earth.clientWidth;
@@ -2510,7 +2532,7 @@ setInterval(()=>{if(idleOn||busy||chapter()<3||D.kw.includes('off')||coverOn()||
 let q=[];
 function npc(lines,done){q=[...lines];q.done=done;next()}
 ['meT','npcT'].forEach(id=>{const el=$(id);if(!el)return;['wheel','touchstart','pointerdown'].forEach(ev=>el.addEventListener(ev,()=>clearInterval(el._as),{passive:true}))});
-function autoScroll(el){el.scrollTop=0;clearInterval(el._as);if(el.scrollHeight<=el.clientHeight+2)return;let wait=40;el._as=setInterval(()=>{if(wait-->0)return;el.scrollTop+=1;if(el.scrollTop+el.clientHeight>=el.scrollHeight-1)clearInterval(el._as)},45)}
+function autoScroll(el){el.scrollTop=0;clearInterval(el._as);if(el.scrollHeight<=el.clientHeight+2)return;/* 2초 쉬고 천천히 내려감 → 끝에서 2초 → 다시 위로 → 반복 */let wait=44,dir=1;el._as=setInterval(()=>{if(!el.isConnected)return clearInterval(el._as);if(wait-->0)return;el.scrollTop+=dir;if(dir>0&&el.scrollTop+el.clientHeight>=el.scrollHeight-1){dir=-1;wait=44}else if(dir<0&&el.scrollTop<=0){dir=1;wait=44}},45)}
 ['npcT','meT'].forEach(id=>['wheel','touchstart','pointerdown'].forEach(ev=>$(id).addEventListener(ev,()=>clearInterval($(id)._as),{passive:true})));
 function next(){if(q.length){kwText($('npcT'),q.shift());showNpc();autoScroll($('npcT'))}else if(q.done){const f=q.done;q.done=null;f()}}
 let npcHideT=0,meHideT=0;
@@ -2662,7 +2684,7 @@ const HS_LB={'deep:수온 센서':'lbt','deep:분석기':'lbtr','deep:해양 조
 const HS_LBXY={'p2:광센서 배열':[73,8]};
 const HS_LBF={'ast:광석 상자':'la','ast:관제 컴퓨터':'lul'};
 const HS_Z={'p2:대기 분석기':9,'p2:이끼 표본':9,'moon:관제 단말':9,'moon:대원 사물함':9,'pole:기록 보관함':7,'sat:예비 부품함':6,'sat:봉인된 서류함':7,'sat:통신 단말':3,'ast:관제 컴퓨터':4,'moon:작은 메모':9};
-const HS_POS={"moon:탐사대 깃발": [44, 31, 8, 12], "moon:관제 단말": [2, 62, 20, 32], "moon:대원 사물함": [78, 70, 18, 18], "moon:망원경": [62, 20, 34, 52], "moon:분화구": [22, 34, 10, 8], "moon:작은 메모": [53, 52, 9, 25], "sat:냉동 캡슐": [58, 30, 20, 58], "sat:통신 단말": [21, 22, 41, 77], "sat:태양광 패널": [3, 3, 24, 20], "sat:예비 부품함": [-1, 72, 20, 24], "sat:봉인된 서류함": [41, 59, 11, 11], "sat:스러스터": [63, 4, 26, 22], "sat:통신기": [75, 45, 22, 49], "ast:채굴 현장 모니터": [34, 32, 10, 22], "ast:관제 컴퓨터": [66, 60, 48, 54], "ast:광석 상자": [76, 18, 38, 36], "ast:예비 배터리": [24, 38, 4, 16], "ast:채굴 보고서 더미": [36, 84, 16, 20], "sun:차광 필터 레버": [84, 73, 10, 17], "sun:흑점 기록지": [6, 84, 15, 13], "sun:꺼진 분광기": [34, 62, 14, 32], "sun:관측 모니터": [35, 17, 33, 28], "desert:우물": [48, 56, 7, 12], "desert:지하수 펌프": [73, 40, 6, 22], "desert:조사단 서류": [12, 84, 16, 13], "volcano:분화구": [46, 18, 26, 16], "volcano:암석 샘플": [40, 78, 16, 14], "volcano:지진계 출력": [6, 32, 28, 24], "deep:창밖": [66, 6, 30, 30], "deep:수온 센서": [-22, 0, 52, 120], "deep:분석기": [50, 46, 62, 56], "deep:해양 조사 서류": [37, 8, 22, 32], "pole:기지 모니터": [20, 22, 26, 28], "pole:측정 기록 출력기": [26, 66, 14, 32], "pole:빙하 코어": [82, 74, 4, 18], "pole:기록 보관함": [-10, 40, 40, 74], "pole:송신 일지 묶음": [62, 64, 9, 34], "forest:베인 나무": [58, 12, 12, 18], "forest:종자 보관함": [-6, 30, 34, 90], "forest:채집 기록 더미": [36, 72, 12, 38], "p1:회수한 탐사선": [58, 66, 28, 28], "p1:심해 압력계": [34, 58, 16, 40], "p1:관측 모니터": [4, 14, 32, 36], "p2:광센서 배열": [18, -40, 64, 155], "p2:이끼 표본": [70, 66, 6, 26], "p2:대기 분석기": [12, 75, 11, 22], "p3:빛나는 광석": [44, 82, 13, 11], "p3:고리 성분 분석기": [6, 62, 30, 30], "p3:종료 로그 단말": [62, 58, 30, 24]};
+const HS_POS={"moon:탐사대 깃발": [44, 31, 8, 12], "moon:관제 단말": [2, 62, 20, 32], "moon:대원 사물함": [78, 70, 18, 18], "moon:망원경": [62, 20, 34, 52], "moon:분화구": [22, 34, 10, 8], "moon:작은 메모": [53, 52, 9, 25], "sat:냉동 캡슐": [58, 30, 20, 58], "sat:통신 단말": [21, 22, 41, 77], "sat:태양광 패널": [3, 3, 24, 20], "sat:예비 부품함": [-1, 72, 20, 24], "sat:봉인된 서류함": [35, 86, 11, 15], "sat:스러스터": [63, 4, 26, 22], "sat:통신기": [75, 45, 22, 49], "ast:채굴 현장 모니터": [34, 32, 10, 22], "ast:관제 컴퓨터": [66, 60, 48, 54], "ast:광석 상자": [76, 18, 38, 36], "ast:예비 배터리": [24, 38, 4, 16], "ast:채굴 보고서 더미": [36, 84, 16, 20], "sun:차광 필터 레버": [84, 73, 10, 17], "sun:흑점 기록지": [6, 84, 15, 13], "sun:꺼진 분광기": [34, 62, 14, 32], "sun:관측 모니터": [35, 17, 33, 28], "desert:우물": [48, 56, 7, 12], "desert:지하수 펌프": [73, 40, 6, 22], "desert:조사단 서류": [12, 84, 16, 13], "volcano:분화구": [46, 18, 26, 16], "volcano:암석 샘플": [40, 78, 16, 14], "volcano:지진계 출력": [6, 32, 28, 24], "deep:창밖": [66, 6, 30, 30], "deep:수온 센서": [-22, 0, 52, 120], "deep:분석기": [50, 46, 62, 56], "deep:해양 조사 서류": [37, 8, 22, 32], "pole:기지 모니터": [20, 22, 26, 28], "pole:측정 기록 출력기": [26, 66, 14, 32], "pole:빙하 코어": [82, 74, 4, 18], "pole:기록 보관함": [-10, 40, 40, 74], "pole:송신 일지 묶음": [62, 64, 9, 34], "forest:베인 나무": [58, 12, 12, 18], "forest:종자 보관함": [-6, 30, 34, 90], "forest:채집 기록 더미": [36, 72, 12, 38], "p1:회수한 탐사선": [58, 66, 28, 28], "p1:심해 압력계": [34, 58, 16, 40], "p1:관측 모니터": [4, 14, 32, 36], "p2:광센서 배열": [18, -40, 64, 155], "p2:이끼 표본": [70, 66, 6, 26], "p2:대기 분석기": [12, 75, 11, 22], "p3:빛나는 광석": [44, 82, 13, 11], "p3:고리 성분 분석기": [6, 62, 30, 30], "p3:종료 로그 단말": [62, 58, 30, 24]};
 
 // 이미지 스팟: 박스를 실제 그림 비율에 맞추고(바닥·가운데 기준) 이름표를 그림 바로 아래/위에 붙임, 서로 겹치면 위아래 바꿈
 
@@ -2751,6 +2773,7 @@ function openDoc(id){
     +(d.cls==='특수 프로젝트'?'<div class="pjimg">'+(d.img?'<img src="'+d.img+'" alt="">':'<span>PROJECT IMAGE</span>')+'</div>':'')+d.b.map(p=>'<p>'+sbHtml(p.replace(/\[\[(\w+)\]\]/g,(m,k)=>ks.includes(k)?'<button class="kw '+KW[k].t+(D.kw.includes(k)?' got':'')+'" data-k="'+k+'">'+KW[k].n+'</button>':KW[k].n)).replace(/\{\{([^}]*)\}\}/g,'<mark class="hint">$1</mark>')+'</p>').join('')
     +'<div class="tf"><span>KEYWORD '+ks.filter(k=>D.kw.includes(k)).length+' / '+ks.length+'</span><span>'+(!ks.length?'NO DATA':ks.every(k=>D.kw.includes(k))?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span></div></div>';
   $('rpw').querySelectorAll('.kw').forEach(b=>b.onclick=()=>collect(b.dataset.k,b));
+  if(id.startsWith('pj_')&&simMode==='sp'&&$('sim').classList.contains('on')){const pid=id.slice(3),q=document.createElement('div');q.className='spask';q.innerHTML='<p>이 보고서의 프로젝트를 돌리시겠습니까?</p><div><button class="y">예</button><button class="n">아니오</button></div>';$('rpw').appendChild(q);q.querySelector('.y').onclick=()=>{spPick=pid;spSel=[];closeDoc();renderSp()};q.querySelector('.n').onclick=closeDoc}
   $('rpx').onclick=closeDoc;$('rp').classList.toggle('pj',d.cls==='특수 프로젝트');if(id==='final'&&!BGM.paused)bgmFadeOut();$('rp').classList.add('on');$('rpw').scrollTop=0;requestAnimationFrame(()=>{fixBreaks($('rpw'));$('rpw').scrollTop=0});setTimeout(tutMark,0)
 }
 function updDocFoot(){const d=findDoc(curDoc);if(!d)return;const ks=docKws(d),n=ks.filter(k=>D.kw.includes(k)).length,f=document.querySelector('#rpw .tf');if(f)f.innerHTML='<span>KEYWORD '+n+' / '+ks.length+'</span><span>'+(n===ks.length?'ALL COLLECTED':'▶ 빛나는 단어를 눌러 수집')+'</span>';setTimeout(tutMark,0)}
@@ -3050,7 +3073,7 @@ const kcard=(k,cls)=>{const got=D.kw.includes(k)||(k==='love'&&loveOn()),t=KW[k]
 let selP=null,selA=null;
 function openSim(){if(busy)return;simMode='main';$('sim').classList.remove('spm');if(cur)closeScene();if(curDoc)closeDoc();$('sim').classList.add('on');if(D.tut===4)tut(5);renderSim()}
 function closeSim(){$('sim').classList.remove('on');D.kwSeen=[...D.kw];save();updHud();tutMark()}
-let simMode='main',spSel=[];
+let simMode='main',spSel=[],spPick=null;
 const amyRepOn=()=>SPK.every(id=>D.spStory&&D.spStory[id]);
 const spDone=()=>SPK.filter(id=>D.seen.has('sp_'+id)).length;
 const spOpen=id=>mainN()>=SP_AT[id]||D.seen.has('sp_'+id);
@@ -3061,10 +3084,10 @@ function renderSp(){
   const done=full&&SPK.find(id=>D.seen.has('sp_'+id)&&SPROJ[id].k.every(k=>spSel.includes(k)));
   const vis=t=>Object.keys(KW).filter(k=>KW[k].t===t&&D.kw.includes(k));
   $('simw').innerHTML='<button id="simx" class="xbtn" aria-label="닫기" title="닫기">'+X+'</button><div class="simh sp"><b>SPECIAL PROJECT</b><span>박사 프로젝트 '+spDone()+' / '+SPK.length+'</span></div>'
-   +'<div class="spl">'+SPK.map(id=>{const p=PEOPLE.find(x=>x.id===id),ok=D.seen.has('sp_'+id),op=spOpen(id);return '<button class="spd'+(ok?' ok':'')+(op?'':' lk')+'" data-id="'+id+'"><b>'+(op?p.n:'???')+'</b><small>'+(ok?'✓ '+SPROJ[id].t:op?'보고서 보기':'LOCKED · 지구 '+SP_AT[id]+'개')+'</small></button>'}).join('')+'</div>'
+   +'<div class="spl">'+SPK.map(id=>{const p=PEOPLE.find(x=>x.id===id),ok=D.seen.has('sp_'+id),op=spOpen(id);return '<button class="spd'+(ok?' ok':'')+(op?'':' lk')+(spPick===id?' pick':'')+'" data-id="'+id+'"><b>'+(op?p.n:'???')+(spPick===id?' <i>선택됨</i>':'')+'</b><small>'+(ok?'✓ '+SPROJ[id].t:op?'보고서 보기':'LOCKED · 지구 '+SP_AT[id]+'개')+'</small></button>'}).join('')+'</div>'
    +'<div class="combo sp"><div class="table"><div class="slotp">'+slot(0)+'</div><div class="plus">+</div><div class="slotp">'+slot(1)+'</div><div class="plus">+</div><div class="slotp">'+slot(2)+'</div></div>'
-   +'<p class="sent'+(full?' on':'')+'">'+(full?'“'+spSel.map(k=>KW[k].n).join(' + ')+'”':'키워드 세 개를 골라. 소재든 명령이든 상관없어.')+'</p>'
-   +'<p class="sres'+(done?' ok':'')+'">'+(done?'이미 기록된 프로젝트: '+SPROJ[done].t:'&nbsp;')+'</p></div>'
+   +'<p class="sent'+(full?' on':'')+'">'+(full?'“'+spSel.map(k=>KW[k].n).join(' + ')+'”':spPick?'키워드 세 개를 골라. 소재든 명령이든 상관없어.':'위에서 박사의 보고서를 골라 프로젝트를 선택해.')+'</p>'
+   +'<p class="sres'+(done?' ok':'')+'">'+(spPick?'선택한 보고서: '+PEOPLE.find(x=>x.id===spPick).n+' 박사 · '+findDoc('pj_'+spPick).no:done?'이미 기록된 프로젝트: '+SPROJ[done].t:'&nbsp;')+'</p></div>'
    +'<h4>실행 소재</h4><div class="hand">'+vis('P').map(k=>kcard(k,spSel.includes(k)?' sel':'')).join('')+'</div>'
    +'<h4>실행 명령</h4><div class="hand">'+vis('A').map(k=>kcard(k,spSel.includes(k)?' sel':'')).join('')+'</div>'
    +'<div class="runbar"><button id="run" class="runb sp"'+(full?'':' disabled')+'><span class="r1">INITIATE</span></button></div>';
@@ -3072,13 +3095,15 @@ function renderSp(){
   $('simw').querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!spOpen(id))return say('행성 도감을 '+SP_AT[id]+'개까지 채우면 이 박사의 보고서가 열릴 거야. ('+mainN()+'/'+SP_AT[id]+')');openDoc('pj_'+id)});
   $('simw').querySelectorAll('.hand .kcd').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(spSel.includes(k))spSel=spSel.filter(x=>x!==k);else if(spSel.length<3)spSel.push(k);else return say('키워드는 세 개까지야.');renderSp()});
   $('simw').querySelectorAll('.table .kcd.in').forEach(b=>b.onclick=()=>{spSel=spSel.filter(x=>x!==b.dataset.k);renderSp()});
-  $('run').onclick=()=>{if(!full)return;$('askS').textContent='특수 프로젝트 “'+spSel.map(k=>KW[k].n).join(' + ')+'”';$('ask').classList.add('on')}
+  $('run').onclick=()=>{if(!full)return;if(!spPick)return spWarn('보고서를 먼저 선택해 주세요.','위의 박사 이름을 눌러 보고서를 열고, 그 프로젝트를 돌릴지 정해 주세요.');$('askS').textContent=PEOPLE.find(x=>x.id===spPick).n+' 박사의 프로젝트 “'+spSel.map(k=>KW[k].n).join(' + ')+'”';$('ask').classList.add('on')}
 }
+function spWarn(h,t){const w=$('simw');if(!w)return;w.querySelectorAll('.spwarn').forEach(e=>e.remove());const d=document.createElement('div');d.className='spwarn';d.innerHTML='<div><small>rev:Earth // NOTICE</small><b>'+h+'</b><p>'+t+'</p><button>확인</button></div>';d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};w.appendChild(d)}
 function openSp(){if(busy||chapter()<3)return;if(cur)closeScene();if(curDoc)closeDoc();simMode='sp';$('sim').classList.add('on','spm');renderSp()}
 function runSp(){
-  D.runs++;const hit=SPK.find(id=>spOpen(id)&&SPROJ[id].k.every(k=>spSel.includes(k)));
+  D.runs++;const pk=spPick,sel=spSel.slice();spPick=null;spSel=[];/* 돌리고 나면 선택 리셋 */
+  const hit=pk&&spOpen(pk)&&SPROJ[pk].k.every(k=>sel.includes(k))?pk:null;
   if(hit){save();return ending('sp_'+hit)}
-  const best=SPK.filter(spOpen).map(id=>[id,SPROJ[id].k.filter(k=>spSel.includes(k)).length]).sort((a,b)=>b[1]-a[1])[0]||[null,0];
+  const best=pk?[pk,SPROJ[pk].k.filter(k=>sel.includes(k)).length]:[null,0];
   SPX=best[1]>=2?'거의 다 온 것 같은데...':best[1]===1?'희미한 신호가 하나 잡혔어.':'어떤 기록과도 대응되지 않아.';
   save();ending('xs')
 }
@@ -3160,7 +3185,7 @@ function resetAll(){
   D.seen.clear();D.kw=[];D.kwSeen=[];D.read=[];D.runs=0;D.fail=[];D.chSeen=1;D.first=null;D.items=[];D.got={};D.done={};D.saw={};D.tut=0;delete D.pow;D.intro=0;delete D.finale;delete D.endT;delete D.amyRepN;delete D.ev;delete D.spTut;delete D.spStory;D.pfSeen=[];D.dsTap=0;save();
   ['log','sim','mg','det','card','shr','ask','rp','actc'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
   try{if(curDoc)closeDoc()}catch(e){}try{if(cur)closeScene()}catch(e){}
-  selP=selA=null;spSel=[];selItem=null;revAcc=0;revStep=0;idleOn=false;$('stage').classList.remove('idle','mgon');pfSel=null;
+  selP=selA=null;spSel=[];spPick=null;selItem=null;revAcc=0;revStep=0;idleOn=false;$('stage').classList.remove('idle','mgon');pfSel=null;
   applyChapter();setLook(home);updHud();tutMark();
   try{BGM.pause();BGM.currentTime=0}catch(e){}
   if(window.glitch)glitch(500,16);
