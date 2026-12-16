@@ -2152,8 +2152,8 @@ const SPROJ={
  wairat:{k:['human','copy','graft'],t:'PROJECT ANIMA',d:'아니마(Anima)는 라틴어로 영혼. 약 100조 개에 이르는 뇌의 신경 연결을 통째로 스캔해 복제하고, 가상 공간에 이식했다. 몸은 잠들고 지구는 조용해졌다. 사람들은 그 안에서 영원히 산다. 바깥 세상이 어떻게 되는지는, 안에서는 알 수 없다.',l:'영원히, 라는 말은 공학자가 쓰면 안 된다.',look:{s:.3,b:.95,k:['#4a2a00',.4],g:'#ffb040',gs:1.5,p:['grid:#c6ff4f','glitch','halo:#ffb020','lights:#ffe14f','ov:7']}},
  ivanova:{k:['star','gravity','fuel'],t:'PROJECT EKPYROSIS',d:'에크피로시스(Ekpyrosis)는 그리스어로 ‘불타오름’. 우주가 불타 사라지고 다시 태어난다는 고대의 순환 우주론이다. 별의 중력이 모은 에너지를 연료로 끌어 쓰려고 태양 주위에 거대한 수집기 무리(다이슨 스웜)를 띄웠다. 수집기가 햇빛을 가려 낮에도 하늘은 어둡고 별만 빛난다. 지구는 보호받지만, 이웃 별이 언제 신성처럼 폭발할지는 아무도 장담할 수 없다.',l:'별은 가장 다정한 시한폭탄이다.',look:{b:.5,s:.9,k:['#2a10b8',.7],g:'#6a4bff',gs:.6,p:['cracks:#efe6ff','pierce']}},
  evolin:{k:['nature','reset','grow'],t:'PROJECT ALPHA',d:'알파(Alpha)는 무리의 우두머리. 무너진 생태계를 복원하고, 인류가 그 생태계의 알파 개체가 되어 무리를 이끌기로 했다. 숲과 동물이 돌아오고 사람은 늑대 무리처럼 질서를 세웠다. 하지만 진화에는 설계도가 없다. 생물들이 어느 방향으로 진화할지, 우두머리가 언제까지 우리일지 아무도 모른다.',l:'이끄는 쪽이 언제까지 우리일까.',look:{h:-110,s:1.5,b:1.15,c:1.08,z:1.08,k:['#2ef0b4',.35],g:'#5dffc8',gs:1,p:['aura:#7dffd6','vines:#1fe8b0','leaves:#1f9a46','flies:#f4ff9a','clouds:#effff8']}},
- pedra:{k:['volc','fuel','seal'],t:'PROJECT GEB',d:'게브(Geb)는 이집트 신화 속 대지의 신. 지표를 봉인하고 사람들은 땅속 도시로 내려갔다. 지하의 열로 불을 밝히며 산다. 대신 땅이 한 번 흔들리면, 도망칠 하늘이 없다.',l:'발밑의 불은 따뜻하지만 길들여지지 않는다.',look:{s:.15,b:.75,k:['#6a2a10',.7],g:'#c0501a',gs:.7,p:['cracks:#ff5a1f','clouds:#c8903a','lights:#e0a84a','ov:8']}},
- parada:{k:['time','seal','fuel'],t:'PROJECT AZOTH',d:'아조트(Azoth)는 연금술사들이 찾던 만물의 근원 물질. 반물질 에너지 발전에 성공했다. 시설은 지하와 지상에 격리했고, 도시는 밤에도 낮처럼 빛난다. 하지만 쌍소멸에서 나오는 방사선을 완벽히 막지 못하면, 차폐벽 너머의 사람들이 조용히 피폭된다.',l:'새로운 것은 언제나 새로운 독을 함께 데려온다.',look:{h:60,s:1.8,b:1.1,k:['#b6ff3d',.35],p:['aura:#b6ff3d','spikes:#7dff4a','glitch','ov:21/b']}}
+ pedra:{k:['volc','fuel','seal'],t:'PROJECT GEB',d:'게브(Geb)는 이집트 신화 속 대지의 신. 지표를 봉인하고 사람들은 땅속 도시로 내려갔다. 지하의 열로 불을 밝히며 산다. 대신 땅이 한 번 흔들리면, 도망칠 하늘이 없다.',l:'발밑의 불은 따뜻하지만 길들여지지 않는다.',look:{s:.35,b:.7,k:['#7a3a14',.82],g:'#d05a1a',gs:.85,astc:'#f0b07a',p:['aura:#ff6a1f','rocks:10','cracks:#ff5a1f','lights:#ffb04a','ov:8']}},
+ parada:{k:['time','seal','fuel'],t:'PROJECT AZOTH',d:'아조트(Azoth)는 연금술사들이 찾던 만물의 근원 물질. 반물질 에너지 발전에 성공했다. 시설은 지하와 지상에 격리했고, 도시는 밤에도 낮처럼 빛난다. 하지만 쌍소멸에서 나오는 방사선을 완벽히 막지 못하면, 차폐벽 너머의 사람들이 조용히 피폭된다.',l:'새로운 것은 언제나 새로운 독을 함께 데려온다.',look:{h:60,s:1.8,b:1.15,k:['#b6ff3d',.35],g:'#c8ff4a',gs:1,p:['aura:#b6ff3d','ov:21/b','ov:12/#e8ff8a','spikes:#7dff4a','ov:44/#f4ffb0','flies:#eaff7a','halo:#d8ff6a','glitch']}}
 };
 const SPK=Object.keys(SPROJ);
 const isSp=k=>k.startsWith('sp_');
@@ -2339,6 +2339,20 @@ const fxOK=(...n)=>n.every(k=>{const g=im['fx'+k];return g&&g.complete&&g.natura
 function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
   (L.p||[]).forEach((pp,pi)=>{const[k,arg]=P(pp);const R=rng(pi*977+k.length*131+7);x.save();
   switch(k){
+  case 'rocks':{// 큰 바위 덩어리가 용암 불씨를 끌며 행성 주위를 날아다님 (프로젝트 게브)
+    const n=+arg||9;
+    for(let i=0;i<n;i++){const r1=R(),r2=R(),r3=R(),r4=R(),r5=R(),r6=R();
+      const a=r2*6.283+t*(.16+r1*.16),rx=r*(1.35+r3*.7),ry=rx*(.28+r4*.22),tilt=(r6-.5)*.6,ex=rx*Math.cos(a),ey=ry*Math.sin(a),
+        px=cx+ex*Math.cos(tilt)-ey*Math.sin(tilt),py=cy+ex*Math.sin(tilt)+ey*Math.cos(tilt),front=Math.sin(a)>0;if(front!==(pass==='front'))continue;
+      const sz=r*(.11+r5*.13)*(.75+.25*(Math.sin(a)+1)/2),img=L.astc?astT(i%5,L.astc):im['ast'+(i%5)];
+      x.save();x.globalAlpha=front?1:.55;
+      const tx=-Math.sin(a)*rx,ty=Math.cos(a)*ry,tl=Math.hypot(tx,ty)||1;// 꼬리 방향(진행 반대)
+      const g=x.createLinearGradient(px,py,px-tx/tl*sz*3.2,py-ty/tl*sz*3.2);g.addColorStop(0,'rgba(255,140,40,.75)');g.addColorStop(1,'rgba(255,80,20,0)');
+      x.strokeStyle=g;x.lineWidth=sz*.9;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.lineTo(px-tx/tl*sz*3.2,py-ty/tl*sz*3.2);x.stroke();
+      const gl=x.createRadialGradient(px,py,0,px,py,sz*1.6);gl.addColorStop(0,'rgba(255,150,60,.55)');gl.addColorStop(1,'rgba(255,90,20,0)');x.fillStyle=gl;x.beginPath();x.arc(px,py,sz*1.6,0,7);x.fill();
+      if(img&&(img.complete||img.getContext)){x.translate(px,py);x.rotate(t*(.4+r1*.8)+i);x.drawImage(img,-sz,-sz,sz*2,sz*2)}
+      x.restore()}
+    break}
   case 'blooms':{// 꽃: 행성 주위를 도는 다섯 잎 꽃 (프로젝트 알파)
     const c=arg||'#ffe66d',n=10;
     for(let i=0;i<n;i++){const r1=R(),r2=R(),r3=R(),a=r1*6.283+t*(.18+r2*.16),rx=r*(1.3+r3*.5),ry=rx*.34,front=Math.sin(a)>0;if(front!==(pass==='front'))continue;
