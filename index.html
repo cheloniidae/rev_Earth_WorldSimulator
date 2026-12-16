@@ -1831,6 +1831,14 @@ body:has(#vn) #avb{z-index:97!important}
 
 /* 특수 프로젝트 확인창: 박사 이름 / 키워드 줄을 나눠 애니메이션 중 줄바꿈이 바뀌지 않게 */
 #askS .asd,#askS .ask3{display:block;white-space:nowrap}#askS .asd{font-size:.85em;opacity:.8;margin-bottom:4px}#askS .ask3{font-size:.95em}
+
+/* 특수 프로젝트 창: 위·아래 창 장식과 실행 소재 카드를 민트·청록 테마에 맞춤 */
+#sim.spm .wdeco .wt,#sim.spm .wdeco .wb{filter:hue-rotate(-18deg) saturate(1.15) brightness(1.06)}
+#sim.spm .kcd.P{filter:hue-rotate(-18deg) saturate(1.1) brightness(1.04)}
+#sim.spm .combo .sres{color:#8affd0}
+
+/* 시뮬레이터·특수 프로젝트 창 라이팅: 창 가로 전체에 맞춤 (안쪽 여백만큼 바깥으로) */
+#simw.term2::before{margin-left:calc(-1 * var(--sp-pl,18px))!important;margin-right:calc(-1 * var(--sp-pl,18px))!important}
 </style>
 
 </head>
@@ -2143,7 +2151,7 @@ const SPROJ={
  jun:{k:['sea','human','seal'],t:'PROJECT LEVIATHAN',d:'리바이어던(Leviathan)은 성서 속 거대한 바다 괴물. 바다 전체를 거대한 생명망으로 엮고, 사람들은 해저 도시로 내려갔다. 해류와 생물과 도시가 마치 하나의 의지를 가진 것처럼 움직이며 공생한다. 작은 개체 수천이 한 몸처럼 사는 관해파리 군체처럼. 다만 그 의지가 무엇을 원하는지는 아무도 모른다.',l:'바다가 생각을 갖기 시작했다. 우리 편일까?',look:{s:.3,b:.95,k:['#1a3a9a',.72],g:'#5ac8ff',gs:.8,gra:.25,p:['grid:#9fe6ff','lights:#dff6ff','aura:#5ac8ff','ov:9/#8fe0ff','ov:38']}},
  wairat:{k:['human','copy','graft'],t:'PROJECT ANIMA',d:'아니마(Anima)는 라틴어로 영혼. 약 100조 개에 이르는 뇌의 신경 연결을 통째로 스캔해 복제하고, 가상 공간에 이식했다. 몸은 잠들고 지구는 조용해졌다. 사람들은 그 안에서 영원히 산다. 바깥 세상이 어떻게 되는지는, 안에서는 알 수 없다.',l:'영원히, 라는 말은 공학자가 쓰면 안 된다.',look:{s:.3,b:.95,k:['#4a2a00',.4],g:'#ffb040',gs:1.5,p:['grid:#c6ff4f','glitch','halo:#ffb020','lights:#ffe14f','ov:7']}},
  ivanova:{k:['star','gravity','fuel'],t:'PROJECT EKPYROSIS',d:'에크피로시스(Ekpyrosis)는 그리스어로 ‘불타오름’. 우주가 불타 사라지고 다시 태어난다는 고대의 순환 우주론이다. 별의 중력이 모은 에너지를 연료로 끌어 쓰려고 태양 주위에 거대한 수집기 무리(다이슨 스웜)를 띄웠다. 수집기가 햇빛을 가려 낮에도 하늘은 어둡고 별만 빛난다. 지구는 보호받지만, 이웃 별이 언제 신성처럼 폭발할지는 아무도 장담할 수 없다.',l:'별은 가장 다정한 시한폭탄이다.',look:{b:.5,s:.9,k:['#2a10b8',.7],g:'#6a4bff',gs:.6,p:['cracks:#efe6ff','pierce']}},
- evolin:{k:['nature','reset','grow'],t:'PROJECT ALPHA',d:'알파(Alpha)는 무리의 우두머리. 무너진 생태계를 복원하고, 인류가 그 생태계의 알파 개체가 되어 무리를 이끌기로 했다. 숲과 동물이 돌아오고 사람은 늑대 무리처럼 질서를 세웠다. 하지만 진화에는 설계도가 없다. 생물들이 어느 방향으로 진화할지, 우두머리가 언제까지 우리일지 아무도 모른다.',l:'이끄는 쪽이 언제까지 우리일까.',look:{h:-120,s:1.5,b:1,z:1.05,p:['vines:#2dd881','clouds:#e9fff2','aura:#3dffb0']}},
+ evolin:{k:['nature','reset','grow'],t:'PROJECT ALPHA',d:'알파(Alpha)는 무리의 우두머리. 무너진 생태계를 복원하고, 인류가 그 생태계의 알파 개체가 되어 무리를 이끌기로 했다. 숲과 동물이 돌아오고 사람은 늑대 무리처럼 질서를 세웠다. 하지만 진화에는 설계도가 없다. 생물들이 어느 방향으로 진화할지, 우두머리가 언제까지 우리일지 아무도 모른다.',l:'이끄는 쪽이 언제까지 우리일까.',look:{h:-110,s:1.5,b:1.15,c:1.08,z:1.08,k:['#2ef0b4',.35],g:'#5dffc8',gs:1,p:['aura:#7dffd6','vines:#1fe8b0','leaves:#1f9a46','flies:#f4ff9a','clouds:#effff8']}},
  pedra:{k:['volc','fuel','seal'],t:'PROJECT GEB',d:'게브(Geb)는 이집트 신화 속 대지의 신. 지표를 봉인하고 사람들은 땅속 도시로 내려갔다. 지하의 열로 불을 밝히며 산다. 대신 땅이 한 번 흔들리면, 도망칠 하늘이 없다.',l:'발밑의 불은 따뜻하지만 길들여지지 않는다.',look:{s:.15,b:.75,k:['#6a2a10',.7],g:'#c0501a',gs:.7,p:['cracks:#ff5a1f','clouds:#c8903a','lights:#e0a84a','ov:8']}},
  parada:{k:['time','seal','fuel'],t:'PROJECT AZOTH',d:'아조트(Azoth)는 연금술사들이 찾던 만물의 근원 물질. 반물질 에너지 발전에 성공했다. 시설은 지하와 지상에 격리했고, 도시는 밤에도 낮처럼 빛난다. 하지만 쌍소멸에서 나오는 방사선을 완벽히 막지 못하면, 차폐벽 너머의 사람들이 조용히 피폭된다.',l:'새로운 것은 언제나 새로운 독을 함께 데려온다.',look:{h:60,s:1.8,b:1.1,k:['#b6ff3d',.35],p:['aura:#b6ff3d','spikes:#7dff4a','glitch','ov:21/b']}}
 };
@@ -2331,6 +2339,28 @@ const fxOK=(...n)=>n.every(k=>{const g=im['fx'+k];return g&&g.complete&&g.natura
 function drawParts(x,cx,cy,r,L,t,pass,ra,sph){
   (L.p||[]).forEach((pp,pi)=>{const[k,arg]=P(pp);const R=rng(pi*977+k.length*131+7);x.save();
   switch(k){
+  case 'blooms':{// 꽃: 행성 주위를 도는 다섯 잎 꽃 (프로젝트 알파)
+    const c=arg||'#ffe66d',n=10;
+    for(let i=0;i<n;i++){const r1=R(),r2=R(),r3=R(),a=r1*6.283+t*(.18+r2*.16),rx=r*(1.3+r3*.5),ry=rx*.34,front=Math.sin(a)>0;if(front!==(pass==='front'))continue;
+      const px=cx+rx*Math.cos(a),py=cy+ry*Math.sin(a)-r*.08,sz=r*(.09+r2*.07)*(front?1:.7);
+      x.save();x.translate(px,py);x.rotate(t*(.6+r3)+r1*6);x.globalAlpha=front?.95:.45;x.shadowColor=c;x.shadowBlur=sz*1.6;
+      for(let q=0;q<5;q++){x.rotate(1.2566);x.beginPath();x.ellipse(0,-sz*.62,sz*.38,sz*.62,0,0,7);x.fillStyle=i%3===0?'#ffffff':i%3===1?c:'#ff9fd6';x.fill()}
+      x.shadowBlur=0;x.beginPath();x.arc(0,0,sz*.3,0,7);x.fillStyle='#ffb347';x.fill();x.restore()}
+    break}
+  case 'leaves':{// 잎사귀: 빛나는 잎이 소용돌이처럼 흩날림
+    const c=arg||'#5dffb0',n=18;
+    for(let i=0;i<n;i++){const r1=R(),r2=R(),r3=R(),a=r1*6.283-t*(.22+r2*.2),rx=r*(1.15+r3*.7),ry=rx*.42,front=Math.sin(a)>0;if(front!==(pass==='front'))continue;
+      const px=cx+rx*Math.cos(a),py=cy+ry*Math.sin(a)+r*.05*Math.sin(t*2+i),sz=r*(.1+r2*.08)*(front?1:.7);
+      x.save();x.translate(px,py);x.rotate(a+Math.sin(t*1.5+i)*.8);x.globalAlpha=front?.95:.45;x.shadowColor='rgba(120,255,160,.6)';x.shadowBlur=sz*1.2;
+      const g=x.createLinearGradient(0,-sz,0,sz);g.addColorStop(0,'#5fcf55');g.addColorStop(1,c);x.fillStyle=g;
+      x.beginPath();x.moveTo(0,-sz);x.quadraticCurveTo(sz*.75,0,0,sz);x.quadraticCurveTo(-sz*.75,0,0,-sz);x.fill();
+      x.shadowBlur=0;x.strokeStyle='rgba(10,70,40,.5)';x.lineWidth=Math.max(1,sz*.08);x.beginPath();x.moveTo(0,-sz*.8);x.lineTo(0,sz*.8);x.stroke();x.restore()}
+    break}
+  case 'flies':{// 반딧불: 반짝이는 빛 점
+    const c=arg||'#f4ff9a',n=22;if(pass!=='front')break;
+    for(let i=0;i<n;i++){const r1=R(),r2=R(),r3=R(),a=r1*6.283+t*(.1+r2*.15),d=r*(1.05+r3*.75),px=cx+d*Math.cos(a),py=cy+d*Math.sin(a)*.8,tw=.4+.6*Math.pow(Math.max(0,Math.sin(t*(2+r2*3)+r1*20)),2);
+      x.globalAlpha=tw;const g=x.createRadialGradient(px,py,0,px,py,r*.07);g.addColorStop(0,'#ffffff');g.addColorStop(.3,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*.07,0,7);x.fill()}
+    break}
   case 'hearts':case 'bhearts':{// 하트(사랑) / 깨진 하트(사랑 없음): 행성 주위를 돎
     const brk=k==='bhearts',c=arg||(brk?'#6a6f7a':'#ff4fa3'),n=brk?6:9;
     const hp=(s)=>{x.beginPath();x.moveTo(0,s*.35);x.bezierCurveTo(-s*1.1,-s*.35,-s*.45,-s*1.05,0,-s*.45);x.bezierCurveTo(s*.45,-s*1.05,s*1.1,-s*.35,0,s*.35);x.closePath()};
