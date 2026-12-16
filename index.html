@@ -1858,7 +1858,7 @@ body:has(#vn) #avb{z-index:97!important}
 #endList .ele.ready{border-color:#ff4fa3;color:#ffd6ea;background:rgba(255,79,163,.12);animation:eleGlow 1s ease-in-out infinite}
 @keyframes eleGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,79,163,0)}50%{box-shadow:0 0 18px 2px rgba(255,79,163,.55);background:rgba(255,79,163,.26)}}
 #endList .ele.lock{cursor:default;border-color:#333a3d;background:rgba(20,22,24,.8);color:#5a6064}
-#endList .elf{word-break:keep-all;margin:4px 0 0;font-size:11px;color:rgba(223,250,245,.6);line-height:1.5}
+#endList .elf{display:none;word-break:keep-all;margin:4px 0 0;font-size:11px;color:rgba(223,250,245,.6);line-height:1.5}
 /* 엔딩 안내 팝업 (보고서 창 스타일) */
 .endguide{position:absolute;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
 .endguide .egw{position:relative;width:min(480px,88%);padding:14px 18px 16px;text-align:left;background:linear-gradient(rgba(16,70,70,.9),rgba(4,22,24,.98) 45%);box-shadow:0 0 0 1px rgba(0,225,195,.55),0 0 30px rgba(0,225,195,.3);font-family:inherit}
@@ -1868,6 +1868,20 @@ body:has(#vn) #avb{z-index:97!important}
 .endguide .sb.br{display:block;height:0}
 .endguide em{font-style:normal;color:#00e1c3;font-weight:700}
 .endguide button{display:block;margin:6px auto 0;padding:7px 34px;background:#00e1c3;color:#02201a;border:0;font:inherit;font-size:13px;cursor:pointer}.endguide button:hover{background:#7ff0e1}
+
+/* 엔딩 목록: 영어 제목은 SIMULATE 버튼 폰트 + 강조색, 특수 엔딩은 아래 2칸 */
+#endList .ele b .en{font-family:"Black Ops One",sans-serif;font-size:15px;letter-spacing:.06em;color:#00e1c3;margin-right:8px}
+#endList .ele b .ko{font-size:13.5px;color:#eafffb!important;font-family:inherit}
+#endList .ele.ready b .en{color:#ff7fbf}
+#endList .ele.lock b .en{color:#4a5054}
+#endList .elsep{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:11px;letter-spacing:.12em;color:rgba(0,225,195,.7)}
+#endList .elsep::before,#endList .elsep::after{content:"";flex:1;height:1px;background:rgba(0,225,195,.35)}
+#endList .elsp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#endList .ele.sm{margin:0;padding:8px 10px}
+#endList .ele.sm b .en{font-size:11.5px;display:block;margin:0 0 2px}#endList .ele.sm b .ko{font-size:12px;margin:0;display:block}#endList .ele.sm small{font-size:10px}
+#endList .ele.sm.seen{border-color:rgba(255,79,163,.55);background:rgba(255,79,163,.08)}#endList .ele.sm.seen b .en{color:#ff7fbf}#endList .ele.sm.seen:hover{background:rgba(255,79,163,.18)}
+#endList .elsep.top{margin:0 0 12px}
+#endList .elsp:has(.ele:only-child){grid-template-columns:1fr}
 </style>
 
 </head>
@@ -3408,12 +3422,14 @@ function playEnd(k){endSeen();D.endSeen[k]=1;D.endT=k;save();updEndBtn();busy=fa
 function endNotice(){if(!D.finale)return;const ok=endOK(),sn=endSeen();D.endNote=D.endNote||{};const nw=END_ORDER.find(k=>ok[k]&&!sn[k]&&!D.endNote[k]);if(!nw)return;D.endNote[nw]=1;save();updEndBtn();me('새로운 엔딩 조건을 만족한 것 같아. 새로운 결과를 볼 수 있을 것 같은데? 화면 위 ENDING 버튼에서 확인해 봐.')}
 function updEndBtn(){const b=$('endBtn');if(!b)return;b.style.display=D.finale?'':'none';const ok=endOK(),sn=endSeen();b.classList.toggle('new',END_ORDER.some(k=>ok[k]&&!sn[k]))}
 function endGuide(host,go){if(D.endGuided)return go();D.endGuided=1;save();/* 엔딩을 처음 봤을 때만 */const g=document.createElement('div');g.className='endguide';g.innerHTML='<div class="egw term2"><i class="wt"></i><i class="wb"></i><div class="th"><span>rev:Earth // NOTICE</span><span>ENDING</span></div><h2>엔딩 안내</h2>'+sbHtml('<p>이 엔딩을 다시 보거나, 다른 조건을 만족해서 새로운 엔딩을 보고 싶다면<br>화면 위쪽 <em>ENDING</em> 버튼을 눌러 보세요.</p><p class="sm">조건을 만족했지만 아직 보지 못한 엔딩은 반짝이는 [???]로 표시돼요.<br>조건을 해금하여 다른 엔딩도 모아 봅시다!</p>')+'<button>확인</button></div>';g.onclick=e=>{e.stopPropagation();if(e.target.tagName!=='BUTTON')return;g.remove();go()};host.appendChild(g);requestAnimationFrame(()=>fixBreaks(g,.8));setTimeout(()=>fixBreaks(g,.8),300)}
-function openEndList(){if(busy||window._endLock||$('titleScr')||$('vn'))return;if(cur)closeScene();if(curDoc)closeDoc();const ok=endOK(),sn=endSeen();$('endList')&&$('endList').remove();
-  const w=document.createElement('div');w.id='endList';w.innerHTML='<div class="elw"><div class="elh"><b>ENDING</b><span>엔딩 수집 '+END_ORDER.filter(k=>sn[k]).length+' / 3</span><button class="elx" aria-label="닫기">✕</button></div>'
-   +END_LIST.map(k=>{const I=END_INFO[k],st=sn[k]?'seen':ok[k]?'ready':'lock';return '<button class="ele '+st+'" data-k="'+k+'"'+(st==='lock'?' disabled':'')+'><b>'+(st==='seen'?'['+I.t+' - '+I.s+']':'[???]')+'</b><small>'+(st==='seen'?'다시 보기':st==='ready'?'조건 달성! 눌러서 새로운 엔딩 보기':'아직 조건을 만족하지 않았어요')+'</small></button>'}).join('')
-   +'<p class="elf">조건을 만족한 엔딩이 여러 개면 자동으로는 TRUE → BAD → NORMAL 순서로 나와요.</p></div>';
+function openEndList(){if(busy||window._endLock||$('titleScr')||$('vn'))return;if(cur)closeScene();if(curDoc)closeDoc();const ok=endOK(),sn=endSeen(),ev=D.ev||{};$('endList')&&$('endList').remove();
+  const SPE=[['loveworld','LOVE WORLD'],['nolove','사랑이 없는 지구']];
+  const w=document.createElement('div');w.id='endList';w.innerHTML='<div class="elw"><div class="elh"><b>ENDING</b><span>엔딩 수집 '+END_LIST.filter(k=>sn[k]).length+' / 3</span><button class="elx" aria-label="닫기">✕</button></div><div class="elsep top"><span>다시 보기 · 본 엔딩을 누르면 다시 볼 수 있어요</span></div>'
+   +END_LIST.map(k=>{const I=END_INFO[k],st=sn[k]?'seen':ok[k]?'ready':'lock';return '<button class="ele '+st+'" data-k="'+k+'"'+(st==='lock'?' disabled':'')+'><b><span class="en">'+(st==='seen'?'['+I.t+']':'[???]')+'</span>'+(st==='seen'?'<span class="ko">'+I.s+'</span>':'')+'</b>'+(st==='seen'?'':'<small>'+(st==='ready'?'조건 달성! 눌러서 새로운 엔딩 보기':'아직 조건을 만족하지 않았어요')+'</small>')+'</button>'}).join('')
+   +'<div class="elsep"><span>특수 엔딩</span></div><div class="elsp">'+SPE.map(([k,n])=>'<button class="ele sm '+(ev[k]?'seen':'lock')+'" data-s="'+k+'"'+(ev[k]?'':' disabled')+'><b><span class="en">'+(ev[k]?'[SPECIAL]':'[???]')+'</span>'+(ev[k]?'<span class="ko">'+n+'</span>':'')+'</b>'+(ev[k]?'':'<small>'+(k==='nolove'?'드림세터에 대해 더 알아보면…?':'어떤 명령이 새로 생기면…?')+'</small>')+'</button>').join('')+'</div>'
+   +'</div>';
   $('stage').appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));
-  w.onclick=e=>{if(e.target===w||e.target.classList.contains('elx')){w.remove();return}const b=e.target.closest('.ele');if(!b||b.disabled)return;const k=b.dataset.k;w.remove();D.finale=1;playEnd(k)}}
+  w.onclick=e=>{if(e.target===w||e.target.classList.contains('elx')){w.remove();return}const b=e.target.closest('.ele');if(!b||b.disabled)return;w.remove();if(b.dataset.s){busy=false;const sk=b.dataset.s;setTimeout(()=>{if(sk==='nolove'){busy=true;vnPlay(LOVE.nolove.lines,()=>{busy=false})}else loveWorld()},300);return}D.finale=1;playEnd(b.dataset.k)}}
 
 // 최종 엔딩 전 드림세터 대사: 미연시처럼 화면 전체를 막고 클릭으로만 진행
 const FIN_LINES=['어느 정도 데이터가 모인 것 같네.','어땠어? 에이미가 확인한 것 외에도 나는 더 많은 시뮬레이션을 실행해 봤어.','이 안에서의 시간은... 현실 하루 동안 17,000번의 시뮬레이션을 실행할 수 있거든.','에이미도 봤겠지만 아직 멸망을 완전히 막을 수 있을 만한 긍정적인 결과는 나오지 않았어.','그렇지만...','몇 프로젝트에서 멸망의 시기를 늦출 수 있는 희망을 발견하기도 했지.','그럼 보고서를 제출할게. 에이미 박사.'];
