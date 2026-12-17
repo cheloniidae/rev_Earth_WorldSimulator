@@ -1891,6 +1891,17 @@ body:has(#vn) #avb{z-index:97!important}
 #stage.bluest #intro #iPic{filter:hue-rotate(-95deg) saturate(.72)}
 #stage.bluest #intro .idata *{color:#c8a8ff!important;border-color:#9a5bff!important;background-color:transparent}#stage.bluest #intro .idata i{background:#9a5bff!important}
 #stage.bluest #intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(40,80,255,.10),rgba(150,60,255,.12));z-index:1}
+
+/* 모바일: 지구를 조금 작게 해서 드림세터와 덜 겹치게 */
+@media(max-width:640px){:root{--er:min(23vmin,96px)}}
+
+/* 튜토리얼 1단계: 화살표 */
+#tov.arw>svg{display:none}#tov.arw{pointer-events:none}#tov.arw #tovt{pointer-events:auto}
+#tova{position:fixed;inset:0;pointer-events:none;z-index:2}
+#tova .tarw{position:absolute;left:0;top:0;width:0;height:0}
+#tova .tarw::before{content:"";position:absolute;left:-12px;bottom:6px;width:24px;height:16px;background:#3dffb0;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 6px #3dffb0);animation:tarwB .9s ease-in-out infinite}
+@keyframes tarwB{0%,100%{translate:0 -8px}50%{translate:0 0}}
+body.tovarw #tg{display:none!important}
 </style>
 
 </head>
@@ -3335,7 +3346,7 @@ function mobAv(){const R=document.documentElement,av=$('av'),st=$('stage'),gv=k=
   const sc=parseFloat(gv('--avSc'))||1,bb=parseFloat(gv('--avB'))||0,r=av.getBoundingClientRect();if(!r.height)return;
   const H=r.height/sc,base=r.bottom+bb,mw=$('me').querySelector('.win');if(!mw)return;
   let obs=mw.getBoundingClientRect().top-8;const g=$('tg');
-  if(g){const cs=getComputedStyle(g);if(cs.display!=='none'&&cs.visibility!=='hidden'){const gt=g.getBoundingClientRect().top;if(gt>0)obs=Math.min(obs,gt-24-8)}}
+  /* 튜토리얼 바는 무시: 켜지고 꺼질 때 드림세터 크기가 바뀌지 않게 */
   const eb=$('earth').getBoundingClientRect().bottom+4;
   let s=1;if(obs-eb<.21*H)s=Math.max(.62,(obs-eb)/(.21*H));s=Math.round(s*50)/50;
   const h=H*s,bottom=Math.min(base,obs+.59*h),shift=Math.max(0,Math.round((base-bottom)/4)*4);
@@ -3960,7 +3971,7 @@ function tovCalc(){
   if(!D.tut||D.tut>=9||busy)return null;
   const vis=e=>e&&e.isConnected&&e.offsetParent&&getComputedStyle(e).display!=='none';
   const t=D.tut;let holes=[],allow=[],msg='',step='';
-  if(t===1&&!cur){holes=[...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b)];msg='<em>스팟</em>을 눌러서 조사해 보세요.';step='STEP 1 · 조사'}
+  if(t===1&&!cur){holes=[...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b)];msg='<em>화살표</em>가 가리키는 스팟을 눌러서 조사해 보세요.';step='STEP 1 · 조사'}
   else if(t===4&&!cur&&!curDoc&&!$('sim').classList.contains('on')){holes=[$('nbBtn')];step='STEP 2 · SIMULATE';msg='키워드가 모였습니다!<br>왼쪽 아래 <em>SIMULATE</em> 버튼을 눌러 시뮬레이션을 돌려 보세요.'}
   else if(t===5&&$('sim').classList.contains('on')){
     if($('ask').classList.contains('on')){holes=[$('ask').querySelector('.askw')||$('ask')];step='STEP 3 · 실행';msg='<em>확인</em>을 누르면 시뮬레이션이 시작됩니다.'}
@@ -3969,18 +3980,29 @@ function tovCalc(){
   holes=holes.filter(vis);if(!holes.length)return null;
   return {holes,allow:[...holes,...allow].filter(Boolean),msg,step}}
 function tovUpdate(){const c=tovCalc();let o=$('tov');
-  if(!c){if(o)o.remove();tovAllow=[];tovMode='';return}
+  if(!c){if(o)o.remove();tovAllow=[];tovMode='';document.body.classList.remove('tovarw');return}
   if(!o){o=document.createElement('div');o.id='tov';o.innerHTML='<svg width="100%" height="100%"><defs><mask id="tovm"><rect width="100%" height="100%" fill="#fff"/><g id="tovh"></g></mask></defs><rect width="100%" height="100%" fill="rgba(0,0,0,.78)" mask="url(#tovm)"/><g id="tovr"></g></svg><div id="tovt" class="sptw uiw"><i class="wt"></i><div class="spth"><b>TUTORIAL</b><span id="tovs"></span></div><p></p><div class="sptb tovb"><button class="go">확인</button></div><i class="wb"></i></div>';document.body.appendChild(o);
     o.addEventListener('click',()=>{if(tovMode==='fin'){D.tutFin=2;save();o.remove()}})}
   tovAllow=c.allow;tovMode=c.fin?'fin':'on';o.classList.toggle('fin',!!c.fin);
   const p=o.querySelector('#tovt p');if(p.innerHTML!==c.msg)p.innerHTML=c.msg;const st=o.querySelector('#tovs');if(st.textContent!==c.step)st.textContent=c.step;
-  let hm='',rm='';const rs=c.holes.map(e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,Rt=r.right,B=r.bottom;e.querySelectorAll('span').forEach(x=>{const q=x.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rt=Math.max(Rt,q.right);B=Math.max(B,q.bottom)});return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}});
+  o.classList.toggle('arw',c.step==='STEP 1 · 조사');
+  if(c.step==='STEP 1 · 조사'){/* 1단계: 어둡게 가리지 않고 스팟 위에 화살표만 */
+    let ar=o.querySelector('#tova');if(!ar){ar=document.createElement('div');ar.id='tova';o.appendChild(ar)}
+    while(ar.children.length<c.holes.length){const d=document.createElement('i');d.className='tarw';ar.appendChild(d)}
+    [...ar.children].forEach((d,i)=>{const e=c.holes[i];if(!e){d.style.display='none';return}const r=e.getBoundingClientRect();let cx=(r.left+r.right)/2,top=r.top;const big=r.width>Math.max(70,Math.min(130,innerWidth*.24))*1.3;/* 큰 행성(태양)도 행성 윗면 바로 위를 가리킴 */d.style.display='';d.style.transform='translate('+Math.round(cx)+'px,'+Math.round(top-4)+'px)'});
+    if(o._hm!==''){o.querySelector('#tovh').innerHTML='';o.querySelector('#tovr').innerHTML='';o._hm=''}
+  }else{const ar=o.querySelector('#tova');if(ar)ar.remove()
+  let hm='',rm='';const rs=c.holes.map(e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,Rt=r.right,B=r.bottom;const MX=Math.max(70,Math.min(130,innerWidth*.24));if(r.width>MX*1.3&&e!==$('nbBtn')&&e.id!=='simw'){/* 큰 행성 이미지는 가운데만 강조 */const cx=(L+Rt)/2,cy=(T+B)/2;L=cx-MX/2;Rt=cx+MX/2;T=cy-MX/2;B=cy+MX/2;return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}}e.querySelectorAll('span').forEach(x=>{const q=x.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rt=Math.max(Rt,q.right);B=Math.max(B,q.bottom)});return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}});
   rs.forEach(r=>{const pd=7,x=r.left-pd,y=r.top-pd,w=r.width+pd*2,h=r.height+pd*2;hm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#000"/>';rm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="none" stroke="#3dffb0" stroke-width="2" class="tovr"/>'});
     if(o._hm!==hm){o.querySelector('#tovh').innerHTML=hm;o.querySelector('#tovr').innerHTML=rm;o._hm=hm}
+  }
   const tb=o.querySelector('#tovt');
   if(c.fin){tb.style.top='50%';return}
   const sim=$('sim').classList.contains('on');let y;
-  if(sim){const w=$('simw').getBoundingClientRect(),bh=tb.offsetHeight||60;y=w.top-bh/2-8;if(y-bh/2<4)y=bh/2+4}else y=innerHeight*.4;
+  const arw=o.classList.contains('arw');document.body.classList.toggle('tovarw',arw);
+  if(!arw||innerWidth<=640){tb.style.left='';tb.style.width='';tb.style.maxWidth=''}
+  if(sim){const w=$('simw').getBoundingClientRect(),bh=tb.offsetHeight||60;y=w.top-bh/2-8;if(y-bh/2<4)y=bh/2+4}else if(arw){/* 화살표 단계: 드림세터 대화창 바로 위 */const mw=$('me').querySelector('.win'),bh=tb.offsetHeight||60,wt=mw&&mw.offsetParent?mw.getBoundingClientRect().top:innerHeight-150;y=innerWidth<=640?wt-14-bh/2:innerHeight-bh/2-18;/* PC: 화면 맨 아래, SIMULATE 버튼과 대화창 사이에 12px 띄워 맞춤 */
+    if(innerWidth>640){const nb=$('nbBtn').getBoundingClientRect(),mr=mw&&mw.offsetParent?mw.getBoundingClientRect():null,L=nb.right+12,R=mr?mr.left-12:innerWidth-12;tb.style.left=Math.round((L+R)/2)+'px';tb.style.width=Math.round(Math.min(R-L,760))+'px';tb.style.maxWidth='none'}}else y=innerHeight*.4;
   tb.style.top=Math.round(y)+'px'}
 ['pointerdown','click','mousedown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,e=>{
   if(!tovMode||tovMode==='fin')return;const tg=e.target;
