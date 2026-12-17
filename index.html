@@ -3971,7 +3971,7 @@ function tovCalc(){
   if(!D.tut||D.tut>=9||busy)return null;
   const vis=e=>e&&e.isConnected&&e.offsetParent&&getComputedStyle(e).display!=='none';
   const t=D.tut;let holes=[],allow=[],msg='',step='';
-  if(t===1&&!cur){holes=[...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b)];msg='<em>화살표</em>가 가리키는 스팟을 눌러서 조사해 보세요.';step='STEP 1 · 조사'}
+  if(t===1&&!cur&&!curDoc&&!$('sim').classList.contains('on')){holes=[...H.filter(h=>h.el&&PLACES[h.id]&&PLACES[h.id].act<=chapter()).map(h=>h.el),...Object.entries(PIN).filter(([k])=>PLACES[k]&&PLACES[k].act<=chapter()).map(([,b])=>b)];msg='<em>화살표</em>가 가리키는 스팟을 눌러서 조사해 보세요.';step='STEP 1 · 조사'}
   else if(t===4&&!cur&&!curDoc&&!$('sim').classList.contains('on')){holes=[$('nbBtn')];step='STEP 2 · SIMULATE';msg='키워드가 모였습니다!<br>왼쪽 아래 <em>SIMULATE</em> 버튼을 눌러 시뮬레이션을 돌려 보세요.'}
   else if(t===5&&$('sim').classList.contains('on')){
     if($('ask').classList.contains('on')){holes=[$('ask').querySelector('.askw')||$('ask')];step='STEP 3 · 실행';msg='<em>확인</em>을 누르면 시뮬레이션이 시작됩니다.'}
@@ -3992,7 +3992,7 @@ function tovUpdate(){const c=tovCalc();let o=$('tov');
     [...ar.children].forEach((d,i)=>{const e=c.holes[i];if(!e){d.style.display='none';return}const r=e.getBoundingClientRect();let cx=(r.left+r.right)/2,top=r.top;const big=r.width>Math.max(70,Math.min(130,innerWidth*.24))*1.3;/* 큰 행성(태양)도 행성 윗면 바로 위를 가리킴 */d.style.display='';d.style.transform='translate('+Math.round(cx)+'px,'+Math.round(top-4)+'px)'});
     if(o._hm!==''){o.querySelector('#tovh').innerHTML='';o.querySelector('#tovr').innerHTML='';o._hm=''}
   }else{const ar=o.querySelector('#tova');if(ar)ar.remove()
-  let hm='',rm='';const rs=c.holes.map(e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,Rt=r.right,B=r.bottom;const MX=Math.max(70,Math.min(130,innerWidth*.24));if(r.width>MX*1.3&&e!==$('nbBtn')&&e.id!=='simw'){/* 큰 행성 이미지는 가운데만 강조 */const cx=(L+Rt)/2,cy=(T+B)/2;L=cx-MX/2;Rt=cx+MX/2;T=cy-MX/2;B=cy+MX/2;return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}}e.querySelectorAll('span').forEach(x=>{const q=x.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rt=Math.max(Rt,q.right);B=Math.max(B,q.bottom)});return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}});
+  let hm='',rm='';const rs=c.holes.map(e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,Rt=r.right,B=r.bottom;e.querySelectorAll('span').forEach(x=>{const q=x.getBoundingClientRect();if(!q.width)return;L=Math.min(L,q.left);T=Math.min(T,q.top);Rt=Math.max(Rt,q.right);B=Math.max(B,q.bottom)});return {left:L,top:T,right:Rt,bottom:B,width:Rt-L,height:B-T}});
   rs.forEach(r=>{const pd=7,x=r.left-pd,y=r.top-pd,w=r.width+pd*2,h=r.height+pd*2;hm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#000"/>';rm+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="none" stroke="#3dffb0" stroke-width="2" class="tovr"/>'});
     if(o._hm!==hm){o.querySelector('#tovh').innerHTML=hm;o.querySelector('#tovr').innerHTML=rm;o._hm=hm}
   }
