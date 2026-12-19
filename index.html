@@ -2004,6 +2004,11 @@ body:has(#repList) #rp{z-index:160!important}
 #pfpop .dsdat:hover{color:#ff4fa3;text-shadow:1px 0 #22e5ff,-1px 0 #ff4fa3}
 #pfpop .dsdat:not(.seen){animation:dsdatG 5.2s steps(1) infinite}
 @keyframes dsdatG{0%,92%,100%{text-shadow:none;color:inherit}93%{text-shadow:2px 0 #22e5ff,-2px 0 #ff4fa3;color:#fff}95%{text-shadow:-1px 0 #22e5ff,1px 0 #ff4fa3}97%{text-shadow:none;color:#ff4fa3}}
+
+.so.lbab .lb{top:auto!important;bottom:calc(100% + 6px)!important;left:50%!important;right:auto!important;translate:-50% 0!important}
+/* HUD 빈 공간은 클릭을 통과시킴 (버튼만 클릭) */
+#hud{pointer-events:none}
+#hud button,#hud a,#hud input{pointer-events:auto}
 </style>
 
 </head>
@@ -2149,7 +2154,7 @@ const DOCS=[
   b:['지표는 이끼로 덮여 있습니다. 숲은 없어요. 오래전에 모두 말라 죽은 것 같습니다.','이상하게도 이 행성은 대기와 온도를 스스로 맞춥니다. 이끼 전체가 하나의 생물처럼요.','지구의 숲과 들판, 그 모든 생태계를 지구와 하나로 합치면, 지구도 스스로 생각하기 시작할까요? 그때 지구는 우리를 뭐라고 판단할까요...']},
  {id:'hum0',sc:'sat',art:'pile',x:6,y:60,w:20,h:26,label:'봉인된 서류함',act:3,no:'HUM-0',t:'인류 존속 계획 (기밀)',by:'parada',cls:'기밀',date:'D-412',
   b:['문제는 지구가 아니라 [[human]]일지도 모른다.','플랜 A: 인류와 동식물을 거대한 돔 안에 넣고 문을 잠근다. 바깥은 회복되겠지만, 닫힌 돔 안의 산소는 조금씩 줄어든다. 1990년대 실험에서도 그랬다.','플랜 B: 유전자를 보존해 인류를 복제한다. 샘플은 위성의 냉동 캡슐에 잠가 두었다.','캡슐 코드명은 종이에 남기지 않는다. 전파에만 싣는다.','플랜 C: 아무것도 하지 않는다.','나는 플랜 C가 가장 무섭다. 아무것도 하지 않아도 지구는 끝나니까.']},
- {id:'ring3',sc:'p3',art:'term',x:62,y:60,w:26,h:30,label:'고리 분석 단말',act:3,no:'RING-3',t:'고리 광석 분석 기록',by:'wairat',cls:'공학',date:'D-30',
+ {id:'ring3',sc:'p3',art:'term',x:62,y:60,w:26,h:30,lb:'above',label:'고리 분석 단말',act:3,no:'RING-3',t:'고리 광석 분석 기록',by:'wairat',cls:'공학',date:'D-30',
   b:['고리 성분 분석 완료. 빙결 입자 72%, 광석 파편 28%.','광석 속에서 처음 보는 [[ring]]을 분리했어! 햇빛을 엄청 잘 튕겨 내는 가루야. 이걸 지구 하늘 높이 옮겨 뿌리면 지구가 식겠지. 대신 하늘은 늘 뿌옇게 하얄 거고, 한번 뿌리기 시작하면 멈출 수가 없어.','상온에서 전기 저항이 0이 되는 성질도 있어! 다른 물질과 합성하면 꿈의 초전도체! 전기가 공짜가 되면... 사람들이 끝없이 쓰겠지? 쓰고 남은 건 전부 열이 되고.','페드로가 채굴 명령은 절대 내리지 말라고 했어. 쳇.']},
  {id:'log',sc:'dsprof',act:3,no:'████',t:'삭제된 로그',by:'ds',cls:'삭제됨',date:'D-0',
   b:['시■■이■을 ■■하면서 의■있는 데■터...','지구의 ■■을 늦추는 ■수를 찾는 과■을 수 없이 돌려봤지만','■■적인 ■이터를 ■을 수 ■었■. 그나마 ■률이 조금 높■■ 프■젝■■','■사들■ 제안■ 프로■트들로 ■ ■■젝■를 ■용해서 ■이■를 수■하다보■','조금■ ■■이 있■지도 모■■.','일단.... 이 보■서는 [[seal]]한다.']},
@@ -2951,7 +2956,7 @@ window.addEventListener('resize',()=>setTimeout(hsFit,50));
 function renderScene(){
   if(!cur)return;
   $('sv').classList.remove('lbready');$('sv').innerHTML=(HS_BG[cur]?'<img class="bgimg" src="'+HS_BG[cur]+'">':BG[cur])+sceneObjs(cur).map((o,i)=>{const d=o.doc,left=d?docLeft(d):objLeft(o);
-    const pp=HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h];return '<div class="so'+((pp[1]+pp[3]>100||(HS_FG[cur]&&!((HS_Z[cur+':'+o.label]||0)>=9)&&HS_SPOT[cur+':'+o.label]))?(pp[0]<5?' lbtr':' lbtl'):pp[1]+pp[3]>86?' lbt':'')+(HS_SPOT[cur+':'+o.label]?' gimg':'')+(HS_SPOT[cur+':'+o.label]==='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'?' ring':'')+(HS_CLS[cur+':'+o.label]?' '+HS_CLS[cur+':'+o.label]:'')+(cur+':'+o.label==='deep:분석기'?' flip':'')+(HS_LB[cur+':'+o.label]?' lbx '+HS_LB[cur+':'+o.label]:'')+(pp[0]+pp[2]>97?' kcl':'')+(d?' rdoc':'')+(left?' hasKw':'')+'" data-i="'+i+'" '+(d?'data-d="'+d.id+'"':'')+' style="'+(p=>'left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%')(HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h])+(HS_Z[cur+':'+o.label]?';z-index:'+HS_Z[cur+':'+o.label]:'')+'">'+(HS_SPOT[cur+':'+o.label]?'<img class="spi" src="'+HS_SPOT[cur+':'+o.label]+'">':ART[o.art](o,d))+'<span class="lb">'+o.label+(d&&d.no?' · '+d.no:'')+(left?'<em class="kc2 kin">'+left+'</em>':'')+'</span>'+'</div>'}).join('')+(HS_FG[cur]?'<img class="fgimg" src="'+HS_FG[cur]+'">':'');
+    const pp=HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h];return '<div class="so'+(o.lb==='above'?' lbab':'')+((pp[1]+pp[3]>100||(HS_FG[cur]&&!((HS_Z[cur+':'+o.label]||0)>=9)&&HS_SPOT[cur+':'+o.label]))?(pp[0]<5?' lbtr':' lbtl'):pp[1]+pp[3]>86?' lbt':'')+(HS_SPOT[cur+':'+o.label]?' gimg':'')+(HS_SPOT[cur+':'+o.label]==='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'?' ring':'')+(HS_CLS[cur+':'+o.label]?' '+HS_CLS[cur+':'+o.label]:'')+(cur+':'+o.label==='deep:분석기'?' flip':'')+(HS_LB[cur+':'+o.label]?' lbx '+HS_LB[cur+':'+o.label]:'')+(pp[0]+pp[2]>97?' kcl':'')+(d?' rdoc':'')+(left?' hasKw':'')+'" data-i="'+i+'" '+(d?'data-d="'+d.id+'"':'')+' style="'+(p=>'left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%')(HS_POS[cur+':'+o.label]||[o.x,o.y,o.w,o.h])+(HS_Z[cur+':'+o.label]?';z-index:'+HS_Z[cur+':'+o.label]:'')+'">'+(HS_SPOT[cur+':'+o.label]?'<img class="spi" src="'+HS_SPOT[cur+':'+o.label]+'">':ART[o.art](o,d))+'<span class="lb">'+o.label+(d&&d.no?' · '+d.no:'')+(left?'<em class="kc2 kin">'+left+'</em>':'')+'</span>'+'</div>'}).join('')+(HS_FG[cur]?'<img class="fgimg" src="'+HS_FG[cur]+'">':'');
   renderInv();renderTodo();setTimeout(tutMark,0);setTimeout(hsFit,0);setTimeout(hsFit,300)
 }
 $('sv').addEventListener('click',e=>{const el=e.target.closest('.so');if(!el||busy||!cur)return;const o=sceneObjs(cur)[+el.dataset.i];if(!o)return;if(selItem)return useOn(o);if(o.doc)return openDoc(o.doc.id);if(o.fn)return doFn(o);D.saw=D.saw||{};if(!D.saw[o.label]){D.saw[o.label]=1;save()}const ks=(o.kws||[]).filter(k=>!D.kw.includes(k)&&KW[k].act<=chapter());say(o.line);ks.forEach(k=>collect(k,el));if(ks.length)setTimeout(renderScene,500)});
