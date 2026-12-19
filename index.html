@@ -1902,6 +1902,12 @@ body:has(#vn) #avb{z-index:97!important}
 #tova .tarw::before{content:"";position:absolute;left:-12px;bottom:6px;width:24px;height:16px;background:#3dffb0;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 6px #3dffb0);animation:tarwB .9s ease-in-out infinite}
 @keyframes tarwB{0%,100%{translate:0 -8px}50%{translate:0 0}}
 body.tovarw #tg{display:none!important}
+
+/* 스팟 반짝임: filter 애니메이션 대신 가벼운 빛 고리(투명도만 변함) → 사각형 잘림·발열 줄임 */
+.hs.tut{animation:none!important}
+.hs.tut::after{content:"";position:absolute;inset:-9%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(61,255,176,0) 56%,rgba(61,255,176,.55) 64%,rgba(61,255,176,0) 71%);opacity:.35;animation:hsGlow 2.2s ease-in-out infinite;will-change:opacity}
+@keyframes hsGlow{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hs.tut::after{animation:none}}
 </style>
 
 </head>
@@ -2587,11 +2593,11 @@ function goPlace(id){
 }
 
 let last=performance.now(),T=0,lastF=0,partsBlank=false;
-const FPS_MAX=60,FPS_BG=8;
+const FPS_MAX=60,FPS_BG=8,TOUCHDEV=matchMedia('(pointer:coarse)').matches;
 function coverOn(){return cur||['sim','log','mg','rp','shr'].some(id=>$(id).classList.contains('on'))}
 function loop(now){
   requestAnimationFrame(loop);
-  const cov=coverOn(),gap=1000/(cov?FPS_BG:(innerWidth<=640?45:FPS_MAX));/* 휴대폰 45fps */
+  const cov=coverOn(),gap=1000/(cov?FPS_BG:(innerWidth<=640||TOUCHDEV?45:FPS_MAX));/* 휴대폰·태블릿(터치 기기) 45fps */
   if(now-lastF<gap-2)return;lastF=now;
   const dt=Math.min((now-last)/1000,.1);last=now;T+=dt*Math.min(spinMul,6);
   const w=earth.clientWidth;
