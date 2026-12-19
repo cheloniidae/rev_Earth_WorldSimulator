@@ -1908,6 +1908,17 @@ body.tovarw #tg{display:none!important}
 .hs.tut::after{content:"";position:absolute;inset:-9%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(61,255,176,0) 56%,rgba(61,255,176,.55) 64%,rgba(61,255,176,0) 71%);opacity:.35;animation:hsGlow 2.2s ease-in-out infinite;will-change:opacity}
 @keyframes hsGlow{50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hs.tut::after{animation:none}}
+
+/* 모바일 정리: 지구·드림세터 더 작게, 튜토리얼 창 작게 */
+@media(max-width:640px){
+ :root{--er:min(20vmin,84px)}
+ #tov:not(.fin) #tovt{padding:9px 14px 10px!important;font-size:13px!important;line-height:1.45!important;width:min(380px,84vw)!important}
+ #tov:not(.fin) #tovt b{font-size:10px!important;margin-bottom:0!important}
+ #tov:not(.fin) #tovt .th,#tov:not(.fin) #tovt>div:first-child{margin-bottom:4px!important;padding-bottom:4px!important}
+ #tovs{font-size:10px!important}
+}
+#tova{z-index:1}#tovt{z-index:3}
+@media(max-width:640px){body.tovarw #me .win{visibility:hidden}}
 </style>
 
 </head>
@@ -3354,7 +3365,7 @@ function mobAv(){const R=document.documentElement,av=$('av'),st=$('stage'),gv=k=
   let obs=mw.getBoundingClientRect().top-8;const g=$('tg');
   /* 튜토리얼 바는 무시: 켜지고 꺼질 때 드림세터 크기가 바뀌지 않게 */
   const eb=$('earth').getBoundingClientRect().bottom+4;
-  let s=1;if(obs-eb<.21*H)s=Math.max(.62,(obs-eb)/(.21*H));s=Math.round(s*50)/50;
+  /* 모바일 기본 크기 78% → 그래도 지구에 걸리면 더 줄임 */let s=.78;if(obs-eb<.21*H*s)s=Math.max(.56,(obs-eb)/(.21*H));s=Math.round(s*50)/50;
   const h=H*s,bottom=Math.min(base,obs+.59*h),shift=Math.max(0,Math.round((base-bottom)/4)*4);
   const sv=String(s),bv=shift+'px';
   if(gv('--avSc')!==sv||gv('--avB')!==bv){R.style.setProperty('--avSc',sv);R.style.setProperty('--avB',bv);dispatchEvent(new Event('resize'))}}
@@ -4007,7 +4018,7 @@ function tovUpdate(){const c=tovCalc();let o=$('tov');
   const sim=$('sim').classList.contains('on');let y;
   const arw=o.classList.contains('arw');document.body.classList.toggle('tovarw',arw);
   if(!arw||innerWidth<=640){tb.style.left='';tb.style.width='';tb.style.maxWidth=''}
-  if(sim){const w=$('simw').getBoundingClientRect(),bh=tb.offsetHeight||60;y=w.top-bh/2-8;if(y-bh/2<4)y=bh/2+4}else if(arw){/* 화살표 단계: 드림세터 대화창 바로 위 */const mw=$('me').querySelector('.win'),bh=tb.offsetHeight||60,wt=mw&&mw.offsetParent?mw.getBoundingClientRect().top:innerHeight-150;y=innerWidth<=640?wt-14-bh/2:innerHeight-bh/2-18;/* PC: 화면 맨 아래, SIMULATE 버튼과 대화창 사이에 12px 띄워 맞춤 */
+  if(sim){const w=$('simw').getBoundingClientRect(),bh=tb.offsetHeight||60;y=w.top-bh/2-8;if(y-bh/2<4)y=bh/2+4}else if(arw){/* 화살표 단계: 드림세터 대화창 바로 위 */const mw=$('me').querySelector('.win'),bh=tb.offsetHeight||60,wt=mw&&mw.offsetParent?mw.getBoundingClientRect().top:innerHeight-150;y=innerHeight-bh/2-14;/* 모바일: 드림세터 대화창 자리에 표시 (대화창은 잠시 숨김) *//* PC: 화면 맨 아래, SIMULATE 버튼과 대화창 사이에 12px 띄워 맞춤 */
     if(innerWidth>640){const nb=$('nbBtn').getBoundingClientRect(),mr=mw&&mw.offsetParent?mw.getBoundingClientRect():null,L=nb.right+12,R=mr?mr.left-12:innerWidth-12;tb.style.left=Math.round((L+R)/2)+'px';tb.style.width=Math.round(Math.min(R-L,760))+'px';tb.style.maxWidth='none'}}else y=innerHeight*.4;
   tb.style.top=Math.round(y)+'px'}
 ['pointerdown','click','mousedown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,e=>{
