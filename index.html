@@ -3624,7 +3624,7 @@ function badEnd(){if($('vn'))return;window._endLock=1;markEnd('bad');if(cur)clos
 // 엔딩 보고서·결과 장면 (인트로/특수 프로젝트 스토리 형식, 이미지 칸 포함)
 // END_IMG에 이미지를 넣으면 화면 가운데 그림이 바뀜
 // ============================================================
-function endStory(o,done){if($('intro')||$('pjcur')||window._esRun)return;window._esRun=1;setTimeout(()=>window._esRun=0,1500);busy=true;pjCurtain(true,()=>{
+function endStory(o,done){if(window._esRun)return;if($('intro')||$('pjcur')||pjOn){/* 다른 연출이 끝난 뒤에 이어서 */return setTimeout(()=>endStory(o,done),600)}window._esRun=1;setTimeout(()=>window._esRun=0,1500);busy=true;pjCurtain(true,()=>{
   if(cur)closeScene();if(curDoc){const c=curDoc;curDoc=null;$('rp').classList.remove('on')}
   const st=$('stage'),x=document.createElement('div');x.id='intro';x.className='pjs es'+(o.pink?' pink':'');
   const img=END_IMG[o.key]||INTRO_IMG[o.fb||'earth'];
@@ -3791,7 +3791,7 @@ $('bgmV').oninput=()=>{bgmVol=$('bgmV').value/100;try{BGM.volume=bgmVol}catch(e)
 ['pointerdown','click'].forEach(ev=>$('bgm').addEventListener(ev,e=>e.stopPropagation()));
 bgmUI();
 // 엔딩이 끝나면: 검은 화면을 유지한 채 정리 → 시작 화면 → 검은 화면 걷힘 (중간에 게임 화면 안 보임)
-function toTitle(after){const st=$('stage');window._afterTitle=after||null;
+function toTitle(after){const st=$('stage');window._afterTitle=after||null;{const pi=$('intro');if(pi&&pi.classList.contains('pjs')&&!pi.classList.contains('es')){pjOn=false}}
   ['vn','vnbox','iskip','intro','finale','love','evEnd','badfx'].forEach(id=>{const e=$(id);if(e)e.remove()});
   st.classList.remove('pinkst','bluest','bad','bdie','efade','insc','dsdark');window._dsBase='idle';try{if(window.dsMood)dsMood('idle')}catch(e){}
   ['log','sim','mg','det','card','shr','ask','rp','actc'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
@@ -4065,7 +4065,7 @@ const EV_LOOK={love:{z:1.15,h:-100,s:1.5,b:1.2,k:['#ff5fae',.72],g:'#ff4fa3',gs:
 let pjOn=false;
 function pjNext(){return SPK.find(id=>mainN()>=SP_AT[id]&&!(D.spStory||{})[id])}
 function pjCheck(){if(pjOn||!D.intro)return;const id=pjNext();if(!id)return;
-  if(busy||$('card').classList.contains('on')||$('actc').classList.contains('on')||$('spt')||$('love')||$('evEnd')||$('intro')||$('pjcur')||$('vn'))return setTimeout(pjCheck,800);
+  if(window._endLock||busy||$('card').classList.contains('on')||$('actc').classList.contains('on')||$('spt')||$('love')||$('evEnd')||$('intro')||$('pjcur')||$('vn')||$('finale')||$('badEnd')||$('titleScr')||$('curtain')||$('opv')||$('stage').classList.contains('efade'))return setTimeout(pjCheck,800);
   pjStory(id)}
 window.pjCheck=pjCheck;
 function pjCurtain(on,cb){let c=$('pjcur');if(!c){c=document.createElement('div');c.id='pjcur';$('stage').appendChild(c);void c.offsetWidth}
@@ -4093,7 +4093,7 @@ function pjStory2(id,replay,doc,p){
 window.pjStory=pjStory;
 // 엔딩을 본 뒤 / 게임 시작 시 확인
 {const _cc2=checkChapter;checkChapter=function(){_cc2.apply(this,arguments);setTimeout(pjCheck,1400)}}
-setInterval(()=>{if(!pjOn&&D.intro&&!busy&&pjNext())pjCheck()},4000);
+setInterval(()=>{if(!pjOn&&D.intro&&!busy&&!window._endLock&&pjNext())pjCheck()},4000);
 
 // 인트로·막 카드·스토리 연출·화면 전환 중에는 그 연출 자체(대사창·스킵·배경음 UI) 말고 다른 곳 클릭을 막음
 (function(){const OK='#intro,#vn,#vnbox,#actc,#iskip,#bgm,#evEnd,#love,#finale,#badEnd,#titleScr,#opv,#spt,[id^="dbg"]';
@@ -4107,7 +4107,7 @@ setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
 // ---------- 튜토리얼 오버레이: 화면을 어둡게 하고 눌러야 할 곳만 뚫어 둠 ----------
 let tovAllow=[],tovMode='';
 function tovCalc(){
-  const hide=$('titleScr')||$('intro')||$('vn')||$('finale')||$('badEnd')||$('evEnd')||$('spt')||$('love')||$('log').classList.contains('on')||($('det')&&$('det').classList.contains('on'))||($('pfpop')&&$('pfpop').classList.contains('on'))||$('stage').classList.contains('intro')||$('actc').classList.contains('on')||$('pjcur')||$('curtain')||$('mg').classList.contains('on');
+  const hide=$('titleScr')||$('intro')||$('vn')||$('finale')||$('badEnd')||$('evEnd')||$('spt')||$('love')||$('log').classList.contains('on')||($('det')&&$('det').classList.contains('on'))||($('pfpop')&&$('pfpop').classList.contains('on'))||$('stage').classList.contains('intro')||$('actc').classList.contains('on')||$('pjcur')||$('curtain')||$('mg').classList.contains('on')||$('repList')||$('endList')||$('rp').classList.contains('on')||$('card').classList.contains('on')||$('shr').classList.contains('on');
   if(hide)return null;
   if(D.tutFin===1&&!busy&&D.tut>=9&&!$('card').classList.contains('on')&&!$('shr').classList.contains('on')&&!$('det').classList.contains('on'))return {fin:1,step:'COMPLETE',holes:[],allow:[],msg:'잘했습니다!<br>다른 장소도 조사하여 데이터를 모아 보세요.<br>수집한 지구의 데이터가 늘어날수록 더 많은 장소와 스팟이 해금됩니다!'};
   if(!D.tut||D.tut>=9||busy)return null;
@@ -4148,13 +4148,18 @@ function tovUpdate(){const c=tovCalc();let o=$('tov');
   tb.style.top=Math.round(y)+'px'}
 ['pointerdown','click','mousedown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,e=>{
   if(!tovMode||tovMode==='fin')return;const tg=e.target;
-  if(tg.closest&&(tg.closest('#tutBtn,[id^=dbg]')||tovAllow.some(a=>a&&a.contains(tg))))return;
+  if(tg.closest&&(tg.closest('#tutBtn,[id^=dbg],#rp,#mg,#log,#pfpop,#repList,#endList,#card,#ask,#shr,#det,#blk,.xbtn')||tovAllow.some(a=>a&&a.contains(tg))))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()},{capture:true,passive:false}));
 
 // 시뮬레이터 창: 화면 높이에 맞춰 창 전체를 비율대로 축소
 function simScale(){const w=$('simw');if(!w||!$('sim').classList.contains('on'))return;w.style.removeProperty('zoom');const H=w.scrollHeight+28,avail=innerHeight*.8;const z=Math.min(1,avail/H);if(z<1)w.style.setProperty('zoom',z.toFixed(3))}
 new MutationObserver(()=>requestAnimationFrame(simScale)).observe($('sim'),{attributes:true,attributeFilter:['class']});addEventListener('resize',simScale);
 
+
+// 안전장치: 엔딩 잠금이 걸렸는데 엔딩 화면이 하나도 없으면 4초 뒤 잠금을 풂 (클릭이 영영 막히는 것 방지)
+(()=>{let n=0;setInterval(()=>{if(!window._endLock){n=0;return}
+  if(document.querySelector('#vn,#vnbox,#finale,#badEnd,#evEnd,#curtain,#titleScr,#love,#intro,#pjcur,#spt,#opv')||window._esRun){n=0;return}
+  if(++n>=4){n=0;window._endLock=0;busy=false;try{updHud();updEndBtn()}catch(e){}}},1000)})();
 
 </script>
 </body>
