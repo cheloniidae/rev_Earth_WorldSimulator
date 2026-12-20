@@ -2009,6 +2009,9 @@ body:has(#repList) #rp{z-index:160!important}
 /* HUD 빈 공간은 클릭을 통과시킴 (버튼만 클릭) */
 #hud{pointer-events:none}
 #hud button,#hud a,#hud input,#hud .hfold{pointer-events:auto!important}
+
+#repList .elx{min-width:44px;height:40px;margin:-8px -10px -8px 0;font-size:18px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+#repList .elx:hover{background:rgba(3,32,28,.15)}
 </style>
 
 </head>
@@ -3419,6 +3422,7 @@ function openRepList(){if(busy||window._endLock||$('titleScr')||$('vn'))return;i
   const w=document.createElement('div');w.id='repList';w.innerHTML='<div class="rlw"><div class="elh"><b>REPORT</b><span>읽은 보고서 '+rd.length+'</span><button class="elx" aria-label="닫기">✕</button></div><div class="rlb">'
    +(rd.length?order.map(p=>'<div class="elsep"><span>'+nm(p)+'</span></div>'+G[p].map(row).join('')).join(''):'<p class="rl0">아직 읽은 보고서가 없어요.</p>')+'</div></div>';
   $('stage').appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));
+  {const x=w.querySelector('.elx');const cl=ev=>{ev.preventDefault();ev.stopPropagation();w.remove()};x.addEventListener('click',cl)}
   w.onclick=e=>{if(e.target===w||e.target.classList.contains('elx')){w.remove();return}const b=e.target.closest('.rpe');if(!b)return;openDoc(b.dataset.id)}}
 function repListRefresh(){const w=$('repList');if(!w)return;const sc=w.querySelector('.rlb').scrollTop;w.remove();openRepList();const n=$('repList');n.classList.add('on');n.querySelector('.rlb').scrollTop=sc}
 function updRepBtn(){try{repFabPos()}catch(e){}}
