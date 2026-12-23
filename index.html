@@ -2015,6 +2015,16 @@ body:has(#repList) #rp{z-index:160!important}
 
 /* 태블릿(터치·가로): 지구와 드림세터 사이 간격 확보 */
 @media (pointer:coarse) and (min-width:641px){:root{--er:min(calc(var(--vh1,1vh)*13.2),16vw)!important;--dsw:min(calc(var(--vh1,1vh)*50),60vw,520px)!important;--ec:max(calc(var(--vh1,1vh)*30),calc(var(--vh1,1vh)*95 - var(--dsw)*.92 - var(--er)))!important}}
+
+/* 휴대폰: 드림세터 대화창 세로 축소 + 높이 고정(대사 길이에 따라 창 높이가 바뀌면 스탠딩 크기도 바뀌므로) */
+@media(max-width:640px){
+ #me .win{padding-top:9px!important;padding-bottom:8px!important}
+ #me .win .nm{font-size:14px!important;margin-bottom:0!important;line-height:1.3}
+ #me .win .nm .ko{font-size:10px!important}
+ #meT{font-size:12.5px!important;line-height:1.5!important;height:calc(1.5em * 2)!important;max-height:calc(1.5em * 2)!important;margin:3px 0 2px!important}
+ #me .win{margin-bottom:10px!important}
+ #me .win small:not(.ko){font-size:10px!important;line-height:1.4!important;display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 
 </head>
@@ -3493,6 +3503,8 @@ function tgFit(){const g=$('tg');if(!g)return;if(innerWidth<=640){/* 모바일: 
 // 모바일: 드림세터 얼굴이 지구·안내바·대화창에 가리지 않게 스탠딩을 올리거나 살짝 줄임 (641px 이상은 영향 없음)
 function mobAv(){const R=document.documentElement,av=$('av'),st=$('stage'),gv=k=>R.style.getPropertyValue(k);
   const off=innerWidth>640||st.classList.contains('insc')||!av||!av.offsetParent||$('titleScr')||$('vn')||$('love');
+  /* 팝업(보고서·도감·시뮬레이터 등)이 열려 있는 동안엔 크기를 다시 계산하지 않음: 창 때문에 기준 요소가 가려져 드림세터가 커지는 문제 방지 */
+  if(!off&&(coverOn()||$('repList')||$('endList')||$('card').classList.contains('on')||$('ask').classList.contains('on')||$('det').classList.contains('on')||$('pfpop')&&$('pfpop').classList.contains('on')))return;
   if(off){if(gv('--avB')||gv('--avSc')){R.style.removeProperty('--avB');R.style.removeProperty('--avSc');dispatchEvent(new Event('resize'))}return}
   const sc=parseFloat(gv('--avSc'))||1,bb=parseFloat(gv('--avB'))||0,r=av.getBoundingClientRect();if(!r.height)return;
   const H=r.height/sc,base=r.bottom+bb,mw=$('me').querySelector('.win');if(!mw)return;
